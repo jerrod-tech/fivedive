@@ -1,4 +1,5 @@
 // Five & Dive Command Center — Service Worker
+// v22.137 — Video uploads: Team Watch + Manager Chat videos go to R2 (never localStorage) and sync to the team.
 // v22.136 — Team notes: managers post notes that ride along in shift alerts + morning email; Performers calendar feed.
 // v22.135 — Shift alerts: web push before each shift + morning heads-up email.
 //
@@ -129,7 +130,7 @@
 // RULE: bump CACHE every time index.html changes. Keep in lockstep with the
 // two version badges in index.html.
 
-const CACHE = 'fd-cc-v22136';
+const CACHE = 'fd-cc-v22137';
 
 const CORE = [
   './',

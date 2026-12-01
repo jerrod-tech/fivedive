@@ -649,6 +649,8 @@
     display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
   }
   .watch-card .thumb img,.watch-card .thumb iframe,.watch-card .thumb video{width:100%;height:100%;object-fit:cover;border:none}
+  .watch-card .thumb video{object-fit:contain;background:#000}
+  .chat-msg .bubble video{max-width:100%;max-height:320px;border-radius:6px;margin-top:6px;background:#000;display:block}
   .watch-card .thumb .ico{font-size:48px;opacity:.5}
   .watch-card .body{padding:12px 14px}
   .watch-card .title{font-weight:600;font-size:13.5px;margin-bottom:4px;line-height:1.3;word-break:break-word}
@@ -4051,7 +4053,7 @@
         <button class="btn btn-primary" onclick="lockProceedFromPick()">Continue →</button>
       </div>
       <div class="lock-msg" id="lockMsgPick"></div>
-      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.136</div>
+      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.137</div>
     </div>
 
     <!-- Stage: Setup (first time for this account) -->
@@ -4851,9 +4853,9 @@
           </div>
           <div class="chat-body" id="chatBody"></div>
           <div class="chat-input">
-            <label class="chat-attach" title="Attach photo">
+            <label class="chat-attach" title="Attach photo or video">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              <input type="file" accept="image/*" onchange="chatAttach(event)" />
+              <input type="file" accept="image/*,video/*" onchange="chatAttach(event)" />
             </label>
             <textarea id="chatInput" placeholder="Type a message…" onkeydown="chatKey(event)"></textarea>
             <button class="btn btn-primary" onclick="sendChat()">Send</button>
@@ -5896,7 +5898,7 @@
         <div class="dropzone" data-cat="video">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
           <strong>Drop video files here</strong>
-          <span class="small">mp4 · mov · webm — uploads to File Vault &amp; shows below</span>
+          <span class="small">mp4 · mov · webm, up to 50 MB — shared with the whole team</span>
           <input type="file" multiple accept="video/*" />
         </div>
       </div>
@@ -6176,7 +6178,7 @@
 
       <div class="section-strip"><span class="label">About</span></div>
       <div class="card">
-        <div class="stat-row"><span class="k">Version</span><span class="v">v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync)))))))))))))))))))))))))</span></div>
+        <div class="stat-row"><span class="k">Version</span><span class="v">v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync)))))))))))))))))))))))))</span></div>
         <div class="stat-row"><span class="k">Storage Used</span><span class="v" id="storageUsed">—</span></div>
         <div class="stat-row"><span class="k">Last Backup</span><span class="v" id="lastBackup">never</span></div>
         <div class="stat-row"><span class="k">This Device</span><span class="v" id="deviceInfo">—</span></div>
@@ -8279,6 +8281,7 @@ The gap between where you are and where you want to be is a training problem. An
     compliance: [], // {id, name, category, lastDate, nextDate, warnDays, vendor, notes, monthlyReviews}
     complianceMonthlyReviews: {}, // { 'YYYY-MM': { reviewedBy, date, items:{name:bool} } }
     teamLinks: [], // {id, title, url, platform, category, addedBy, ts, note}
+    teamVideos: [], // v22.137 — R2-hosted videos shared to Team Watch {id,title,url,key,size,category,addedBy,ts,tsNum}
     upgradeBridge: { enabled:false, url:'', apiKey:'', lastSync:'' },
     barStaffPin: '', // v22.60: 4-digit PIN for bartender Weights Hub access
     shiftReminders: [], // v22.7: [{id,text,ts,done,createdBy,assignedTo,dept,doneBy}] cross-mgr
@@ -9538,7 +9541,7 @@ function switchPage(id, opts){
   if(id === 'vault') renderVault();
   if(id === 'schedule'){ setSchedView(SCHED_VIEW); schedSyncPull().catch(()=>{}); }  // v22.12 pull on open
   if(id === 'coaching'){ renderCoach(); mediasSyncPull().catch(()=>{}); }  // v22.107 pull on open
-  if(id === 'watch') renderWatch();
+  if(id === 'watch'){ renderWatch(); mediasSyncPull().catch(()=>{}); }  // v22.137 pull on open
   if(id === 'vendors') renderVendors();
   if(id === 'bands') renderBands();
   if(id === 'maintenance') renderMaintenance();
@@ -11800,6 +11803,8 @@ async function mediasSyncPush() {
   (STATE.featureMenus || []).forEach(x => { if (x && x.id && !_tomb['feature:' + x.id]) items.push({ key: 'medias:feature:' + x.id, data: JSON.stringify(x), ts: x.ts || Date.now() }); });
   (STATE.performers   || []).forEach(x => { if (x && x.id && !_tomb['performer:' + x.id]) items.push({ key: 'medias:performer:' + x.id, data: JSON.stringify(x), ts: x.ts || Date.now() }); });
   (STATE.promos       || []).forEach(x => { if (x && x.id && !_tomb['promo:' + x.id]) items.push({ key: 'medias:promo:' + x.id, data: JSON.stringify(x), ts: x.ts || Date.now() }); });
+  // v22.137: Team Watch videos (R2 URL only — tiny rows), one row per video
+  (STATE.teamVideos || []).forEach(x => { if (x && x.id && !_tomb['watch:' + x.id]) items.push({ key: 'medias:watch:' + x.id, data: JSON.stringify(x), ts: x.tsNum || Date.now() }); });
   // v22.107: coaching notes — each note is its own row so the whole team's
   // devices stay in sync (positive/observation/corrective/write-up/audit)
   (STATE.coachingNotes || []).forEach(x => { if (x && x.id) items.push({ key: 'medias:coach:' + x.id, data: JSON.stringify(x), ts: x.tsNum || Date.now() }); });
@@ -11844,6 +11849,7 @@ async function mediasSyncPull() {
   const featureMenus = [], performers = [], promos = [];
   const soctrack = {};
   const coachRows = {};
+  const watchRows = {};
   const tsCollect = { announcements: [], ideas: [], socialTasks: [], managerNotes: [] };
   let tsPriorities = null;
   if (!STATE.mediaTombs) STATE.mediaTombs = {};
@@ -11861,6 +11867,7 @@ async function mediasSyncPull() {
       else if (row.key.startsWith('medias:performer:')) performers.push(obj);
       else if (row.key.startsWith('medias:promo:'))    promos.push(obj);
       else if (row.key.startsWith('medias:coach:'))    coachRows[row.key.slice('medias:coach:'.length)] = obj;
+      else if (row.key.startsWith('medias:watch:'))    watchRows[row.key.slice('medias:watch:'.length)] = obj;
       else if (row.key.startsWith('medias:soctrack:'))  soctrack[row.key.slice('medias:soctrack:'.length)] = obj;
       else if (row.key === 'medias:teamspace:priorities') tsPriorities = obj;
       else if (row.key.startsWith('medias:teamspace:')) {
@@ -11922,6 +11929,21 @@ async function mediasSyncPull() {
     });
     STATE.coachingNotes.sort((a,b) => (b.tsNum||0) - (a.tsNum||0));
   }
+  // v22.137: Team Watch videos — per-id merge, tombstones win, never wholesale-replace
+  {
+    if (!Array.isArray(STATE.teamVideos)) STATE.teamVideos = [];
+    const _tw = STATE.mediaTombs || {};
+    Object.keys(watchRows).forEach(id => {
+      if (_tw['watch:' + id]) return;
+      const remote = watchRows[id];
+      if (!remote || !remote.url) return;
+      const idx = STATE.teamVideos.findIndex(v => v.id === id);
+      if (idx === -1) STATE.teamVideos.push(remote);
+      else if ((remote.tsNum || 0) > (STATE.teamVideos[idx].tsNum || 0)) STATE.teamVideos[idx] = remote;
+    });
+    STATE.teamVideos = STATE.teamVideos.filter(v => v && !_tw['watch:' + v.id]);
+    STATE.teamVideos.sort((a,b) => (b.tsNum||0) - (a.tsNum||0));
+  }
   // v22.86: social tracker — per-post newest-wins merge
   if (Object.keys(soctrack).length) {
     if (!STATE.socialTracker) STATE.socialTracker = {};
@@ -11945,6 +11967,7 @@ async function mediasSyncPull() {
   try { renderSocial(); } catch(_){}
   try { renderTeamspace(); } catch(_){}
   try { renderCoach(); } catch(_){}
+  try { renderWatch(); } catch(_){}
   try { updateNotifBadge(); } catch(_){}
 }
 
@@ -13102,6 +13125,68 @@ async function fdDeleteStorageUrl(url){
     });
   } catch(e){ console.warn('[images] cleanup error', e); }
 }
+// ============================================================
+// v22.137 — VIDEOS IN R2, NEVER localStorage
+// Videos go straight to the Worker's existing /media/upload R2 endpoint; only
+// the small URL is kept in STATE and synced. There is NO base64 fallback for
+// video (that is what filled localStorage). User-triggered only, no polling.
+// ============================================================
+const FD_VIDEO_MAX_MB = 50;
+function fdIsVideoFile(f){ return !!f && (((f.type||'').indexOf('video/') === 0) || /\.(mp4|mov|m4v|webm)$/i.test(f.name||'')); }
+async function fdUploadVideo(file, folder){
+  if(!lbSyncEnabled()){ toast('Videos need the team sync key — enter it in Settings first','warn'); return null; }
+  if(file.size > FD_VIDEO_MAX_MB * 1024 * 1024){ toast('"' + file.name + '" is ' + (file.size/1048576).toFixed(0) + ' MB — keep videos under ' + FD_VIDEO_MAX_MB + ' MB','warn'); return null; }
+  const nm = (file.name || 'video').toLowerCase();
+  const ext = /\.webm$/.test(nm) ? 'webm' : /\.mov$/.test(nm) ? 'mov' : 'mp4';
+  const ct = (file.type && file.type.indexOf('video/') === 0) ? file.type : (ext === 'webm' ? 'video/webm' : ext === 'mov' ? 'video/quicktime' : 'video/mp4');
+  const key = 'video/' + (folder || 'misc') + '/' + Date.now() + '_' + Math.random().toString(36).slice(2,8) + '.' + ext;
+  toast('Uploading video…','info');
+  try {
+    const resp = await fetch(lbSyncUrl() + '/media/upload', {
+      method: 'PUT',
+      headers: { 'X-FD-Secret': lbSyncKey(), 'X-FD-Key': key, 'X-FD-ContentType': ct },
+      body: file,
+    });
+    if(!resp.ok) throw new Error('upload ' + resp.status);
+    const data = await resp.json();
+    if(!data || !data.url) throw new Error('no url');
+    return { url: data.url, key: data.key || key, size: file.size };
+  } catch(e){
+    console.warn('[video] upload failed:', e);
+    toast('Video upload failed — check your connection and try again','error');
+    return null;
+  }
+}
+async function fdAddTeamVideo(file){
+  const up = await fdUploadVideo(file, 'watch');
+  if(!up) return false;
+  if(!Array.isArray(STATE.teamVideos)) STATE.teamVideos = [];
+  const title = (file.name || 'Video').replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').slice(0, 80) || 'Video';
+  STATE.teamVideos.unshift({
+    id: uid(), title, url: up.url, key: up.key, size: up.size, category: 'General',
+    addedBy: (STATE.me && STATE.me.name) || 'Team',
+    ts: new Date().toLocaleString([], {dateStyle:'short', timeStyle:'short'}),
+    tsNum: Date.now(),
+  });
+  saveState();
+  try { renderWatch(); } catch(_){}
+  mediasSchedulePush();
+  toast('Video shared to Team Watch ✓');
+  try { pushNotification('chat', 'Shared to Team Watch: ' + title, (STATE.me && STATE.me.name) || ''); } catch(_){}
+  return true;
+}
+function deleteTeamVideo(id){
+  const v = (STATE.teamVideos || []).find(x => x.id === id);
+  if(!v) return;
+  const mine = STATE.me && v.addedBy === STATE.me.name;
+  if(!mine && !isMasterUser()){ toast('Only the person who added it (or Jerrod) can delete this video','warn'); return; }
+  if(!confirm('Delete this video for everyone?')) return;
+  fdDeleteStorageUrl(v.url);
+  STATE.teamVideos = STATE.teamVideos.filter(x => x.id !== id);
+  saveState();
+  renderWatch();
+  mediasDeleteItem('watch', id);
+}
 // One-click: move every existing inline (base64) image to R2. User-triggered.
 async function fdMigrateImagesToCloud(){
   if(!lbSyncEnabled()){ toast('Sync not configured on this device — cannot move images','warn'); return; }
@@ -13169,7 +13254,12 @@ async function fdUploadFile(file, folder){
 /* v22.112: old fdDeleteStorageUrl removed; R2 version below */
 
 async function handleFiles(fileList, cat){
-  const arr = Array.from(fileList);
+  let arr = Array.from(fileList);
+  // v22.137: videos go to R2 + Team Watch (shared), never into localStorage
+  const vids = arr.filter(fdIsVideoFile);
+  arr = arr.filter(f => !fdIsVideoFile(f));
+  for(const v of vids){ await fdAddTeamVideo(v); }
+  if(!arr.length) return;
   for(const f of arr){
     if(f.size > 8 * 1024 * 1024){
       if(!confirm(`"${f.name}" is ${(f.size/1024/1024).toFixed(1)}MB — adding it may slow the dashboard. Continue?`)) continue;
@@ -15501,6 +15591,8 @@ const CHANNELS = [
 ];
 let currentChannel = 'general';
 let pendingChatImage = null;
+let pendingChatVideo = null;      // v22.137 — R2 video URL attached to the next chat message
+let pendingChatVideoKey = null;
 let pendingChatImageKey = null;   // v22.90 — R2 object key for the pending attach, so it can be cleaned up on delete
 let _chatDirty = new Set();       // v22.90 — dirty row keys 'chat:{channel}:{id}' awaiting push
 let _chatPushTimer = null;
@@ -15537,6 +15629,7 @@ function renderChat(){
             <div class="who">${escapeHtml(m.author)}</div>
             <div>${escapeHtml(m.text||'')}</div>
             ${m.image ? `<img src="${m.image}" onclick="previewImage('${escapeAttr(m.image)}','Chat image')" />` : ''}
+            ${m.video ? `<video src="${escapeAttr(m.video)}" controls playsinline preload="metadata"></video>` : ''}
             <div class="ts">${escapeHtml(m.ts)}</div>
           </div>
           <button class="del" onclick="deleteMsg('${m.id}')">✕</button>
@@ -15570,7 +15663,7 @@ function updateChatBadge(){
 }
 function sendChat(){
   const txt = document.getElementById('chatInput').value.trim();
-  if(!txt && !pendingChatImage) return;
+  if(!txt && !pendingChatImage && !pendingChatVideo) return;
   if(!STATE.me.name){ toast('Sign in first to send messages','warn'); return; }
   if(!STATE.chat[currentChannel]) STATE.chat[currentChannel] = [];
   const id = uid();
@@ -15579,6 +15672,7 @@ function sendChat(){
     id, author: STATE.me.name, text: txt,
     image: pendingChatImage, imageKey: pendingChatImageKey, ts, tsNum: Date.now(),
   };
+  if(pendingChatVideo){ msgObj.video = pendingChatVideo; msgObj.videoKey = pendingChatVideoKey; }
   STATE.chat[currentChannel].push(msgObj);
   fdSendMessage('chat', currentChannel, msgObj);
   if(txt){
@@ -15591,6 +15685,8 @@ function sendChat(){
   document.getElementById('chatInput').value = '';
   pendingChatImage = null;
   pendingChatImageKey = null;
+  pendingChatVideo = null;
+  pendingChatVideoKey = null;
   saveState();
   renderChat();
   markChannelRead(currentChannel);
@@ -15643,6 +15739,15 @@ async function chatDeleteImage(key){
 async function chatAttach(e){
   const f = e.target.files[0];
   if(!f) return;
+  if(fdIsVideoFile(f)){
+    const vup = await fdUploadVideo(f, 'chat/' + currentChannel);
+    e.target.value = '';
+    if(!vup) return;
+    pendingChatVideo = vup.url;
+    pendingChatVideoKey = vup.key;
+    toast('Video attached — type a caption and send');
+    return;
+  }
   toast('Attaching photo…');
   const up = await chatUploadImage(f);
   e.target.value = '';
@@ -15656,6 +15761,7 @@ function deleteMsg(id){
   const msg = (STATE.chat[currentChannel] || []).find(m => m.id === id);
   if(msg && msg.imageKey) chatDeleteImage(msg.imageKey);
   else if(msg && msg.image) fdDeleteStorageUrl(msg.image);
+  if(msg && msg.videoKey) chatDeleteImage(msg.videoKey);
   STATE.chat[currentChannel] = STATE.chat[currentChannel].filter(m => m.id !== id);
   fdTombstoneMessage(id);   // v21.0 — remember it's deleted so sync can't resurrect it
   saveState();
@@ -15669,6 +15775,7 @@ function clearChannel(){
     if(m && m.id){ fdTombstoneMessage(m.id); fdDeleteCloudMessage(m.id, currentChannel); }
     if(m && m.imageKey) chatDeleteImage(m.imageKey);
     else if(m && m.image) fdDeleteStorageUrl(m.image);
+    if(m && m.videoKey) chatDeleteImage(m.videoKey);
   });
   STATE.chat[currentChannel] = [];
   STATE.chatLastRead[currentChannel] = 0;
@@ -16313,7 +16420,7 @@ function detectPlatform(url){
   return 'other';
 }
 function platformLabel(p){
-  return ({yt:'YouTube',fb:'Facebook',ig:'Instagram',tt:'TikTok',vm:'Vimeo',tw:'X/Twitter',li:'LinkedIn',other:'Link'})[p] || 'Link';
+  return ({yt:'YouTube',fb:'Facebook',ig:'Instagram',tt:'TikTok',vm:'Vimeo',tw:'X/Twitter',li:'LinkedIn',video:'Video',other:'Link'})[p] || 'Link';
 }
 function youtubeId(url){
   const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
@@ -16378,6 +16485,10 @@ function renderWatch(){
   // Combine: links + video files from vault
   const items = [];
   STATE.teamLinks.forEach(l => items.push({...l, kind:'link'}));
+  (STATE.teamVideos || []).forEach(v => items.push({
+    id:v.id, title:v.title, url:v.url, platform:'video', category:v.category||'General',
+    note:v.note||'', addedBy:v.addedBy, ts:v.ts||'', kind:'teamvideo',
+  }));
   STATE.files.filter(f => (f.type||'').startsWith('video/')).forEach(f => items.push({
     id:f.id, title:f.name, url:f.dataUrl, platform:'other', category:'General',
     note:'Uploaded video', addedBy:'File Vault', ts:'', kind:'video',
@@ -16392,8 +16503,8 @@ function renderWatch(){
   }
   grid.innerHTML = filtered.map(i => {
     let thumbHtml = '';
-    if(i.kind === 'video'){
-      thumbHtml = `<video src="${i.url}" controls preload="metadata"></video>`;
+    if(i.kind === 'video' || i.kind === 'teamvideo'){
+      thumbHtml = `<video src="${escapeAttr(i.url)}" controls playsinline preload="metadata"></video>`;
     } else if(i.platform === 'yt'){
       const yid = youtubeId(i.url);
       if(yid) thumbHtml = `<iframe src="https://www.youtube.com/embed/${yid}" allowfullscreen></iframe>`;
@@ -16408,7 +16519,7 @@ function renderWatch(){
     return `
       <div class="watch-card">
         <div class="actions">
-          ${i.kind==='link'?`<button onclick="deleteLink('${i.id}')" title="Delete">✕</button>`:''}
+          ${i.kind==='link'?`<button onclick="deleteLink('${i.id}')" title="Delete">✕</button>`:''}${i.kind==='teamvideo'?`<button onclick="deleteTeamVideo('${i.id}')" title="Delete">✕</button>`:''}
         </div>
         <div class="thumb">${thumbHtml}</div>
         <div class="body">
