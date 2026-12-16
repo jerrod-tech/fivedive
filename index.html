@@ -173,6 +173,12 @@
   .app-switch-btn.dailyfill:hover{background:rgba(88,166,255,.08);border-color:rgba(88,166,255,.6)}
   .app-switch-btn.sendbar{border-color:rgba(255,45,126,.35);color:#ff5c9a}
   .app-switch-btn.sendbar:hover{background:rgba(255,45,126,.08);border-color:rgba(255,45,126,.65)}
+  /* v22.145 Documents library */
+  .doc-cat{margin:16px 0 8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--text-mute)}
+  .doc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel-2);margin-bottom:7px}
+  .doc-main{flex:1 1 200px;min-width:0}.doc-main strong{display:block;font-size:14.5px}.doc-main span{display:block;font-size:12px;color:var(--text-dim);margin-top:2px}
+  .doc-acts{display:flex;gap:6px;flex-wrap:wrap}.doc-acts .btn{min-height:36px;display:inline-flex;align-items:center;text-decoration:none}
+  .doc-empty{padding:16px;border:1px dashed var(--border);border-radius:10px;font-size:13px;color:var(--text-dim);text-align:center}
   /* v22.144 Merch log */
   .mch-tile{border-color:rgba(226,181,82,.4)!important;background:linear-gradient(135deg,rgba(226,181,82,.12),rgba(226,181,82,.03))!important}
   .mch-tile .sba-ico{background:rgba(226,181,82,.16)!important;color:var(--gold)!important}
@@ -4134,7 +4140,7 @@
         <button class="btn btn-primary" onclick="lockProceedFromPick()">Continue →</button>
       </div>
       <div class="lock-msg" id="lockMsgPick"></div>
-      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.144</div>
+      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.145</div>
     </div>
 
     <!-- Stage: Setup (first time for this account) -->
@@ -4360,6 +4366,10 @@
     <div class="nav-item" data-page="manuals">
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       Training Manuals
+    </div>
+    <div class="nav-item" data-page="docs">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+      Forms &amp; Documents
     </div>
     <div class="nav-item" data-page="frameworks">
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -5542,6 +5552,7 @@
           <div class="page-subtitle">2026 manual suite.</div>
         </div>
       </div>
+      <div id="manualsDocs" style="margin-bottom:14px"></div>
       <div class="grid grid-3" id="manualsGrid"></div>
     </section>
 
@@ -5731,6 +5742,17 @@
     </section>
 
     <!-- ========= STAFF DIRECTORY ========= -->
+    <section class="page" id="page-docs">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Forms &amp; Documents</h1>
+          <div class="page-subtitle">Open, print or download — no need to look for the file</div>
+        </div>
+      </div>
+      <input class="search-box" id="docsSearch" placeholder="Search documents…" oninput="fdDocsPage()" style="width:100%;margin-bottom:6px" />
+      <div id="docsList"></div>
+    </section>
+
     <section class="page" id="page-merch">
       <div class="topbar">
         <div>
@@ -6281,7 +6303,7 @@
 
       <div class="section-strip"><span class="label">About</span></div>
       <div class="card">
-        <div class="stat-row"><span class="k">Version</span><span class="v">v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync))))))))))))))))))))))))))))))))</span></div>
+        <div class="stat-row"><span class="k">Version</span><span class="v">v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync))))))))))))))))))))))))))))))))</span></div>
         <div class="stat-row"><span class="k">Storage Used</span><span class="v" id="storageUsed">—</span></div>
         <div class="stat-row"><span class="k">Last Backup</span><span class="v" id="lastBackup">never</span></div>
         <div class="stat-row"><span class="k">This Device</span><span class="v" id="deviceInfo">—</span></div>
@@ -7979,7 +8001,7 @@ The gap between where you are and where you want to be is a training problem. An
       { id:'s8', firstName:'Alyssa', lastName:'Carson', role:'Cash', email:'alyssa.h.carson@hotmail.com', phone:'(403)-506-9309', startDate:'2014-09-20', notes:'Dept: Cash', clockId:'9309', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
       { id:'s9', firstName:'Giovonna', lastName:'Carson', role:'Cash', email:'giovonnamcarson@gmail.com', phone:'(780)-915-8143', startDate:'2026-02-18', notes:'Dept: Cash', clockId:'34311', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
       { id:'s10', firstName:'Paige', lastName:'Chapman', role:'Server', email:'paigechapman2000@outlook.com', phone:'(780)-860-6544', startDate:'2026-04-25', notes:'Dept: FOH', clockId:'6544', proserve:'17123230268', proserveExpiry:'2031-04-21', protect:'', protectExpiry:'', active:true },
-      { id:'s11', firstName:'Lucija', lastName:'Cincak', role:'Server', email:'lucijacincak14@gmail.com', phone:'(825)-582-2004', startDate:'2026-04-25', notes:'Dept: FOH', clockId:'4002', proserve:'202207130105', proserveExpiry:'2027-07-13', protect:'', protectExpiry:'', active:true },
+      { id:'s11', firstName:'Lucija', lastName:'Cincak', role:'Server', email:'lucijacincak14@gmail.com', phone:'(825)-582-2004', startDate:'2026-04-25', notes:'Dept: FOH', clockId:'4002', proserve:'202207130105', proserveExpiry:'2027-07-13', protect:'', protectExpiry:'', active:false },
       { id:'s12', firstName:'Bennett', lastName:'Collin', role:'Line Cook', email:'bennettcollin24@gmail.com', phone:'(587)-609-7326', startDate:'2024-03-15', notes:'Dept: BOH', clockId:'7326', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
       { id:'s13', firstName:'Ethan', lastName:'Cruces', role:'Line Cook', email:'ethancruces@gmail.com', phone:'(780)-242-7208', startDate:'2024-07-29', notes:'', clockId:'7208', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
       { id:'s14', firstName:'Kayla', lastName:'Doyle', role:'Server', email:'doylekayla37@gmail.com', phone:'(519)-909-2792', startDate:'2025-11-19', notes:'Dept: FOH', clockId:'2792', proserve:'171238985', proserveExpiry:'2029-12-29', protect:'', protectExpiry:'', active:true },
@@ -8008,6 +8030,7 @@ The gap between where you are and where you want to be is a training problem. An
       { id:'s37', firstName:'Whitney', lastName:'Van Blokland', role:'BOH Manager', email:'whitneyvanblokland@gmail.com', phone:'(587)-501-0027', startDate:'2020-11-24', notes:'Dept: BOH', clockId:'27', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
       { id:'s38', firstName:'Austin', lastName:'Vanier', role:'Line Cook', email:'Ozzythebomb1997@gmail.com', phone:'(780)-399-5521', startDate:'2025-11-21', notes:'Dept: BOH', clockId:'5522', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
       { id:'s39', firstName:'Corey', lastName:'Watson', role:'Line Cook', email:'itdoesntmatterwhatmynameis.69@gmail.com', phone:'(780)-233-6898', startDate:'2026-04-11', notes:'Dept: BOH', clockId:'6898', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
+      ...fdNewStaff145(),
     ],
     reviewLinks: {
       google: 'https://www.google.com/search?q=Five+%26+Dive+West+Edmonton+Mall',
@@ -8102,6 +8125,7 @@ function loadState(){
     migrateLeadershipV185(merged);
     migrateRosterV22123(merged);
     migrateRosterV22124(merged);
+    migrateRosterV22145(merged);
     migrateBohDailyOpsV192(merged);
     migrateLeadershipEmpty(merged);
     return merged;
@@ -9572,6 +9596,7 @@ function switchPage(id, opts){
   if(id === 'dm') { renderDmList(); }
   if(id === 'staff') renderStaffDirectory();
   if(id === 'merch') mchOpen();
+  if(id === 'docs') fdDocsPage();
   if(id === 'staffprofile') renderStaffProfile();
   if(id === 'reviews') renderReviewLinks();
   if(id === 'menu') renderMenu();
@@ -10874,6 +10899,7 @@ function renderProgramming(){
 // MANUALS
 // ============================================================
 function renderManuals(){
+  try { const b = document.getElementById('manualsDocs'); if(b){ fdDocsRender('manualsDocs', ['Training Manuals','Tests & Quizzes']); if(b.innerHTML.trim()) b.innerHTML = '<h3 class="doc-cat" style="margin-top:0">Official 2026 training documents · view, print or download</h3>' + b.innerHTML; } } catch(_){}
   const grid = document.getElementById('manualsGrid');
   grid.innerHTML = MANUALS.map(m => `
     <div class="card" style="cursor:pointer" onclick="openManual('${m.id}')">
@@ -18577,6 +18603,87 @@ function mchVaSave(key){
   const r = mchCommit(v.drafts, v.raw);
   toast(r.saved.length ? 'Saved ' + r.saved.length + ' merch entr' + (r.saved.length === 1 ? 'y' : 'ies') : 'Could not save — open Merch and check it', r.saved.length ? 'success' : 'warn');
   try { toggleVA(); } catch(_){}
+}
+
+// ============================================================
+// v22.145: DOCUMENTS LIBRARY — Word/Excel templates, manuals, recipe sheets and checklists that staff can
+// View, Print or Download straight from the CC. Files live in the repo's templates/ folder (free GitHub Pages
+// hosting, nothing in D1, no polling): a PDF copy for viewing/printing + the original .docx/.xlsx for download.
+// To add one: drop name.pdf + name.docx (or .xlsx) into templates/ and add a line to FD_DOCS.
+// ============================================================
+const FD_DOCS_VER = '22145';
+const FD_DOC_CATS = ['Training Manuals', 'Tests & Quizzes', 'Cocktail & Drink Recipes', 'Checklists', 'Templates'];
+const FD_DOCS = [
+  { id:'srv-manual', cat:'Training Manuals', title:'Server Training Manual', file:'Server_Training_Manual', ext:'docx', pages:11, desc:'6-shift server training checklist' },
+  { id:'bar-manual', cat:'Training Manuals', title:'Bartender Training Manual', file:'Bartender_Training_Manual', ext:'docx', pages:7, desc:'Bartender training checklist and standards' },
+  { id:'bar-duties', cat:'Training Manuals', title:'Bar Duties Training', file:'Bar_Duties_TRAINING', ext:'docx', pages:8, desc:'Bar duties for trainees' },
+  { id:'menu-pack', cat:'Training Manuals', title:'New Menu Learning Package', file:'New_Menu_Learning_Package', ext:'docx', pages:3, desc:'Learn the new menu' },
+  { id:'srv-test', cat:'Tests & Quizzes', title:'Server Food & Drink Test', file:'Server_Food_Drink_Test', ext:'docx', pages:10, desc:'Printable menu knowledge test' },
+  { id:'dive-cocktails', cat:'Cocktail & Drink Recipes', title:'Dive Cocktails', file:'Dive_Cocktails_Printable', ext:'docx', pages:1, desc:'Printable one-pager' },
+  { id:'summer-cocktails', cat:'Cocktail & Drink Recipes', title:'Summer Cocktails', file:'Summer_Cocktail_Printable', ext:'docx', pages:1, desc:'Printable one-pager' },
+  { id:'mocktails', cat:'Cocktail & Drink Recipes', title:'Mocktails', file:'Mocktail_Printable', ext:'docx', pages:1, desc:'Printable one-pager' },
+  { id:'foh-recipes', cat:'Cocktail & Drink Recipes', title:'FOH Cocktail Recipes', file:'FOH_Cocktail_Recipes', ext:'docx', pages:4, desc:'Full recipe list for FOH' },
+  { id:'bar-cleaning', cat:'Checklists', title:'Bar Cleaning List 2026', file:'Bar_Cleaning_List_2026', ext:'docx', pages:5, desc:'Bar cleaning checklist' },
+  { id:'weights-2027', cat:'Templates', title:'2027 Weights Template', file:'FD_2027_Weights_template', ext:'xlsx', pages:6, desc:'Bar weight sheets (Excel)', mgr:true }
+];
+function fdDocUrl(d, ext){ return 'templates/' + d.file + '.' + ext + '?v=' + FD_DOCS_VER; }
+function fdDocVisible(d){ return !d.mgr || (typeof fdSystemsAllowed === 'function' && fdSystemsAllowed()); }
+function fdDocsRowHtml(d){
+  const orig = d.ext === 'xlsx' ? 'Excel' : 'Word';
+  return '<div class="doc-row"><div class="doc-main"><strong>' + escapeHtml(d.title) + '</strong><span>' + escapeHtml(d.desc) + ' · ' + d.pages + ' page' + (d.pages === 1 ? '' : 's') + (d.mgr ? ' · managers only' : '') + '</span></div>' +
+    '<div class="doc-acts"><button class="btn btn-sm btn-primary" onclick="fdDocView(\'' + d.id + '\')">View</button>' +
+    '<button class="btn btn-sm" onclick="fdDocPrint(\'' + d.id + '\')">Print</button>' +
+    '<a class="btn btn-sm" href="' + fdDocUrl(d, d.ext) + '" download="' + escapeAttr(d.file + '.' + d.ext) + '">' + orig + '</a></div></div>';
+}
+// cats: array of categories to show (omit = all); box: element id
+function fdDocsRender(boxId, cats, query){
+  const el = document.getElementById(boxId); if(!el) return;
+  const q = mchNorm(query || '');
+  const out = (cats || FD_DOC_CATS).map(cat => {
+    const rows = FD_DOCS.filter(d => d.cat === cat && fdDocVisible(d) && (!q || mchNorm(d.title + ' ' + d.desc + ' ' + d.cat).indexOf(q) >= 0));
+    return rows.length ? '<h3 class="doc-cat">' + escapeHtml(cat) + '</h3>' + rows.map(fdDocsRowHtml).join('') : '';
+  }).join('');
+  el.innerHTML = out || '<div class="doc-empty">No documents match.</div>';
+}
+function fdDocsPage(){ fdDocsRender('docsList', null, (document.getElementById('docsSearch') || {}).value || ''); }
+function fdDocById(id){ return FD_DOCS.find(d => d.id === id); }
+function fdDocView(id){
+  const d = fdDocById(id); if(!d) return;
+  const w = window.open(fdDocUrl(d, 'pdf'), '_blank'); if(!w) location.href = fdDocUrl(d, 'pdf');
+}
+function fdDocPrint(id){
+  const d = fdDocById(id); if(!d) return;
+  const ios = /iP(ad|hone|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if(ios){ fdDocView(id); toast('Tap the share icon, then Print', 'success'); return; }   // iOS can't print from a hidden frame
+  let f = document.getElementById('fdPrintFrame'); if(f) f.remove();
+  f = document.createElement('iframe'); f.id = 'fdPrintFrame'; f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch(_){ fdDocView(id); } };
+  f.src = fdDocUrl(d, 'pdf'); document.body.appendChild(f);
+}
+
+// v22.145: roster update from the Dec 14–20 schedule. Fixed ids so every device gets the same people
+// (saved rosters override code defaults, so a migration is what actually reaches old installs).
+function fdNewStaff145(){
+  const mk = (n, f, l, role, dept, note) => ({ id:'s' + n, firstName:f, lastName:l, role:role, email:'', phone:'', startDate:'', notes:(note ? note + ' · ' : '') + 'Dept: ' + dept + ' · Added Dec 2026', clockId:'', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true });
+  return [
+    mk(40, 'Ryan', 'Davis', 'Server', 'FOH', 'Role to confirm'),
+    mk(41, 'Ella', 'Sherling', 'Server', 'FOH'),
+    mk(42, 'Natalie', 'Shade', 'Server', 'FOH'),
+    mk(43, 'Nate', 'Cunningham', 'Line Cook', 'BOH'),
+    mk(44, 'Dani', 'Gomes', 'Bartender', 'FOH'),
+    mk(45, 'Claire', 'Cinq-Mars', 'Server', 'FOH'),
+    mk(46, 'Tanisha', 'Nkunzi', 'Host / Security', 'FOH'),
+    mk(47, 'Koralyn', 'Chau', 'Server', 'FOH'),
+    mk(48, 'Megan', 'Parker', 'Server', 'FOH', 'In training')
+  ];
+}
+function migrateRosterV22145(state){
+  if(!state || !Array.isArray(state.staff) || state._rosterV22145Migrated) return;
+  const key = s => (String(s.firstName || '') + ' ' + String(s.lastName || '')).trim().toLowerCase();
+  const have = new Set(state.staff.map(key));
+  fdNewStaff145().forEach(n => { if(!have.has(key(n)) && !state.staff.some(s => s.id === n.id)) state.staff.push(n); });
+  state.staff.forEach(s => { if(/^lucija$/i.test(s.firstName || '') && /^cincak$/i.test(s.lastName || '')) s.active = false; });
+  state._rosterV22145Migrated = true;
 }
 
 // v22.140: Gemini-built inventory systems (open in a new tab). Add a line here to add another button.
