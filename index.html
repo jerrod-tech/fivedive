@@ -173,6 +173,47 @@
   .app-switch-btn.dailyfill:hover{background:rgba(88,166,255,.08);border-color:rgba(88,166,255,.6)}
   .app-switch-btn.sendbar{border-color:rgba(255,45,126,.35);color:#ff5c9a}
   .app-switch-btn.sendbar:hover{background:rgba(255,45,126,.08);border-color:rgba(255,45,126,.65)}
+  /* v22.144 Merch log */
+  .mch-tile{border-color:rgba(226,181,82,.4)!important;background:linear-gradient(135deg,rgba(226,181,82,.12),rgba(226,181,82,.03))!important}
+  .mch-tile .sba-ico{background:rgba(226,181,82,.16)!important;color:var(--gold)!important}
+  .mch-tile .sba-arrow{color:var(--gold)!important}
+  .mch-in{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .mch-in input{flex:1 1 220px;min-width:0}
+  .mch-card{border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;background:var(--panel);margin:10px 0}
+  .mch-card.mch-yes{border-color:rgba(63,185,80,.55)}
+  .mch-card.mch-no{border-color:rgba(255,107,107,.5)}
+  .mch-ans{font-size:16px;font-weight:700;line-height:1.35}
+  .mch-yes .mch-ans{color:var(--green)}
+  .mch-no .mch-ans{color:#ff8b8b}
+  .mch-card ul{margin:8px 0 4px 18px;padding:0;font-size:13px;color:var(--text-dim)}
+  .mch-dim{font-size:12.5px;color:var(--text-dim);margin:2px 0}
+  .mch-heard{font-size:14px;font-style:italic;margin:4px 0 10px}
+  .mch-draft{border-top:1px solid var(--border);padding:10px 0}
+  .mch-draft-grid{display:flex;flex-wrap:wrap;gap:6px}
+  .mch-draft-grid select,.mch-draft-grid input{flex:1 1 150px;min-width:0}
+  .mch-draft-grid .mch-q{flex:0 0 64px}
+  .mch-warn{font-size:12.5px;color:var(--amber);margin-top:6px}
+  .mch-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .mch-tabs{display:flex;gap:6px;margin:14px 0 8px;flex-wrap:wrap}
+  .mch-tabs .btn.active{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+  .mch-row{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:9px 12px;background:var(--panel-2);margin-bottom:7px}
+  .mch-row-main{flex:1;min-width:0}
+  .mch-row-main strong{display:block;font-size:14px}
+  .mch-row-main span{display:block;font-size:12px;color:var(--text-dim);margin-top:2px}
+  .mch-x{min-width:34px}
+  .mch-empty{padding:16px;border:1px dashed var(--border);border-radius:10px;font-size:13px;color:var(--text-dim);text-align:center}
+  .mch-find{width:100%;margin-bottom:8px}
+  .mch-people{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+  .mch-person{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);cursor:pointer;font-size:13.5px}
+  .mch-person b{color:var(--text-mute);font-weight:600}.mch-person b.has{color:var(--gold)}
+  .mch-h{margin:12px 0 4px;font-size:18px}
+  .mch-add{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.mch-add input{flex:1 1 160px}
+  .mch-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel-2);margin-bottom:8px}
+  .mch-item-h{display:flex;justify-content:space-between;align-items:center}
+  .mch-item summary{cursor:pointer;font-size:13px;margin-top:6px}
+  .mch-chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+  .mch-chips span{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--panel-3);border:1px solid var(--border)}
+  .mch-prof{margin-top:12px}.mch-prof-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
   .sba-tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;margin-bottom:16px;padding:14px 16px;border-radius:var(--radius);border:1px solid rgba(255,45,126,.35);background:linear-gradient(135deg,rgba(255,45,126,.10),rgba(255,45,126,.02));color:var(--text);font-family:inherit}
   .sba-tile:hover{border-color:rgba(255,45,126,.7);background:linear-gradient(135deg,rgba(255,45,126,.16),rgba(255,45,126,.04))}
   .sba-tile .sba-ico{flex:0 0 44px;height:44px;border-radius:12px;background:rgba(255,45,126,.16);display:flex;align-items:center;justify-content:center;color:#ff5c9a}
@@ -4093,7 +4134,7 @@
         <button class="btn btn-primary" onclick="lockProceedFromPick()">Continue →</button>
       </div>
       <div class="lock-msg" id="lockMsgPick"></div>
-      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.143</div>
+      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.144</div>
     </div>
 
     <!-- Stage: Setup (first time for this account) -->
@@ -4354,6 +4395,10 @@
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
       Staff Directory
     </div>
+    <div class="fd-sys-only"><div class="nav-item" data-page="merch">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+      Merch Log
+    </div></div>
     <div class="nav-item" data-page="vendors">
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       Vendors &amp; Reps
@@ -4509,6 +4554,7 @@
       </div>
 
       <!-- v22.141: Send Bar App tile (managers only) -->
+      <div class="fd-sys-only"><button class="sba-tile mch-tile" type="button" onclick="switchPage('merch');mchToggleDictate()"><span class="sba-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span><span class="sba-t">Merch Log</span><span class="sba-s">Tap, then say “gave Kayla a Fireball shirt” — or ask if she's got one yet</span></span><span class="sba-arrow">&rsaquo;</span></button></div>
       <div class="fd-sys-only"><button class="sba-tile" type="button" onclick="sbaOpen()"><span class="sba-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/><path d="M9 8l3-3 3 3M12 5v8"/></svg></span><span><span class="sba-t">Send Bar App</span><span class="sba-s">Text, email or copy the bartender count app link for a bartender or new hire</span></span><span class="sba-arrow">&rsaquo;</span></button></div>
 
       <!-- v17.2: Team Targets & Goals -->
@@ -5685,6 +5731,30 @@
     </section>
 
     <!-- ========= STAFF DIRECTORY ========= -->
+    <section class="page" id="page-merch">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Merch Log</h1>
+          <div class="page-subtitle"><span id="mchSummary"></span> · <span id="mchSync">Saved on this device</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="mch-dim" style="margin-bottom:8px">Say or type it — “gave Kayla a Fireball shirt” — or ask “did Kayla get a shirt yet?”</div>
+        <div class="mch-in">
+          <button class="mic-btn" id="mchMic" type="button" onclick="mchToggleDictate()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span>Tap &amp; speak</span></button>
+          <input class="search-box" id="mchInput" placeholder="gave Kayla a Fireball shirt" onkeydown="if(event.key==='Enter'){mchGo()}" autocomplete="off" />
+          <button class="btn btn-primary" onclick="mchGo()">Go</button>
+        </div>
+        <div id="mchResult"></div>
+      </div>
+      <div class="mch-tabs">
+        <button class="btn btn-sm active" id="mchTab-recent" onclick="mchSetTab('recent')">Recent</button>
+        <button class="btn btn-sm" id="mchTab-people" onclick="mchSetTab('people')">People</button>
+        <button class="btn btn-sm" id="mchTab-items" onclick="mchSetTab('items')">Items</button>
+      </div>
+      <div id="mchBody"></div>
+    </section>
+
     <section class="page" id="page-staff">
       <div class="topbar">
         <div>
@@ -6211,7 +6281,7 @@
 
       <div class="section-strip"><span class="label">About</span></div>
       <div class="card">
-        <div class="stat-row"><span class="k">Version</span><span class="v">v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync))))))))))))))))))))))))))))))))</span></div>
+        <div class="stat-row"><span class="k">Version</span><span class="v">v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync))))))))))))))))))))))))))))))))</span></div>
         <div class="stat-row"><span class="k">Storage Used</span><span class="v" id="storageUsed">—</span></div>
         <div class="stat-row"><span class="k">Last Backup</span><span class="v" id="lastBackup">never</span></div>
         <div class="stat-row"><span class="k">This Device</span><span class="v" id="deviceInfo">—</span></div>
@@ -7807,6 +7877,7 @@ The gap between where you are and where you want to be is a training problem. An
     socialTracker: {},
     // v22.141 — Send Bar App: bartender roster + app link (synced via /sync/boh rows with the prefix bar:)
     barApp: { url: '', urlTs: 0, roster: [], deletedKeys: [] },
+    merch: { items: [], log: [], deletedKeys: [] },
     // v22.90 — BOH Kitchen Hub (synced via /sync/boh rows)
     boh: {
       lists: [],         // kanban columns [{id,name,order,ts,by}] — defaults seeded on first open
@@ -9453,6 +9524,11 @@ function switchPage(id, opts){
     toast('Settings is restricted to the master account.','warn');
     id = 'dashboard';
   }
+  // v22.144: Merch Log is managers-only (same group as the Send Bar App).
+  if(id === 'merch' && !(typeof fdSystemsAllowed === 'function' && fdSystemsAllowed())){
+    toast('Merch Log is for managers.','warn');
+    id = 'dashboard';
+  }
   // v22.35: Control Center is master-only.
   if(id === 'control' && !isMasterUser()){
     toast('Control Center is restricted to the master account.','warn');
@@ -9495,6 +9571,7 @@ function switchPage(id, opts){
   if(id === 'control' && isMasterUser()) renderControlCenter();  // v22.35
   if(id === 'dm') { renderDmList(); }
   if(id === 'staff') renderStaffDirectory();
+  if(id === 'merch') mchOpen();
   if(id === 'staffprofile') renderStaffProfile();
   if(id === 'reviews') renderReviewLinks();
   if(id === 'menu') renderMenu();
@@ -17798,6 +17875,710 @@ async function sbaCopy(id){
   }
   if(ok) toast('Link copied for ' + sbaFirst(r.name)); else window.prompt('Copy this link:', link);
 }
+// ============================================================
+// v22.144: MERCH LOG — who got which shirt / hat / swag, and when.
+// Say or type "gave Kayla a Fireball shirt" -> it is filed under Kayla. Ask "did Kayla get a shirt yet?"
+// and it answers yes/no with the date. Local-first (STATE.merch); shares between managers through the
+// existing /sync/boh table under the prefix "merch:" (per-row newest-ts-wins, 3 s debounced push, pull when
+// the Merch page opens, persistent delete queue). No Worker change, no AI call, no polling.
+// This first half is pure logic (parsing + answering) so it can be tested without a browser.
+// ============================================================
+const MCH_P_LOG = 'merch:log:', MCH_P_ITEM = 'merch:item:';
+
+// kind -> phrases that mean it (longest first inside each list; matched as whole words)
+const MCH_KINDS = [
+  ['shirt',   ['tee shirts','tee shirt','t shirts','t shirt','tshirts','tshirt','shirts','shirt','tees','tee']],
+  ['hoodie',  ['hoodies','hoodie','sweatshirts','sweatshirt','sweaters','sweater','crewnecks','crewneck']],
+  ['hat',     ['hats','hat','caps','cap','toques','toque','beanies','beanie']],
+  ['tank',    ['tank tops','tank top','tanks','tank']],
+  ['jacket',  ['jackets','jacket']],
+  ['koozie',  ['koozies','koozie','coozies','coozie']],
+  ['glass',   ['pint glasses','pint glass','shot glasses','shot glass','glasses','glass']],
+  ['lanyard', ['lanyards','lanyard']],
+  ['apron',   ['aprons','apron']],
+  ['sticker', ['stickers','sticker']],
+  ['poster',  ['posters','poster']]
+];
+// Kinds that are safe to treat as "merch talk" when the red-mic assistant hears them (glass/poster/sticker are not:
+// "broken glass" or "poster for Friday" are not merch).
+const MCH_KIND_STRONG = { shirt:1, hoodie:1, hat:1, tank:1, jacket:1, koozie:1, lanyard:1, apron:1 };
+const MCH_KIND_RES = MCH_KINDS.map(k => [k[0], k[1].map(p => ({ p: p, re: new RegExp('(?:^| )' + p.replace(/ /g, ' ') + '(?= |$)') }))]);
+
+// Spellings a speech engine tends to give for the roster's names (first-name -> alternates).
+const MCH_NICK = {
+  mackenzie:['kenzi','kenzie','kenz','mckenzie','mckenzi'], katelyn:['kaitlyn','caitlyn','katelynn','kaitlin','katelin','caitlin'],
+  lauryn:['lauren','loren','lauryne','laurin'], braelynn:['braelyn','brailyn','brylynn','braylin','brayleigh'],
+  giovonna:['giovanna','giovana','geovanna','giovonna'], brittney:['britney','brittany','britt','britany'],
+  marc:['mark'], matt:['matthew'], gregg:['greg'], eric:['erik','erick'], jerrod:['jared','jarrod','jerod','gerrod','jerrid'],
+  haley:['hayley','hailey','haylee','hailee'], paige:['page'], payton:['peyton','paton'], corey:['cory','kory'],
+  celine:['seline','selene','celene'], reese:['reece','rees'], alyssa:['alisa','alissa','alysa'], lucija:['lucia'],
+  bennett:['bennet'], kayla:['kaela','kyla','cayla'], ethan:['ethen'], whitney:['whitny']
+};
+
+// words that are never a person's name
+const MCH_STOP = new Set(('a an the one two three four five six seven eight nine ten and or to for of on in at by with from into out up ' +
+  'gave give gives giving given got get gets getting getting handed hand hands issued issue received receive receives sent send passed pass ' +
+  'delivered deliver took take takes picked some another also plus just ive i me my we us our you your he she they them him her his hers their ' +
+  'yet already ever never still any anyone anybody everyone everybody who whos what whats which when how many much did does do has have had ' +
+  'is was were are be been not no dont didnt hasnt havent hadnt doesnt without missing need needs needed still new free swag merch merchandise ' +
+  'staff team member members person people guy guys girl girls each both all every please note log logged record recorded add show list check ' +
+  'tell find look that this these those it its if so then than there here today tonight yesterday morning afternoon evening night last ago ' +
+  'size sized extra small medium large xl xxl xs time times x more same other thing things stuff item items gift gifted bonus extra ' +
+  'gotten given anything something nothing everything else since before after again back away whatever ones gonna wanna wants want would should could may might will shall cant wont').split(' '));
+
+const MCH_NUMW = { a:1, an:1, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, a_couple:2, couple:2, pair:2 };
+const MCH_MONTHS = { jan:1, january:1, feb:2, february:2, mar:3, march:3, apr:4, april:4, may:5, jun:6, june:6, jul:7, july:7, aug:8, august:8, sep:9, sept:9, september:9, oct:10, october:10, nov:11, november:11, dec:12, december:12 };
+const MCH_DOW = { sunday:0, monday:1, tuesday:2, tues:2, wednesday:3, thursday:4, thurs:4, friday:5, saturday:6 };
+
+function mchEsc(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function mchNorm(s){
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[\u2018\u2019\u02bc\u00b4`]/g, "'").replace(/'/g, '')
+    .replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function mchTitle(s){ return String(s || '').replace(/\b([a-z])/g, (m, c) => c.toUpperCase()); }
+function mchPad(n){ return (n < 10 ? '0' : '') + n; }
+function mchYmd(d){ return d.getFullYear() + '-' + mchPad(d.getMonth() + 1) + '-' + mchPad(d.getDate()); }
+function mchDateOf(ymd){ const p = String(ymd).split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
+function mchAddDays(ymd, n){ const d = mchDateOf(ymd); d.setDate(d.getDate() + n); return mchYmd(d); }
+function mchDaysBetween(a, b){ return Math.round((mchDateOf(b) - mchDateOf(a)) / 86400000); }
+function mchFmtDate(ymd){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(ymd || ''))) return String(ymd || '');
+  try { return mchDateOf(ymd).toLocaleDateString('en-CA', { weekday:'short', month:'short', day:'numeric', year:'numeric' }); } catch(_){ return ymd; }
+}
+function mchAgo(ymd, today){
+  const n = mchDaysBetween(ymd, today);
+  if(n === 0) return 'today'; if(n === 1) return 'yesterday'; if(n > 1 && n < 60) return n + ' days ago';
+  if(n < 0) return 'in ' + (-n) + ' days'; return '';
+}
+function mchLev(a, b){
+  if(a === b) return 0; if(!a.length) return b.length; if(!b.length) return a.length;
+  let prev = []; for(let j = 0; j <= b.length; j++) prev[j] = j;
+  for(let i = 1; i <= a.length; i++){
+    const cur = [i];
+    for(let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+// ---------- staff + catalog helpers ----------
+function mchStaffList(){
+  return (STATE.staff || []).map(s => {
+    const first = String(s.firstName || '').trim(), last = String(s.lastName || '').trim();
+    const ln = mchNorm(last);
+    return { id: s.id, first: first, last: last, name: (first + ' ' + last).trim(), active: s.active !== false,
+             fn: mchNorm(first).split(' ')[0] || '', ln: ln, lt: ln ? ln.split(' ') : [] };
+  });
+}
+function mchStaffIndex(staff){
+  const first = new Map(), last = new Map();
+  const put = (m, k, s) => { if(!k) return; if(!m.has(k)) m.set(k, []); const a = m.get(k); if(a.indexOf(s) < 0) a.push(s); };
+  staff.forEach(s => {
+    put(first, s.fn, s);
+    (MCH_NICK[s.fn] || []).forEach(a => put(first, a, s));
+    s.lt.forEach(t => { if(t.length >= 3) put(last, t, s); });
+  });
+  return { first: first, last: last, staff: staff };
+}
+function mchItemKeys(it){
+  const keys = new Set();
+  const add = x => { x = mchNorm(x); if(x.length >= 2) keys.add(x); };
+  add(it.brand);
+  String(it.aliases || '').split(/[,;|]/).forEach(add);
+  Array.from(keys).forEach(k => { if(/s$/.test(k) && k.length > 3) keys.add(k.slice(0, -1)); });
+  return Array.from(keys).sort((a, b) => b.length - a.length);
+}
+function mchItemName(brand, kind){ return (brand ? brand + ' ' : '') + (kind || 'item'); }
+function mchCtx(){
+  const m = mchS();
+  return { today: mchYmd(new Date()), staff: mchStaffList(), items: m.items.slice(), log: m.log };
+}
+
+// ---------- date ----------
+function mchParseDate(norm, today){
+  let s = ' ' + norm + ' ', ymd = '', m;
+  const cut = x => { s = s.replace(x, ' '); };
+  if((m = / (20\d\d) (\d{1,2}) (\d{1,2}) /.exec(s))){ ymd = m[1] + '-' + mchPad(+m[2]) + '-' + mchPad(+m[3]); cut(m[0]); }
+  else if((m = / (\d{1,2}) days? ago /.exec(s))){ ymd = mchAddDays(today, -(+m[1])); cut(m[0]); }
+  else if(/ day before yesterday /.test(s)){ ymd = mchAddDays(today, -2); cut(' day before yesterday '); }
+  else if(/ (yesterday|last night) /.test(s)){ ymd = mchAddDays(today, -1); s = s.replace(/ (yesterday|last night) /, ' '); }
+  else if(/ (today|tonight|this morning|this afternoon|this evening|earlier today|just now|right now) /.test(s)){ ymd = today; s = s.replace(/ (today|tonight|this morning|this afternoon|this evening|earlier today|just now|right now) /, ' '); }
+  else if((m = new RegExp(' (' + Object.keys(MCH_MONTHS).join('|') + ') (\\d{1,2})(?: (?:st|nd|rd|th))?(?: (20\\d\\d))? ').exec(s)) && +m[2] >= 1 && +m[2] <= 31){
+    const mo = MCH_MONTHS[m[1]], t = mchDateOf(today); let y = m[3] ? +m[3] : t.getFullYear();
+    let cand = y + '-' + mchPad(mo) + '-' + mchPad(+m[2]);
+    if(!m[3] && cand > today) cand = (y - 1) + '-' + mchPad(mo) + '-' + mchPad(+m[2]);
+    ymd = cand; cut(m[0]);
+  }
+  else if((m = new RegExp(' (?:(last|this past|this|on) )?(' + Object.keys(MCH_DOW).join('|') + ') ').exec(s))){
+    const want = MCH_DOW[m[2]], have = mchDateOf(today).getDay();
+    let delta = (have - want + 7) % 7;
+    if(delta === 0 && m[1] === 'last') delta = 7;
+    ymd = mchAddDays(today, -delta); cut(m[0]);
+  }
+  return { ymd: ymd, rest: s.replace(/\s+/g, ' ').trim() };
+}
+
+// ---------- item (brand + kind + qty + size) ----------
+// seg is a normalized string. Returns what it found and the text left over for name matching.
+function mchParseItem(seg, items, nameTokens){
+  let s = ' ' + seg + ' ', size = '', qty = 0, m;
+  // size
+  if((m = / (?:size )?(xxxl|3xl|xxl|2xl|xl|xs|extra large|extra small|small|medium|large)(?= ) /.exec(s) || / (?:size )(s|m|l) /.exec(s))){
+    size = m[1].replace('extra large', 'XL').replace('extra small', 'XS'); size = size.length <= 4 ? size.toUpperCase() : mchTitle(size);
+    s = s.replace(m[0], ' ');
+  }
+  s = s.replace(/\s+/g, ' ').trim();
+  // kind: earliest whole-word hit
+  let kind = '', kIdx = -1, kLen = 0;
+  MCH_KIND_RES.forEach(k => k[1].forEach(o => {
+    const mm = o.re.exec(s); if(!mm) return;
+    const idx = mm.index + (mm[0].charAt(0) === ' ' ? 1 : 0);
+    if(kIdx < 0 || idx < kIdx || (idx === kIdx && o.p.length > kLen)){ kind = k[0]; kIdx = idx; kLen = o.p.length; }
+  }));
+  // brand from the catalog (longest key wins; every item that matched at that spot is a candidate)
+  let best = null; const hits = [];
+  items.forEach(it => mchItemKeys(it).forEach(key => {
+    const mm = new RegExp('(?:^| )' + mchEsc(key) + '(?= |$)').exec(s); if(!mm) return;
+    const idx = mm.index + (mm[0].charAt(0) === ' ' ? 1 : 0);
+    hits.push({ it: it, idx: idx, len: key.length });
+    if(!best || key.length > best.len) best = { idx: idx, len: key.length };
+  }));
+  const cands = best ? Array.from(new Set(hits.filter(h => h.idx === best.idx).map(h => h.it))) : [];
+  const out = { item: null, ambiguous: [], isNew: false, brand: '', kind: kind, name: '', qty: 0, size: size, rest: '', found: false };
+  const cut = [];                                   // [start, length] spans removed from the text
+  if(kind) cut.push([kIdx, kLen]);
+  if(best) cut.push([best.idx, best.len]);
+  if(cands.length){
+    out.found = true;
+    if(kind){
+      const same = cands.filter(c => c.kind === kind);
+      if(same.length){ out.item = same[0]; out.brand = same[0].brand; out.name = same[0].name; }
+      else { out.isNew = true; out.brand = cands[0].brand; out.name = mchItemName(cands[0].brand, kind); }
+    } else if(cands.length === 1){ out.item = cands[0]; out.brand = cands[0].brand; out.kind = cands[0].kind; out.name = cands[0].name; }
+    else { out.ambiguous = cands; out.brand = cands[0].brand; }
+  } else if(kind){
+    out.found = true;
+    // unknown brand: up to two plain words right before the kind word ("jameson hat")
+    const before = s.slice(0, kIdx).trim().split(' ').filter(Boolean), pick = [];
+    for(let i = before.length - 1; i >= 0 && pick.length < 2; i--){
+      const w = before[i];
+      if(MCH_STOP.has(w) || nameTokens.has(w) || /^\d+$/.test(w) || w.length < 3 || MCH_NUMW[w]) break;
+      pick.unshift(w);
+    }
+    if(pick.length){
+      out.isNew = true; out.brand = mchTitle(pick.join(' ')); out.name = mchItemName(out.brand, kind);
+      const bi = s.slice(0, kIdx).lastIndexOf(pick.join(' ')); if(bi >= 0) cut.push([bi, pick.join(' ').length]);
+    } else out.name = mchTitle(kind);
+  }
+  // qty: a number word or digits right before the first thing we cut ("two fireball shirts", "2 shirts")
+  if(cut.length){
+    const first = Math.min.apply(null, cut.map(c => c[0]));
+    const w = s.slice(0, first).trim().split(' ').pop() || '';
+    if(/^\d{1,2}$/.test(w) && +w >= 1 && +w <= 99){ qty = +w; cut.push([s.slice(0, first).trimEnd().length - w.length, w.length]); }
+    else if(MCH_NUMW[w]){ qty = MCH_NUMW[w]; cut.push([s.slice(0, first).trimEnd().length - w.length, w.length]); }
+  }
+  if(!qty && (m = /(?:^| )(?:x ?(\d{1,2})|(\d{1,2}) ?x)(?= |$)/.exec(s))){ qty = +(m[1] || m[2]); cut.push([m.index + (m[0].charAt(0) === ' ' ? 1 : 0), m[0].trim().length]); }
+  out.qty = qty || 1;
+  // a second, different catalog brand (or a second kind word) in the same piece means two items were run together
+  out.extra = 0;
+  if(best){ const other = hits.filter(h => h.idx !== best.idx && (h.idx + h.len <= best.idx || h.idx >= best.idx + best.len)); if(other.length) out.extra++; }
+  if(kind){ let n = 0; MCH_KIND_RES.forEach(k => k[1].forEach(o => { if(o.re.test(s)) n++; })); if(n > 1 && !/(^| )(tee|t) shirts?( |$)/.test(s)) out.extra++; }
+  // build the leftover text (cut longest-start-first so indexes stay valid)
+  let rest = s; cut.sort((a, b) => b[0] - a[0]).forEach(c => { rest = rest.slice(0, c[0]) + ' ' + rest.slice(c[0] + c[1]); });
+  out.rest = rest.replace(/\s+/g, ' ').trim();
+  return out;
+}
+
+// ---------- people ----------
+// rest: normalized text with item/date/size removed. Returns {found:[{staff,cands,token}], unknown:[tokens]}
+function mchFindPeople(rest, idx){
+  const toks = rest ? rest.split(' ').filter(Boolean) : [], used = toks.map(() => false), found = [], seen = new Set();
+  const addFound = (cands, token) => {
+    const pool = cands.filter(s => s.active).length ? cands.filter(s => s.active) : cands;
+    const key = pool.map(s => s.id).sort().join(',');
+    if(seen.has(key)) return; seen.add(key);
+    found.push({ staff: pool.length === 1 ? pool[0] : null, cands: pool, token: token });
+  };
+  // first names (and their usual speech spellings), narrowed by a last name or initial that follows
+  for(let i = 0; i < toks.length; i++){
+    const t = toks[i], cands = idx.first.get(t); if(!cands) continue;
+    const nx = toks[i + 1] || '';
+    const narrowed = cands.filter(s => s.lt.indexOf(nx) >= 0 || (nx.length === 1 && s.ln.charAt(0) === nx) || (s.ln && s.ln === nx));
+    used[i] = true; if(narrowed.length) used[i + 1] = true;
+    addFound(narrowed.length ? narrowed : cands, t + (narrowed.length ? ' ' + nx : ''));
+  }
+  // last name on its own
+  for(let i = 0; i < toks.length; i++){
+    if(used[i] || toks[i].length < 3) continue;
+    const cands = idx.last.get(toks[i]); if(!cands) continue;
+    used[i] = true; addFound(cands, toks[i]);
+  }
+  // a near miss ("kayla" heard as "kyla"): only for leftover words that look like names
+  const keys = [];
+  idx.first.forEach((v, k) => { if(k.length >= 4) keys.push([k, v]); });
+  idx.last.forEach((v, k) => { if(k.length >= 4) keys.push([k, v]); });
+  for(let i = 0; i < toks.length; i++){
+    const t = toks[i];
+    if(used[i] || t.length < 4 || MCH_STOP.has(t) || /\d/.test(t)) continue;
+    const lim = t.length <= 6 ? 1 : 2; let bestD = 99, hits = [];
+    keys.forEach(kv => { const d = mchLev(t, kv[0]); if(d < bestD){ bestD = d; hits = kv[1].slice(); } else if(d === bestD) kv[1].forEach(s => { if(hits.indexOf(s) < 0) hits.push(s); }); });
+    if(bestD <= lim && hits.length){ used[i] = true; addFound(hits, t); }
+  }
+  const unknown = toks.filter((t, i) => !used[i] && !MCH_STOP.has(t) && t.length >= 3 && !/\d/.test(t));
+  return { found: found, unknown: unknown };
+}
+
+// ---------- question or log? ----------
+function mchIsQuestion(raw, norm){
+  if(/^(gave|give|giving|handed|hand|got|issued|passed|sent|log|add|record|put)\b/.test(norm)) return /\?\s*$/.test(raw);
+  if(/\?\s*$/.test(String(raw).trim())) return true;
+  if(/^(did|do|does|has|have|had|is|was|were|are|what|whats|who|whos|which|when|how|any|anyone|anybody|show|list|check|tell|remind|find|look|where|can|could|should)\b/.test(norm)) return true;
+  if(/\b(yet|ever)\b/.test(norm) && /\b(did|have|has|does)\b/.test(norm)) return true;
+  return false;
+}
+function mchTokenSet(staff){
+  const s = new Set();
+  staff.forEach(p => { if(p.fn) s.add(p.fn); p.lt.forEach(t => s.add(t)); (MCH_NICK[p.fn] || []).forEach(a => s.add(a)); });
+  return s;
+}
+
+// ---------- parse: text -> drafts (log) or a lookup (ask) ----------
+function mchParse(text, ctx){
+  const raw = String(text || '').trim(), norm = mchNorm(raw);
+  return mchIsQuestion(raw, norm) ? mchParseAsk(raw, norm, ctx) : mchParseLog(raw, norm, ctx);
+}
+function mchParseLog(raw, norm, ctx){
+  const idx = mchStaffIndex(ctx.staff), nameTok = mchTokenSet(ctx.staff);
+  // commas / semicolons / full stops separate things ("Kayla a Fireball shirt, Haley a JD shirt") but vanish in
+  // mchNorm, so split the raw words first, find the date in any piece, then split each piece on and/then/also/plus.
+  let when = '', segs = [];
+  String(raw).split(/[,;]+|\.(?=\s|$)/).forEach(chunk => {
+    const d = mchParseDate(mchNorm(chunk), ctx.today); if(d.ymd && !when) when = d.ymd;
+    d.rest.split(/ (?:and|then|also|plus) /).forEach(x => { x = x.trim(); if(x) segs.push(x); });
+  });
+  const dt = { ymd: when };
+  const drafts = [], unknown = [], multi = [];
+  let pending = [], last = [];
+  const mk = (p, it) => ({
+    staffId: p && p.staff ? p.staff.id : '', cands: p ? p.cands.map(s => s.id) : [], who: p ? p.token : '',
+    itemSel: it && it.item ? it.item.id : (it && it.isNew ? 'new' : (it && it.kind ? 'kind:' + it.kind : '')),
+    brand: it ? it.brand : '', kind: it ? it.kind : '', name: it ? it.name : '', isNew: !!(it && it.isNew),
+    ambiguous: it ? it.ambiguous.map(i => i.id) : [], qty: it ? it.qty : 1, size: it ? it.size : '', date: dt.ymd || ctx.today, note: ''
+  });
+  segs.forEach(seg => {
+    const it = mchParseItem(seg, ctx.items, nameTok), pe = mchFindPeople(it.rest, idx);
+    pe.unknown.forEach(u => unknown.push(u));
+    if(it.extra) multi.push(seg);
+    const hasItem = it.found;
+    if(pe.found.length && !hasItem){ pending = pending.concat(pe.found); return; }
+    let targets;
+    if(pe.found.length && hasItem){ targets = pending.concat(pe.found); pending = []; last = targets; }
+    else if(hasItem){ targets = pending.length ? pending : last; if(pending.length){ last = pending; pending = []; } }
+    else return;
+    if(!targets.length) targets = [{ staff: null, cands: [], token: pe.unknown[0] || '' }];
+    targets.forEach(p => drafts.push(mk(p, it)));
+  });
+  pending.forEach(p => drafts.push(mk(p, null)));
+  return { mode: 'log', drafts: drafts, unknown: unknown, multi: multi, date: dt.ymd || ctx.today, raw: raw };
+}
+function mchParseAsk(raw, norm, ctx){
+  const dt = mchParseDate(norm, ctx.today), idx = mchStaffIndex(ctx.staff), nameTok = mchTokenSet(ctx.staff);
+  const it = mchParseItem(dt.rest, ctx.items, nameTok), pe = mchFindPeople(it.rest, idx);
+  const neg = /\b(hasnt|havent|hadnt|not yet|never|without|missing|still need|dont have|doesnt have|yet to|nothing)\b/.test(norm) || /\bhaven t|hasn t\b/.test(norm);
+  const whoQ = /^(who|whos|which|any|anyone|anybody|everyone|everybody)\b|\b(who|which (staff|team|people|guys|girls|members)|everyone|everybody|anyone|anybody)\b/.test(norm);
+  const filter = { bk: it.brand ? mchNorm(it.brand) : '', kind: it.kind || '', name: it.name || '', itemId: it.item ? it.item.id : '' };
+  return { mode: 'ask', raw: raw, neg: neg, whoQ: whoQ, filter: filter, people: pe.found, unknown: pe.unknown, ambiguousItems: it.ambiguous, date: dt.ymd || '' };
+}
+
+// ---------- answering ----------
+function mchEntryHits(e, f){ return (!f.bk || e.bk === f.bk) && (!f.kind || e.kind === f.kind); }
+function mchEntriesFor(log, staffId, name){
+  return log.filter(e => (staffId && e.staffId === staffId) || (!e.staffId && name && e.staffName === name))
+    .sort((a, b) => (b.date + ('' + b.ts)).localeCompare(a.date + ('' + a.ts)));
+}
+function mchFilterLabel(f){ return f.name || (f.kind ? f.kind : 'merch'); }
+// -> { blocks:[{tone:'yes'|'no'|'info', head, lines:[], staffId}], msg:'plain text for the voice assistant' }
+function mchAnswer(p, ctx){
+  const blocks = [], f = p.filter, label = mchFilterLabel(f), any = !f.bk && !f.kind;
+  const line = e => mchFmtDate(e.date) + ' (' + (mchAgo(e.date, ctx.today) || 'earlier') + ')' + (e.qty > 1 ? ' × ' + e.qty : '') + (e.size ? ' · ' + e.size : '') + (e.by ? ' · logged by ' + String(e.by).split(' ')[0] : '');
+  const who = [];
+  p.people.forEach(pp => (pp.staff ? [pp.staff] : pp.cands.slice(0, 3)).forEach(s => { if(who.indexOf(s) < 0) who.push(s); }));
+  if(who.length){
+    who.forEach(s => {
+      const all = mchEntriesFor(ctx.log, s.id, s.name), hits = all.filter(e => mchEntryHits(e, f));
+      if(any){
+        blocks.push(all.length
+          ? { tone: 'info', head: s.name + ' has received ' + all.reduce((n, e) => n + (e.qty || 1), 0) + ' item' + (all.reduce((n, e) => n + (e.qty || 1), 0) === 1 ? '' : 's'), lines: all.slice(0, 12).map(e => e.item + ' — ' + line(e)), staffId: s.id }
+          : { tone: 'no', head: 'Nothing logged for ' + s.name + ' yet', lines: [], staffId: s.id });
+      } else if(hits.length){
+        const total = hits.reduce((n, e) => n + (e.qty || 1), 0), sameItem = hits.every(e => e.item === hits[0].item), nm = sameItem ? hits[0].item : label;
+        const head = total === 1
+          ? 'Yes — ' + s.name + ' got a ' + nm + ' ' + (mchAgo(hits[0].date, ctx.today) === 'today' ? 'today' : 'on ' + mchFmtDate(hits[0].date))
+          : 'Yes — ' + s.name + ' has been given ' + total + (sameItem ? ' × ' + nm : ' items') + ', most recently ' + (mchAgo(hits[0].date, ctx.today) === 'today' ? 'today' : mchFmtDate(hits[0].date));
+        blocks.push({ tone: 'yes', head: head, lines: hits.slice(0, 8).map(e => e.item + ' — ' + line(e)), staffId: s.id });
+      } else {
+        const other = all.slice(0, 5).map(e => e.item + ' — ' + line(e));
+        blocks.push({ tone: 'no', head: 'No — nothing logged for ' + s.name + (f.name ? ': ' + f.name : (f.kind ? ': no ' + f.kind : '')), lines: other.length ? ['Logged for ' + s.first + ' instead:'].concat(other) : [], staffId: s.id });
+      }
+    });
+  } else if(p.unknown.length && !p.whoQ){
+    p.unknown.forEach(u => blocks.push({ tone: 'info', head: 'I don\'t see "' + u + '" on the team list', lines: ['Check the spelling, or use their full name.'] }));
+  } else if(!any || p.neg || p.whoQ){
+    const active = ctx.staff.filter(s => s.active);
+    const hasIt = active.filter(s => ctx.log.some(e => ((e.staffId && e.staffId === s.id) || (!e.staffId && e.staffName === s.name)) && mchEntryHits(e, f)));
+    const without = active.filter(s => hasIt.indexOf(s) < 0);
+    if(p.neg){
+      blocks.push({ tone: without.length ? 'info' : 'yes', head: (any ? 'No merch yet' : 'No ' + label + ' yet') + ': ' + without.length + ' of ' + active.length + ' on the team', lines: without.length ? [without.map(s => s.name).join(', ')] : ['Everyone has one.'] });
+    } else {
+      blocks.push({ tone: hasIt.length ? 'yes' : 'no', head: (hasIt.length ? hasIt.length + ' of ' + active.length + ' have ' : 'Nobody has ') + (any ? 'any merch' : label) + (hasIt.length ? '' : ' yet'), lines: hasIt.length ? [hasIt.map(s => s.name).join(', ')] : [] });
+    }
+  } else {
+    blocks.push({ tone: 'info', head: 'I couldn\'t tell who you mean', lines: ['Try: "did Kayla get a Fireball shirt?" or "who hasn\'t gotten a Jack Daniel\'s shirt?"'] });
+  }
+  const msg = blocks.map(b => b.head + (b.lines.length ? '. ' + b.lines.slice(0, 3).join('. ') : '')).join('\n');
+  return { blocks: blocks, msg: msg };
+}
+
+
+// ---------------- state, seeds, access ----------------
+let _mchDirty = new Set(), _mchTimer = null, _mchPulled = false, _mchPullTs = 0, _mchTab = 'recent', _mchDrafts = [], _mchRaw = '', _mchPerson = '', _mchDict = null, _mchSilence = null, _mchVa = {};
+function mchS(){
+  if(!STATE.merch || typeof STATE.merch !== 'object') STATE.merch = {};
+  const m = STATE.merch;
+  if(!Array.isArray(m.items)) m.items = [];
+  if(!Array.isArray(m.log)) m.log = [];
+  if(!Array.isArray(m.deletedKeys)) m.deletedKeys = [];
+  return m;
+}
+function mchAllowed(){ try { return fdSystemsAllowed(); } catch(_){ return false; } }
+function mchWho(){ return (STATE.me && STATE.me.name) || ''; }
+function mchSeed(){
+  const m = mchS(); if(m.items.length) return;
+  const t = Date.now();
+  [{ id:'fireball-shirt', name:'Fireball shirt', brand:'Fireball', kind:'shirt', aliases:'fire ball' },
+   { id:'jd-shirt', name:"Jack Daniel's shirt", brand:"Jack Daniel's", kind:'shirt', aliases:'jd, j d, jack d' }]
+    .forEach((i, n) => { i.ts = t + n; i.by = mchWho(); m.items.push(i); mchMarkDirty(MCH_P_ITEM + i.id); });
+  saveState();
+}
+function mchBk(brand){ return mchNorm(brand); }
+
+// ---------------- sync (rows under "merch:" in the shared /sync/boh table) ----------------
+function mchMarkDirty(key){ _mchDirty.add(key); mchSchedulePush(); }
+function mchSchedulePush(){ if(!lbSyncEnabled()) return; clearTimeout(_mchTimer); _mchTimer = setTimeout(() => { mchPush().catch(() => {}); }, 3000); }
+function mchRowFor(key){
+  const m = mchS();
+  if(key.indexOf(MCH_P_LOG) === 0) return m.log.find(x => x.id === key.slice(MCH_P_LOG.length)) || null;
+  if(key.indexOf(MCH_P_ITEM) === 0) return m.items.find(x => x.id === key.slice(MCH_P_ITEM.length)) || null;
+  return null;
+}
+async function mchPush(){
+  const m = mchS();
+  if(!lbSyncEnabled() || (!_mchDirty.size && !m.deletedKeys.length)) return;
+  const items = [], pushedTs = {};
+  Array.from(_mchDirty).forEach(key => {
+    const o = mchRowFor(key);
+    if(!o){ _mchDirty.delete(key); return; }
+    pushedTs[key] = o.ts || 0;
+    items.push({ key: key, data: JSON.stringify(o), ts: o.ts || Date.now() });
+  });
+  const deleted = m.deletedKeys.slice(0, 200);
+  if(!items.length && !deleted.length) return;
+  try {
+    const r = await fetch(lbSyncUrl() + '/sync/boh', { method:'POST', headers:{ 'Content-Type':'application/json', 'X-FD-Secret': lbSyncKey() }, body: JSON.stringify({ items: items, deleted: deleted, ts: Date.now() }) });
+    if(r.ok){
+      items.forEach(i => { const cur = mchRowFor(i.key); if(!cur || (cur.ts || 0) === pushedTs[i.key]) _mchDirty.delete(i.key); });
+      if(deleted.length){ m.deletedKeys = m.deletedKeys.filter(k => deleted.indexOf(k) < 0); saveState(); }
+      if(_mchDirty.size) mchSchedulePush();
+      mchStatus('Saved · shared with the other managers');
+    } else mchStatus('Saved here · sync error ' + r.status);
+  } catch(e){ mchStatus('Saved here · offline — will share when the connection is back'); }
+}
+// merge one kind of row (log or items) newest-ts-wins; returns the merged array + whether anything changed
+function mchMerge(local, remote, prefix, delSet){
+  const out = []; let changed = false; const byId = {};
+  Object.keys(remote).forEach(k => { if(k.indexOf(prefix) !== 0 || delSet.has(k)) return; const o = remote[k]; if(o && o.id) byId[o.id] = o; });
+  local.forEach(l => {
+    const key = prefix + l.id; if(delSet.has(key)) return;
+    const rem = byId[l.id];
+    if(rem){ if((rem.ts || 0) > (l.ts || 0)){ out.push(rem); changed = true; } else { out.push(l); if((l.ts || 0) > (rem.ts || 0)) _mchDirty.add(key); } delete byId[l.id]; }
+    else if(_mchDirty.has(key) || !_mchPulled){ out.push(l); _mchDirty.add(key); }   // not on the server yet — keep and push
+    else changed = true;                                                            // gone from the server = deleted by another manager
+  });
+  Object.keys(byId).forEach(id => { out.push(byId[id]); changed = true; });
+  return { out: out, changed: changed };
+}
+async function mchPull(){
+  if(!lbSyncEnabled()){ mchStatus('Saved on this device only (cloud sync is not set up here)'); return false; }
+  let resp; try { resp = await fetch(lbSyncUrl() + '/sync/boh', { headers:{ 'X-FD-Secret': lbSyncKey() } }); } catch(e){ mchStatus('Offline — showing what is saved on this device'); return false; }
+  if(!resp.ok){ mchStatus('Sync error ' + resp.status); return false; }
+  let data; try { data = await resp.json(); } catch(e){ return false; }
+  const m = mchS(), rows = (data.items || []).filter(r => r && String(r.key).indexOf('merch:') === 0);
+  const delSet = new Set(m.deletedKeys), remote = {};
+  rows.forEach(r => { let o; try { o = JSON.parse(r.data); } catch(_){ return; } remote[r.key] = o; });
+  const a = mchMerge(m.log, remote, MCH_P_LOG, delSet), b = mchMerge(m.items, remote, MCH_P_ITEM, delSet);
+  m.log = a.out.sort((x, y) => (y.date + ('' + y.ts)).localeCompare(x.date + ('' + x.ts)));
+  m.items = b.out.sort((x, y) => String(x.name).toLowerCase().localeCompare(String(y.name).toLowerCase()));
+  _mchPulled = true; _mchPullTs = Date.now();
+  if(!m.items.length) mchSeed();            // first ever use: seed once, after we know the server has none
+  if(a.changed || b.changed) saveState();
+  if(_mchDirty.size || m.deletedKeys.length) mchSchedulePush();
+  mchStatus('Synced');
+  return a.changed || b.changed;
+}
+function mchStatus(t){ const e = document.getElementById('mchSync'); if(e) e.textContent = t; }
+
+// ---------------- writes ----------------
+function mchAddEntry(o){
+  const m = mchS(), now = Date.now();
+  const e = { id: uid(), staffId: o.staffId, staffName: o.staffName, itemId: o.itemId || '', item: o.item, brand: o.brand || '', bk: mchBk(o.brand), kind: o.kind || '', qty: o.qty || 1, size: o.size || '', date: o.date, note: o.note || '', raw: o.raw || '', ts: now, by: mchWho() };
+  m.log.unshift(e); mchMarkDirty(MCH_P_LOG + e.id); return e;
+}
+function mchItemById(id){ return mchS().items.find(i => i.id === id) || null; }
+function mchEnsureItem(brand, kind){
+  const m = mchS(); const bk = mchBk(brand);
+  let it = m.items.find(i => mchBk(i.brand) === bk && i.kind === kind);
+  if(!it){
+    it = { id: 'i' + uid(), name: mchItemName(brand, kind), brand: brand, kind: kind, aliases: '', ts: Date.now(), by: mchWho() };
+    m.items.push(it); mchMarkDirty(MCH_P_ITEM + it.id);
+  }
+  return it;
+}
+function mchDelEntry(id){
+  const m = mchS(), e = m.log.find(x => x.id === id); if(!e) return;
+  if(!confirm('Remove this entry?\n' + e.staffName + ' — ' + e.item + ' (' + mchFmtDate(e.date) + ')')) return;
+  m.log = m.log.filter(x => x.id !== id); _mchDirty.delete(MCH_P_LOG + id);
+  m.deletedKeys.push(MCH_P_LOG + id); saveState(); mchSchedulePush(); mchRender(); toast('Removed');
+}
+function mchDelItem(id){
+  const m = mchS(), it = mchItemById(id); if(!it) return;
+  const used = m.log.filter(e => e.itemId === id).length;
+  if(!confirm('Remove "' + it.name + '" from the item list?' + (used ? '\n' + used + ' logged entr' + (used === 1 ? 'y keeps' : 'ies keep') + ' their history.' : ''))) return;
+  m.items = m.items.filter(x => x.id !== id); _mchDirty.delete(MCH_P_ITEM + id);
+  m.deletedKeys.push(MCH_P_ITEM + id); saveState(); mchSchedulePush(); mchRender();
+}
+function mchAddItem(){
+  const b = document.getElementById('mchNewBrand'), k = document.getElementById('mchNewKind');
+  const brand = (b.value || '').trim(), kind = k.value;
+  if(!brand){ toast('Type the brand or name first (e.g. Jameson)', 'warn'); return; }
+  mchEnsureItem(brand, kind); saveState(); b.value = ''; mchRender(); toast('Item added');
+}
+
+// ---------------- page ----------------
+function mchOpen(){
+  mchSeed(); mchRender();
+  _mchPulled = _mchPulled && (Date.now() - _mchPullTs < 20000);
+  mchPull().then(ch => { if(ch) mchRender(); }).catch(() => {});
+}
+function mchSetTab(t){ _mchTab = t; _mchPerson = ''; mchRender(); }
+function mchRender(){
+  const el = document.getElementById('mchBody'); if(!el) return;
+  ['recent', 'people', 'items'].forEach(t => { const b = document.getElementById('mchTab-' + t); if(b) b.classList.toggle('active', _mchTab === t); });
+  const m = mchS(), ctx = mchCtx();
+  const sum = document.getElementById('mchSummary');
+  if(sum){ const given = m.log.reduce((n, e) => n + (e.qty || 1), 0), ppl = new Set(m.log.map(e => e.staffId || e.staffName)).size; sum.textContent = given + ' item' + (given === 1 ? '' : 's') + ' given to ' + ppl + ' people'; }
+  if(_mchTab === 'people') el.innerHTML = _mchPerson ? mchPersonHtml(_mchPerson, ctx) : mchPeopleHtml(ctx);
+  else if(_mchTab === 'items') el.innerHTML = mchItemsHtml(ctx);
+  else el.innerHTML = mchRecentHtml(ctx);
+}
+function mchRowHtml(e, withDel, showWho){
+  return '<div class="mch-row"><div class="mch-row-main"><strong>' + (showWho ? escapeHtml(e.staffName) + ' · ' : '') + escapeHtml(e.item) + (e.qty > 1 ? ' × ' + e.qty : '') + (e.size ? ' · ' + escapeHtml(e.size) : '') + '</strong>' +
+    '<span>' + escapeHtml(mchFmtDate(e.date)) + (mchAgo(e.date, mchYmd(new Date())) ? ' · ' + mchAgo(e.date, mchYmd(new Date())) : '') + (e.by ? ' · by ' + escapeHtml(String(e.by).split(' ')[0]) : '') + (e.note ? ' · ' + escapeHtml(e.note) : '') + '</span></div>' +
+    (withDel ? '<button class="btn btn-sm btn-ghost mch-x" onclick="mchDelEntry(\'' + escapeAttr(e.id) + '\')" title="Remove">✕</button>' : '') + '</div>';
+}
+function mchRecentHtml(ctx){
+  const rows = mchS().log.slice().sort((a, b) => (b.date + ('' + b.ts)).localeCompare(a.date + ('' + a.ts))).slice(0, 60);
+  return '<div class="mch-actions"><button class="btn btn-sm" onclick="mchExport()">Export CSV</button></div>' +
+    (rows.length ? rows.map(e => mchRowHtml(e, true, true)).join('') : '<div class="mch-empty">Nothing logged yet. Tap the mic (or type) above: “gave Kayla a Fireball shirt”.</div>');
+}
+function mchPeopleHtml(ctx){
+  const q = mchNorm((document.getElementById('mchFind') || {}).value || '');
+  const cnt = {}; mchS().log.forEach(e => { const k = e.staffId || e.staffName; cnt[k] = (cnt[k] || 0) + (e.qty || 1); });
+  const list = ctx.staff.filter(s => s.active && (!q || mchNorm(s.name).indexOf(q) >= 0));
+  return '<input class="search-box mch-find" id="mchFind" placeholder="Find a team member…" value="' + escapeAttr((document.getElementById('mchFind') || {}).value || '') + '" oninput="mchRefilter()" />' +
+    '<div class="mch-people">' + list.map(s => '<button class="mch-person" onclick="mchShowPerson(\'' + escapeAttr(s.id) + '\')"><span>' + escapeHtml(s.name) + '</span><b class="' + (cnt[s.id] ? 'has' : '') + '">' + (cnt[s.id] || '—') + '</b></button>').join('') + '</div>';
+}
+function mchRefilter(){
+  const f = document.getElementById('mchFind'), pos = f ? f.selectionStart : 0;
+  mchRender(); const n = document.getElementById('mchFind'); if(n){ n.focus(); try { n.setSelectionRange(pos, pos); } catch(_){} }
+}
+function mchShowPerson(id){ _mchPerson = id; mchRender(); window.scrollTo(0, 0); }
+function mchPersonHtml(id, ctx){
+  const s = ctx.staff.find(x => x.id === id); if(!s) return '';
+  const rows = mchEntriesFor(mchS().log, s.id, s.name);
+  return '<button class="btn btn-sm" onclick="mchSetTab(\'people\')">← Everyone</button><h3 class="mch-h">' + escapeHtml(s.name) + '</h3>' +
+    '<div class="mch-actions"><button class="btn btn-sm btn-primary" onclick="mchPrefill(\'' + escapeAttr(s.first) + (s.last ? ' ' + escapeAttr(s.last) : '') + '\')">+ Give merch</button></div>' +
+    (rows.length ? rows.map(e => mchRowHtml(e, true, false)).join('') : '<div class="mch-empty">Nothing logged for ' + escapeHtml(s.first) + ' yet.</div>');
+}
+function mchItemsHtml(ctx){
+  const active = ctx.staff.filter(s => s.active), log = mchS().log;
+  const kinds = MCH_KINDS.map(k => '<option value="' + k[0] + '">' + mchTitle(k[0]) + '</option>').join('');
+  return '<div class="mch-add"><input class="search-box" id="mchNewBrand" placeholder="New brand (e.g. Jameson)" /><select class="search-box" id="mchNewKind" style="width:auto">' + kinds + '</select><button class="btn btn-sm btn-primary" onclick="mchAddItem()">Add</button></div>' +
+    (mchS().items.length ? mchS().items.map(it => {
+      const have = active.filter(s => log.some(e => (e.staffId ? e.staffId === s.id : e.staffName === s.name) && (e.itemId === it.id || (e.bk === mchBk(it.brand) && e.kind === it.kind)))), n = have.length;
+      const need = active.filter(s => have.indexOf(s) < 0);
+      return '<div class="mch-item"><div class="mch-item-h"><strong>' + escapeHtml(it.name) + '</strong><button class="btn btn-sm btn-ghost mch-x" onclick="mchDelItem(\'' + escapeAttr(it.id) + '\')" title="Remove item">✕</button></div>' +
+        '<div class="mch-dim">' + n + ' of ' + active.length + ' have one</div>' +
+        '<details><summary>Not yet (' + need.length + ')</summary><div class="mch-chips">' + (need.map(s => '<span>' + escapeHtml(s.name) + '</span>').join('') || '<span>Everyone has one</span>') + '</div></details>' +
+        '<details><summary>Have one (' + n + ')</summary><div class="mch-chips">' + (have.map(s => '<span>' + escapeHtml(s.name) + '</span>').join('') || '<span>Nobody yet</span>') + '</div></details></div>';
+    }).join('') : '<div class="mch-empty">No items yet.</div>');
+}
+function mchPrefill(name){ switchPage('merch'); const i = document.getElementById('mchInput'); if(i){ i.value = 'gave ' + name + ' '; i.focus(); } }
+function mchExport(){
+  const rows = [['Date', 'Team member', 'Item', 'Qty', 'Size', 'Note', 'Logged by']].concat(mchS().log.slice().sort((a, b) => a.date.localeCompare(b.date)).map(e => [e.date, e.staffName, e.item, e.qty, e.size, e.note, e.by]));
+  const csv = rows.map(r => r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'merch-log-' + mchYmd(new Date()) + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+// ---------------- dictate / type -> preview or answer ----------------
+function mchToggleDictate(){
+  const btn = document.getElementById('mchMic'), inp = document.getElementById('mchInput');
+  if(_mchDict){ try { _mchDict.stop(); } catch(_){} return; }
+  if(!voiceSupported()){ toast('Voice is not supported in this browser — type it instead (Chrome or Safari work).', 'warn'); if(inp) inp.focus(); return; }
+  if(inp) inp.value = '';
+  if(btn){ btn.classList.add('recording'); btn.querySelector('span').textContent = 'Listening…'; }
+  _mchDict = fdDictStart({
+    getBase: () => '',
+    onUpdate: txt => { if(inp) inp.value = txt; clearTimeout(_mchSilence); _mchSilence = setTimeout(() => { if(_mchDict) _mchDict.stop(); }, 2600); },
+    onError: err => { toast(err === 'not-allowed' ? 'Microphone is blocked — allow it in the browser settings.' : 'Mic problem (' + err + ') — you can type it instead.', 'warn'); },
+    onStop: () => { clearTimeout(_mchSilence); _mchDict = null; if(btn){ btn.classList.remove('recording'); btn.querySelector('span').textContent = 'Tap & speak'; } if(inp && inp.value.trim()) mchGo(); }
+  });
+  _mchSilence = setTimeout(() => { if(_mchDict && inp && !inp.value.trim()) _mchDict.stop(); }, 8000);
+}
+function mchGo(){
+  const inp = document.getElementById('mchInput'), out = document.getElementById('mchResult');
+  const text = (inp.value || '').trim(); if(!text){ toast('Say or type something first', 'warn'); return; }
+  mchSeed();
+  const p = mchParse(text, mchCtx()); _mchRaw = text;
+  if(p.mode === 'ask'){ out.innerHTML = mchAnswerHtml(mchAnswer(p, mchCtx())); return; }
+  if(!p.drafts.length){ out.innerHTML = '<div class="mch-card"><strong>I didn\'t catch who got what.</strong><div class="mch-dim">Try: “gave Kayla a Fireball shirt”, or ask “did Kayla get a shirt yet?”</div></div>'; return; }
+  _mchDrafts = p.drafts; out.innerHTML = mchPreviewHtml(p);
+}
+function mchAnswerHtml(a){
+  return a.blocks.map(b => '<div class="mch-card mch-' + b.tone + '"><div class="mch-ans">' + (b.tone === 'yes' ? '✓ ' : b.tone === 'no' ? '✗ ' : '') + escapeHtml(b.head) + '</div>' +
+    (b.lines.length ? '<ul>' + b.lines.map(l => '<li>' + escapeHtml(l) + '</li>').join('') + '</ul>' : '') +
+    (b.staffId && b.tone === 'no' ? '<button class="btn btn-sm" onclick="mchShowPerson(\'' + escapeAttr(b.staffId) + '\');mchSetTabKeep()">Open profile</button>' : '') + '</div>').join('');
+}
+function mchSetTabKeep(){ _mchTab = 'people'; mchRender(); }
+function mchPersonOptions(d, ctx){
+  const pool = d.cands.length ? d.cands : ctx.staff.filter(s => s.active).map(s => s.id);
+  const opts = pool.map(id => ctx.staff.find(s => s.id === id)).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
+  return '<option value="">' + (d.cands.length > 1 ? 'Which one?' : 'Pick a person…') + '</option>' + opts.map(s => '<option value="' + escapeAttr(s.id) + '"' + (s.id === d.staffId ? ' selected' : '') + '>' + escapeHtml(s.name) + (s.active ? '' : ' (inactive)') + '</option>').join('');
+}
+function mchItemOptions(d, ctx){
+  let h = ctx.items.map(i => '<option value="' + escapeAttr(i.id) + '"' + (d.itemSel === i.id ? ' selected' : '') + '>' + escapeHtml(i.name) + '</option>').join('');
+  if(d.isNew) h = '<option value="new" selected>+ New: ' + escapeHtml(d.name) + '</option>' + h;
+  if(d.kind) h += '<option value="kind:' + d.kind + '"' + (d.itemSel === 'kind:' + d.kind ? ' selected' : '') + '>Any ' + escapeHtml(d.kind) + ' (no brand)</option>';
+  if(!d.itemSel || (d.ambiguous && d.ambiguous.length)) h = '<option value="">Pick the item…</option>' + h;
+  return h;
+}
+function mchDup(d, ctx){
+  if(!d.staffId) return '';
+  const it = d.itemSel && d.itemSel.indexOf('kind:') !== 0 && d.itemSel !== 'new' ? mchItemById(d.itemSel) : null;
+  const bk = it ? mchBk(it.brand) : (d.isNew ? mchBk(d.brand) : ''), kind = it ? it.kind : d.kind;
+  const hit = ctx.log.find(e => e.staffId === d.staffId && (!bk || e.bk === bk) && (!kind || e.kind === kind) && bk);
+  return hit ? 'Already got a ' + hit.item + ' on ' + mchFmtDate(hit.date) + ' — saving adds another.' : '';
+}
+function mchPreviewHtml(p){
+  const ctx = mchCtx();
+  const rows = _mchDrafts.map((d, i) => {
+    const dup = mchDup(d, ctx);
+    return '<div class="mch-draft"><div class="mch-draft-grid">' +
+      '<select class="search-box" onchange="mchEdit(' + i + ',\'staffId\',this.value)">' + mchPersonOptions(d, ctx) + '</select>' +
+      '<select class="search-box" onchange="mchEdit(' + i + ',\'itemSel\',this.value)">' + mchItemOptions(d, ctx) + '</select>' +
+      '<input class="search-box mch-q" type="number" min="1" max="99" value="' + d.qty + '" onchange="mchEdit(' + i + ',\'qty\',this.value)" title="How many" />' +
+      '<input class="search-box" type="date" value="' + escapeAttr(d.date) + '" onchange="mchEdit(' + i + ',\'date\',this.value)" />' +
+      '<input class="search-box" placeholder="Size (optional)" value="' + escapeAttr(d.size) + '" onchange="mchEdit(' + i + ',\'size\',this.value)" />' +
+      '<button class="btn btn-sm btn-ghost mch-x" onclick="mchDropDraft(' + i + ')" title="Skip this one">✕</button></div>' +
+      (dup ? '<div class="mch-warn">' + escapeHtml(dup) + '</div>' : '') + '</div>';
+  }).join('');
+  return '<div class="mch-card"><div class="mch-dim">Here\'s what I heard — check it, then save:</div><div class="mch-heard">“' + escapeHtml(_mchRaw) + '”</div>' + rows +
+    (p.unknown && p.unknown.length ? '<div class="mch-warn">Didn\'t recognise: ' + escapeHtml(p.unknown.join(', ')) + '</div>' : '') +
+    (p.multi && p.multi.length ? '<div class="mch-warn">Two items in one phrase — check each row.</div>' : '') +
+    '<div class="mch-actions"><button class="btn btn-primary" onclick="mchSaveDrafts()">Save</button><button class="btn" onclick="mchCancel()">Cancel</button></div></div>';
+}
+function mchEdit(i, f, v){
+  const d = _mchDrafts[i]; if(!d) return;
+  if(f === 'qty') d.qty = Math.max(1, Math.min(99, parseInt(v, 10) || 1)); else d[f] = v;
+  if(f === 'itemSel'){ d.isNew = v === 'new' && d.isNew; }
+  document.getElementById('mchResult').innerHTML = mchPreviewHtml({ unknown: [], multi: [] });
+}
+function mchDropDraft(i){ _mchDrafts.splice(i, 1); const out = document.getElementById('mchResult'); out.innerHTML = _mchDrafts.length ? mchPreviewHtml({ unknown: [], multi: [] }) : ''; }
+function mchCancel(){ _mchDrafts = []; document.getElementById('mchResult').innerHTML = ''; }
+// turn drafts into log rows; returns {saved, problems}
+function mchCommit(drafts, raw){
+  const ctx = mchCtx(), saved = []; let bad = 0;
+  drafts.forEach(d => {
+    const s = ctx.staff.find(x => x.id === d.staffId);
+    let it = null, brand = '', kind = d.kind || '', name = '';
+    if(d.itemSel === 'new'){ it = mchEnsureItem(d.brand, d.kind); }
+    else if(d.itemSel && d.itemSel.indexOf('kind:') === 0){ kind = d.itemSel.slice(5); name = mchTitle(kind); }
+    else if(d.itemSel){ it = mchItemById(d.itemSel); }
+    if(it){ brand = it.brand; kind = it.kind; name = it.name; }
+    if(!s || !name || !/^\d{4}-\d{2}-\d{2}$/.test(d.date || '')){ bad++; return; }
+    saved.push(mchAddEntry({ staffId: s.id, staffName: s.name, itemId: it ? it.id : '', item: name, brand: brand, kind: kind, qty: d.qty, size: d.size, date: d.date, note: d.note, raw: raw }));
+  });
+  if(saved.length) saveState();
+  return { saved: saved, bad: bad };
+}
+function mchSaveDrafts(){
+  const r = mchCommit(_mchDrafts, _mchRaw);
+  if(r.bad){ toast('Pick a person and an item on every row first.', 'warn'); return; }
+  const out = document.getElementById('mchResult');
+  out.innerHTML = '<div class="mch-card mch-yes"><div class="mch-ans">✓ Saved</div><ul>' + r.saved.map(e => '<li>' + escapeHtml(e.staffName + ' — ' + e.item + (e.qty > 1 ? ' × ' + e.qty : '') + ' · ' + mchFmtDate(e.date)) + '</li>').join('') + '</ul></div>';
+  _mchDrafts = []; document.getElementById('mchInput').value = ''; mchRender(); mchStatus('Saved');
+}
+
+// ---------------- staff profile card ----------------
+function mchProfileCardHtml(s){
+  if(!mchAllowed()) return '';
+  const rows = mchEntriesFor(mchS().log, s.id, ((s.firstName || '') + ' ' + (s.lastName || '')).trim());
+  _mchProfilePull(s);
+  const nm = escapeAttr((s.firstName || '') + (s.lastName ? ' ' + s.lastName : ''));
+  return '<div class="card mch-prof" id="mchProfCard" data-sid="' + escapeAttr(s.id) + '"><div class="mch-prof-h"><strong>Merch given</strong><button class="btn btn-sm" onclick="mchPrefill(\'' + nm + '\')">+ Give</button></div>' +
+    (rows.length ? rows.slice(0, 8).map(e => mchRowHtml(e, false, false)).join('') : '<div class="mch-dim">Nothing logged yet.</div>') + '</div>';
+}
+function _mchProfilePull(s){
+  if(Date.now() - _mchPullTs < 60000) return;
+  _mchPullTs = Date.now();
+  mchPull().then(ch => { const c = document.getElementById('mchProfCard'); if(ch && c && c.dataset.sid === s.id){ const t = document.createElement('div'); t.innerHTML = mchProfileCardHtml(s); c.replaceWith(t.firstChild); } }).catch(() => {});
+}
+
+// ---------------- red-mic assistant ----------------
+function mchLooksMerch(s){
+  const n = mchNorm(s);
+  let strong = false; MCH_KIND_RES.forEach(k => { if(MCH_KIND_STRONG[k[0]] && k[1].some(o => o.re.test(n))) strong = true; });
+  const verb = /\b(gave|give|given|giving|got|gotten|get|handed|issued|received|receive|merch|swag|yet)\b/.test(n);
+  if(/\b(merch|swag)\b/.test(n)) return true;
+  if(!strong || !verb) return false;
+  // brands we know, or a person on the team, must be in the sentence — keeps "get a hat for the patio" out
+  const items = mchS().items; const hasBrand = items.some(i => mchItemKeys(i).some(k => new RegExp('(?:^| )' + mchEsc(k) + '(?= |$)').test(n)));
+  const idx = mchStaffIndex(mchStaffList()); const ppl = mchFindPeople(n, idx).found.length > 0;
+  return hasBrand || ppl;
+}
+function vaHandleMerch(Q, original){
+  mchSeed();
+  const ctx = mchCtx(), p = mchParse(original, ctx);
+  if(p.mode === 'ask'){
+    const a = mchAnswer(p, ctx);
+    return { msg: a.msg, cards: [{ title: 'Merch log', desc: 'Open the full list', actions: [{ label: 'Open Merch', icon: 'star', onclick: "switchPage('merch');toggleVA()" }] }] };
+  }
+  const ok = p.drafts.length && p.drafts.every(d => d.staffId && (d.itemSel && d.itemSel.indexOf('kind:') !== 0 ? true : d.kind) && !(d.ambiguous && d.ambiguous.length));
+  if(!ok){
+    const safe = String(original).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    return { msg: 'I need you to check that one — open Merch to confirm who and what.', cards: [{ title: 'Merch', desc: 'Not sure who or which item', actions: [{ label: 'Open Merch', icon: 'star', onclick: "switchPage('merch');toggleVA();var i=document.getElementById('mchInput');i.value='" + safe + "';mchGo()" }] }] };
+  }
+  const key = 'v' + Date.now().toString(36); _mchVa[key] = { drafts: p.drafts, raw: original };
+  const lines = p.drafts.map(d => { const s = ctx.staff.find(x => x.id === d.staffId); const it = d.itemSel === 'new' ? d.name : (mchItemById(d.itemSel) || {}).name || mchTitle(d.kind); return (s ? s.name : '?') + ' — ' + it + (d.qty > 1 ? ' × ' + d.qty : '') + ' (' + mchFmtDate(d.date) + ')'; });
+  return { msg: 'Log this?\n' + lines.join('\n'), cards: [{ title: 'Merch', desc: 'Tap to save it', actions: [{ label: 'Save it', icon: 'check', onclick: "mchVaSave('" + key + "')" }, { label: 'Open Merch', icon: 'star', onclick: "switchPage('merch');toggleVA()" }] }] };
+}
+function mchVaSave(key){
+  const v = _mchVa[key]; if(!v) return; delete _mchVa[key];
+  const r = mchCommit(v.drafts, v.raw);
+  toast(r.saved.length ? 'Saved ' + r.saved.length + ' merch entr' + (r.saved.length === 1 ? 'y' : 'ies') : 'Could not save — open Merch and check it', r.saved.length ? 'success' : 'warn');
+  try { toggleVA(); } catch(_){}
+}
+
 // v22.140: Gemini-built inventory systems (open in a new tab). Add a line here to add another button.
 const FD_SYSTEMS = [
   { id:'foh', label:'FOH Bar Inventory', navLabel:'FOH Bar Inventory', url:'https://cool-liger-a3b070.netlify.app/',
@@ -20096,6 +20877,7 @@ function vaAsk(){
 function vaProcess(q){
   const Q = q.toLowerCase();
   const intents = [
+    { match:(s) => { try { return mchAllowed() && mchLooksMerch(s); } catch(_){ return false; } }, handler: vaHandleMerch },
     { match:(s) => /(broken|broke|leak|leaking|not working|down|busted|cracked|dripping|fix|repair|service|maintenance)/i.test(s) && /(cooler|fridge|freezer|walk.?in|ice machine|tap|kitchen|stove|oven|dishwasher|pos|printer|terminal|toilet|sink|hvac|heat|ac|air|vlt|machine|equipment|light|door)/i.test(s), handler: vaHandleMaintenance },
     { match:(s) => /(pos|pixelpoint|terminal|register|payment|moneris|card.+(machine|reader)|chip reader)/i.test(s), handler: vaHandlePOS },
     { match:(s) => /(keg|beer line|tap|draught|draft|empty.+keg|change.+keg|kegerator|co2|nitro)/i.test(s), handler: vaHandleKeg },
@@ -22819,6 +23601,7 @@ function renderStaffProfile(){
     ${s.notes ? `<div class="callout"><span class="lbl">Profile Notes</span>${escapeHtml(s.notes)}</div>` : ''}
 
     ${audProfileCardHtml(s)}
+    ${mchProfileCardHtml(s)}
 
     <div class="profile-stats">
       <div class="profile-stat positive"><div class="ps-val">${positiveCount}</div><div class="ps-lbl">Positive</div></div>
