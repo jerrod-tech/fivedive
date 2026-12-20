@@ -4144,7 +4144,7 @@
         <button class="btn btn-primary" onclick="lockProceedFromPick()">Continue →</button>
       </div>
       <div class="lock-msg" id="lockMsgPick"></div>
-      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.146</div>
+      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.149</div>
     </div>
 
     <!-- Stage: Setup (first time for this account) -->
@@ -4256,14 +4256,14 @@
         </a>
       </div>
       <div class="app-switch-row">
-        <a class="app-switch-btn inventory" onclick="openInventoryApp()" href="#" style="cursor:pointer;text-decoration:none">
+        <a class="app-switch-btn inventory" onclick="openInventoryApp(event)" href="#" style="cursor:pointer;text-decoration:none">
           <svg class="app-switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
           Inventory Hub ↗
         </a>
       </div>
       <div class="fd-sys-only" id="fdSysLaunch"></div>
       <div class="app-switch-row">
-        <a class="app-switch-btn dailyfill" onclick="openDailyFillApp()" href="#" style="cursor:pointer;text-decoration:none">
+        <a class="app-switch-btn dailyfill" onclick="openDailyFillApp(event)" href="https://jerrod-tech.github.io/fivedive-daily-fill/" style="cursor:pointer;text-decoration:none">
           <svg class="app-switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Daily Fill ↗
         </a>
@@ -4274,6 +4274,7 @@
           Five &amp; Dive Website ↗
         </a>
       </div>
+      <div class="fd-sys-only"><div class="app-switch-row" style="margin-top:6px"><a class="app-switch-btn sendbar" role="button" onclick="sbaOpenApp();return false" href="#" style="cursor:pointer;text-decoration:none"><svg class="app-switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/><path d="M10 8h4v4M14 8l-4 4"/></svg>Open Bar App ↗</a></div></div>
       <div class="fd-sys-only"><div class="app-switch-row" style="margin-top:6px"><a class="app-switch-btn sendbar" role="button" onclick="sbaOpen();return false" href="#" style="cursor:pointer;text-decoration:none"><svg class="app-switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/><path d="M9 8l3-3 3 3M12 5v8"/></svg>Send Bar App</a></div></div>
     </div>
 
@@ -4471,6 +4472,7 @@
       Daily Fill
       <span class="nav-badge" style="margin-left:auto;font-size:8px;padding:1px 5px;">↗</span>
     </div>
+    <div class="fd-sys-only"><div class="nav-item" onclick="sbaOpenApp()" style="cursor:pointer"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/><path d="M10 8h4v4M14 8l-4 4"/></svg>Open Bar App<span class="nav-badge" style="margin-left:auto;font-size:8px;padding:1px 5px;">↗</span></div></div>
     <div class="fd-sys-only"><div class="nav-item" onclick="sbaOpen()" style="cursor:pointer"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/><path d="M9 8l3-3 3 3M12 5v8"/></svg>Send Bar App</div></div>
 
     <div class="sidebar-footer">
@@ -6313,7 +6315,7 @@
 
       <div class="section-strip"><span class="label">About</span></div>
       <div class="card">
-        <div class="stat-row"><span class="k">Version</span><span class="v">v22.146 · Merch Log on the + quick-actions menu, Website button moved to the sidebar (prev: v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync))))))))))))))))))))))))))))))))</span></div>
+        <div class="stat-row"><span class="k">Version</span><span class="v">v22.149 · Logbook sync fix (notes no longer erased by another device), Open Bar App button, Daily Fill button fix (prev: v22.146 · Merch Log on the + quick-actions menu, Website button moved to the sidebar (prev: v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync))))))))))))))))))))))))))))))))</span></div>
         <div class="stat-row"><span class="k">Storage Used</span><span class="v" id="storageUsed">—</span></div>
         <div class="stat-row"><span class="k">Last Backup</span><span class="v" id="lastBackup">never</span></div>
         <div class="stat-row"><span class="k">This Device</span><span class="v" id="deviceInfo">—</span></div>
@@ -11370,25 +11372,51 @@ let _lbRenderPending = false; // v19.8.1 — a sync re-render was deferred while
 // Used during keyboard navigation so moving between fields never causes a form
 // rebuild (which would steal focus). The debounced input save + blur save still
 // persist the data shortly after.
+// v22.149 — DIRTY TRACKING. Only a field whose value was really changed by typing is stamped and
+// pushed. Before this, merely Tab-ing/blurring through an EMPTY field stamped it "newest", so on the
+// next sync that empty value beat another manager's note (the Chris Allard PM-incidents bug).
+const _lbDirty = new Set();   // keys "day|fieldId" typed in on this device and not yet saved
+function lbDKey(day, id){ return day + '|' + id; }
+function lbFieldChanged(rec, id, value){
+  const cur = rec.fields ? rec.fields[id] : undefined;
+  return String(cur == null ? '' : cur) !== String(value == null ? '' : value);
+}
 function lbStashField(id, value){
-  const rec = lbEnsureDay(LOGBOOK_VIEW.day);
+  const day = LOGBOOK_VIEW.day;
+  const rec = lbEnsureDay(day);
+  rec.fields = rec.fields || {};
+  if(!lbFieldChanged(rec, id, value) && !_lbDirty.has(lbDKey(day, id))) return;   // untouched -> never stamp
   rec.fields[id] = value;
   rec.fieldTimes = rec.fieldTimes || {};
   rec.fieldTimes[id] = Date.now();
+  _lbDirty.add(lbDKey(day, id));
 }
 function lbOnFieldInput(id, value){
   // light: stash value immediately in memory, debounce the heavier save/sync
-  const rec = lbEnsureDay(LOGBOOK_VIEW.day);
-  rec.fields[id] = value;
-  rec.fieldTimes = rec.fieldTimes || {};
-  rec.fieldTimes[id] = Date.now();
+  const day = LOGBOOK_VIEW.day;   // v22.149: capture the day at edit time (the 800 ms save must not land on another day)
+  const rec = lbEnsureDay(day);
+  rec.fields = rec.fields || {};
+  if(lbFieldChanged(rec, id, value) || _lbDirty.has(lbDKey(day, id))){
+    rec.fields[id] = value;
+    rec.fieldTimes = rec.fieldTimes || {};
+    rec.fieldTimes[id] = Date.now();
+    _lbDirty.add(lbDKey(day, id));
+  }
   _lbActiveField = id;
   clearTimeout(_lbSaveTimer);
-  _lbSaveTimer = setTimeout(() => { lbSaveField(id, value, false); }, 800);
+  _lbSaveTimer = setTimeout(() => { lbSaveField(id, value, false, day); }, 800);
 }
-function lbSaveField(id, value, rerenderBars){
-  const dayKey = LOGBOOK_VIEW.day;
+function lbSaveField(id, value, rerenderBars, dayArg){
+  const dayKey = dayArg || LOGBOOK_VIEW.day;
   const rec = lbEnsureDay(dayKey);
+  const dk = lbDKey(dayKey, id);
+  if(!_lbDirty.has(dk) && !lbFieldChanged(rec, id, value)){
+    // v22.149: nothing was typed — do not stamp, save or push
+    if(rerenderBars) renderLbCompletion(dayKey);
+    return;
+  }
+  _lbDirty.delete(dk);
+  rec.fields = rec.fields || {};
   rec.fields[id] = value;
   // v19.7 — per-field edit timestamp + author, so multi-device edits merge field-by-field
   // instead of one device's save clobbering another's. (See lbMergeIncoming.)
@@ -11539,14 +11567,25 @@ function lbMergeLogbooks(localLb, incomingLb){
     ids.forEach(id => {
       const ta = aT[id]||0, tb = bT[id]||0;
       let pick;
-      if(ta === tb){
-        // no clear winner by time → prefer the non-empty value
-        pick = (aF[id] != null && String(aF[id]).trim() !== '') ? 'a' : 'b';
-      } else {
+      const inA = Object.prototype.hasOwnProperty.call(aF, id), inB = Object.prototype.hasOwnProperty.call(bF, id);
+      if(!inA) pick = 'b';
+      else if(!inB) pick = 'a';
+      else if(ta !== tb){
         pick = ta > tb ? 'a' : 'b';
+      } else {
+        // no clear winner by time -> non-empty beats empty; otherwise the same deterministic
+        // tie-break the Worker uses, so every device and the server converge on one answer
+        const ea = !lbFieldFilled(aF[id]), eb = !lbFieldFilled(bF[id]);
+        if(ea !== eb) pick = ea ? 'b' : 'a';
+        else {
+          const ka = String(aF[id]) + '\u0000' + String(aBy[id] === undefined ? '' : aBy[id]);
+          const kb = String(bF[id]) + '\u0000' + String(bBy[id] === undefined ? '' : bBy[id]);
+          pick = kb > ka ? 'b' : 'a';
+        }
       }
-      // don't let a sync overwrite the field the user is actively typing right now
-      if(_lbActiveField === id && day === LOGBOOK_VIEW.day) pick = 'a';
+      // v22.149: only protect a field that was really TYPED into on this device and not saved yet
+      // (it used to protect any focused field, which threw away an incoming note)
+      if(_lbDirty.has(lbDKey(day, id))) pick = 'a';
       merged.fields[id]     = pick==='a' ? aF[id]  : bF[id];
       merged.fieldTimes[id] = Math.max(ta, tb) || (pick==='a'?ta:tb);
       merged.fieldBy[id]    = pick==='a' ? (aBy[id]||bBy[id]) : (bBy[id]||aBy[id]);
@@ -11647,6 +11686,7 @@ function saveSyncKeyFromPrompt(){
 function lbSyncEnabled() { return !!(lbSyncUrl() && lbSyncKey()); }
 const LB_SYNC_CURSOR_KEY = 'fd_lb_sync_cursor';
 let _lbPushTimer = null;
+let _lbPushRetryN = 0, _lbPushRetryTimer = null;   // v22.149
 
 async function lbPullAndMerge() {
   if (!lbSyncEnabled()) return;
@@ -11661,10 +11701,15 @@ async function lbPullAndMerge() {
   let data;
   try { data = await resp.json(); } catch (e) { return; }
   const incoming = data.days || {};
-  if (data.serverTs) localStorage.setItem(LB_SYNC_CURSOR_KEY, String(data.serverTs));
-  if (!Object.keys(incoming).length) return;
+  // v22.149: advance the cursor only AFTER the rows were merged and saved (it used to move first,
+  // so a failed merge/save skipped those rows forever)
+  if (!Object.keys(incoming).length) {
+    if (data.serverTs) localStorage.setItem(LB_SYNC_CURSOR_KEY, String(data.serverTs));
+    return;
+  }
   STATE.logbook = lbMergeLogbooks(STATE.logbook || {}, incoming);
   saveState();
+  if (data.serverTs) localStorage.setItem(LB_SYNC_CURSOR_KEY, String(data.serverTs));
   try { await lbPullReminders(); } catch (_) {}
   try {
     const logPage = document.getElementById('page-logbook');
@@ -11734,14 +11779,23 @@ async function lbPushDirty() {
     days[day] = rec;
   }
   if (!Object.keys(days).length) return;
+  let pushOk = false;
   try {
     const resp = await fetch(lbSyncUrl() + '/sync/logbook', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-FD-Secret': lbSyncKey() },
       body: JSON.stringify({ days })
     });
-    if (!resp.ok) console.warn('[lb-sync] push HTTP', resp.status);
+    if (!resp.ok) console.warn('[lb-sync] push HTTP', resp.status); else pushOk = true;
   } catch (e) { console.warn('[lb-sync] push network error:', e); }
+  // v22.149: a failed push (503 / offline) retries by itself with back-off (max 6) instead of
+  // waiting for the next edit
+  if (pushOk) { _lbPushRetryN = 0; }
+  else if (_lbPushRetryN < 6) {
+    _lbPushRetryN++;
+    clearTimeout(_lbPushRetryTimer);
+    _lbPushRetryTimer = setTimeout(() => { lbPushDirty().catch(() => {}); }, Math.min(60000, 3000 * Math.pow(2, _lbPushRetryN)));
+  }
   try { await lbPushReminders(); } catch (_) {}
 }
 
@@ -17712,11 +17766,13 @@ async function invTestServerUrl() {
     toast('Could not reach inventory server', 'error');
   }
 }
-function openInventoryApp() {
+function openInventoryApp(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();   // v22.148: href="#" must not cancel the navigation
+  try { closeSidebar(); } catch(_) {}
   const fallback = 'http://127.0.0.1:8765';
   const saved = STATE.inventory && STATE.inventory.localServerUrl ? STATE.inventory.localServerUrl : fallback;
   const url = String(saved || fallback).trim().replace(/\/+$/, '') || fallback;
-  window.location.href = url;
+  window.location.assign(url);
 }
 // ============================================================
 // v22.141: SEND BAR APP — invite bartenders to the standalone Bartender Daily Weigh-In app.
@@ -17831,6 +17887,15 @@ async function sbaPull(){
 }
 function sbaStatus(t){ const e = document.getElementById('sbaSync'); if(e) e.textContent = t; }
 // ---- modal ----
+// v22.147: open the bartender count app itself (the saved link, default in SBA_DEFAULT_URL) in a new tab.
+function sbaOpenApp(){
+  const url = sbaUrl();
+  try { closeSidebar(); } catch(_){}
+  let w = null;
+  try { w = window.open(url, '_blank'); } catch(_){}
+  if(w){ try { w.opener = null; } catch(_){} }
+  else { window.location.assign(url); }   // popup blocked -> same tab
+}
 function sbaOpen(){
   try {
     if(!sbaAllowed()){ toast('Send Bar App is for managers \u2014 sign in with your manager name first.', 'warn'); return; }
@@ -18723,8 +18788,10 @@ function renderFdSystems(){
   if(N) N.innerHTML = FD_SYSTEMS.map(s => '<a class="nav-item sys-' + s.id + '" href="' + s.url + '" target="_blank" rel="noopener" style="text-decoration:none">' + nsvg(s.icon) + s.navLabel + '<span class="nav-badge" style="margin-left:auto;font-size:8px;padding:1px 5px;">↗</span></a>').join('');
   applyFdSystemsAccess();
 }
-function openDailyFillApp() {
-  window.location.href = 'https://jerrod-tech.github.io/fivedive-daily-fill/';
+function openDailyFillApp(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();   // v22.148: stop the href from being followed first
+  try { closeSidebar(); } catch(_) {}
+  window.location.assign('https://jerrod-tech.github.io/fivedive-daily-fill/');
 }
 function saveBridge(){
   const url = document.getElementById('bridgeUrl').value.trim();
@@ -23898,15 +23965,18 @@ function resetTodayEntries(opts){
   const today = (typeof businessDayKey==='function') ? businessDayKey() : (new Date().toISOString().slice(0,10));
 
   // 1) Daily Logbook — wipe today's fields (keep the day record so it stays date-keyed).
+  // v22.149: write TOMBSTONES (empty value + a fresh stamp) instead of dropping the fields, so the
+  // reset wins the per-field merge and reaches every device and the server.
   if(clearLogbook && STATE.logbook && STATE.logbook[today]){
-    STATE.logbook[today].fields = {};
-    STATE.logbook[today].fieldTimes = {};
-    STATE.logbook[today].fieldBy = {};
-    if(STATE.logbook[today].meta){
-      STATE.logbook[today].meta.updatedBy = null;
-      STATE.logbook[today].meta.updatedAt = null;
-      STATE.logbook[today].meta.exported = false;
-    }
+    const rec = STATE.logbook[today], nowMs = Date.now();
+    const ids = new Set([...Object.keys(rec.fields || {}), ...Object.keys(rec.fieldTimes || {})]);
+    rec.fields = {}; rec.fieldTimes = {}; rec.fieldBy = {};
+    ids.forEach(id => { rec.fields[id] = ''; rec.fieldTimes[id] = nowMs; _lbDirty.delete(lbDKey(today, id)); });
+    rec.meta = rec.meta || {};
+    rec.meta.updatedBy = null;
+    rec.meta.updatedAt = new Date(nowMs).toISOString();
+    rec.meta.exported = false;
+    try { lbSchedulePush(); } catch(_){}
   }
 
   // 2) Daily-ops target ticks — drop EVERYTHING (today + any stale dates).
@@ -23983,7 +24053,7 @@ function runDailyMaintenance(){
         try { renderDailyOps(); } catch(_){}
         try { refreshTasksKpi(); } catch(_){}
       }
-      resetTodayEntries({ clearChecklists: false });
+      resetTodayEntries({ clearChecklists: false, clearLogbook: false });   // v22.149: the automatic path never touches the logbook
       setLocalResetDate(today);
       saveState();
     }

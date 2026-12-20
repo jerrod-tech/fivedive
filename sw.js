@@ -1,4 +1,5 @@
 // Five & Dive Command Center — Service Worker
+// v22.149 — Logbook sync fix, Open Bar App button, Daily Fill button fix.
 // v22.143 — Magic League: manager-only sidebar + app-switcher button linking to the league site (extraordinary-dudes).
 // v22.142 — fix: Send Bar App sidebar button and phone hub-button tap. (v22.141 — Send Bar App: manager-only tile + roster to text/email/copy the bartender count app link.
 // v22.137 — Video uploads: Team Watch + Manager Chat videos go to R2 (never localStorage) and sync to the team.
@@ -132,7 +133,7 @@
 // RULE: bump CACHE every time index.html changes. Keep in lockstep with the
 // two version badges in index.html.
 
-const CACHE = 'fd-cc-v22146';
+const CACHE = 'fd-cc-v22149';
 
 const CORE = [
   './',
