@@ -228,6 +228,10 @@
   .sba-tile .sba-s{font-size:12.5px;color:var(--text-dim);display:block;margin-top:2px}
   .sba-tile .sba-arrow{margin-left:auto;color:#ff5c9a;font-size:18px}
   .sba-dim{font-size:12px;color:var(--text-dim)}
+  .sba-find{margin:14px 0 4px;padding:12px;border:1px solid rgba(255,45,126,.35);border-radius:10px;background:rgba(255,45,126,.05)}
+  .sba-find label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+  .sba-find input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);font-size:15px;font-family:inherit}
+  .sba-find-out{display:flex;flex-direction:column;gap:8px;margin-top:8px}
   .sba-url label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
   .sba-url-row{display:flex;gap:8px}
   .sba-url-row input,.sba-fields input{flex:1;min-width:0;padding:9px 10px;border-radius:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);font-size:14px;font-family:inherit}
@@ -4144,7 +4148,7 @@
         <button class="btn btn-primary" onclick="lockProceedFromPick()">Continue →</button>
       </div>
       <div class="lock-msg" id="lockMsgPick"></div>
-      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.149</div>
+      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.150</div>
     </div>
 
     <!-- Stage: Setup (first time for this account) -->
@@ -6315,7 +6319,7 @@
 
       <div class="section-strip"><span class="label">About</span></div>
       <div class="card">
-        <div class="stat-row"><span class="k">Version</span><span class="v">v22.149 · Logbook sync fix (notes no longer erased by another device), Open Bar App button, Daily Fill button fix (prev: v22.146 · Merch Log on the + quick-actions menu, Website button moved to the sidebar (prev: v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync))))))))))))))))))))))))))))))))</span></div>
+        <div class="stat-row"><span class="k">Version</span><span class="v">v22.150 · Send Bar App: type any team member's name to text/email/copy their link (prev: v22.149 · Logbook sync fix (notes no longer erased by another device), Open Bar App button, Daily Fill button fix (prev: v22.146 · Merch Log on the + quick-actions menu, Website button moved to the sidebar (prev: v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync)))))))))))))))))))))))))))))))))</span></div>
         <div class="stat-row"><span class="k">Storage Used</span><span class="v" id="storageUsed">—</span></div>
         <div class="stat-row"><span class="k">Last Backup</span><span class="v" id="lastBackup">never</span></div>
         <div class="stat-row"><span class="k">This Device</span><span class="v" id="deviceInfo">—</span></div>
@@ -17921,6 +17925,7 @@ function sbaRender(){
   body.innerHTML =
     '<div class="sba-url"><label for="sbaUrlIn">Bartender app link</label><div class="sba-url-row"><input id="sbaUrlIn" type="url" value="' + escapeAttr(sbaUrl()) + '" autocomplete="off" spellcheck="false"><button class="btn btn-sm" type="button" onclick="sbaSaveUrl()">Save</button></div>' +
     '<div class="sba-dim">This is the only link that is sent. Each invite adds <code>?name=FirstName</code> so the app pre-fills their name.</div></div>' +
+    '<div class="sba-find"><label for="sbaFindIn">Send to anyone on the team</label><input id="sbaFindIn" type="search" placeholder="Start typing a name\u2026 (e.g. Reese)" autocomplete="off" autocapitalize="words" spellcheck="false" oninput="sbaFindInput()"><div class="sba-find-out" id="sbaFindOut"></div><div class="sba-dim" style="margin-top:6px">Pulls name, phone and email from the Staff Directory. Missing a number? Add it there once and it shows up here.</div></div>' +
     '<div class="sba-list">' + rows + '</div>' +
     '<form class="sba-form" onsubmit="return sbaSaveRow(event)"><div class="sba-form-t">' + (ed ? 'Edit ' + escapeHtml(ed.name) : '+ Add Bartender') + '</div>' +
     '<div class="sba-fields"><input id="sbaName" placeholder="Name" autocomplete="off" value="' + escapeAttr(ed ? ed.name : '') + '">' +
@@ -17929,6 +17934,55 @@ function sbaRender(){
     '<div class="sba-form-a"><button class="btn btn-primary btn-sm" type="submit">' + (ed ? 'Save changes' : 'Add to roster') + '</button>' + (ed ? '<button class="btn btn-sm btn-ghost" type="button" onclick="sbaCancelEdit()">Cancel</button>' : '') + '</div></form>' +
     '<details class="sba-prev"><summary>Message preview</summary><pre>' + escapeHtml(sbaMsgFull('Sam')) + '</pre></details>' +
     '<div class="sba-dim" id="sbaSync" style="margin-top:8px"></div>';
+}
+// ---- v22.150: type-ahead over the whole Staff Directory (active staff) ----
+let _sbaFound = [];
+function sbaStaffRec(s){ return { name: ((s.firstName || '') + ' ' + (s.lastName || '')).replace(/\s+/g, ' ').trim(), role: s.role || '', phone: s.phone || '', email: s.email || '' }; }
+function sbaFindList(q){
+  const toks = String(q || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if(!toks.length) return [];
+  return (Array.isArray(STATE.staff) ? STATE.staff : []).filter(s => s && s.active !== false).map(sbaStaffRec).filter(r => r.name).filter(r => {
+    const n = r.name.toLowerCase(); return toks.every(t => n.indexOf(t) >= 0);
+  }).sort((a, c) => {
+    const t0 = toks[0], pa = a.name.toLowerCase().indexOf(t0) === 0 ? 0 : 1, pc = c.name.toLowerCase().indexOf(t0) === 0 ? 0 : 1;
+    return pa - pc || a.name.toLowerCase().localeCompare(c.name.toLowerCase());
+  }).slice(0, 8);
+}
+function sbaFindInput(){
+  const inp = document.getElementById('sbaFindIn'), out = document.getElementById('sbaFindOut'); if(!inp || !out) return;
+  _sbaFound = sbaFindList(inp.value);
+  if(!inp.value.trim()){ out.innerHTML = ''; return; }
+  if(!_sbaFound.length){ out.innerHTML = '<div class="sba-empty">No active team member matches \u201c' + escapeHtml(inp.value.trim()) + '\u201d. Check the spelling, or add them in the Staff Directory.</div>'; return; }
+  out.innerHTML = _sbaFound.map((r, i) => {
+    const sms = sbaSmsHref(r), mail = sbaMailHref(r);
+    const meta = [r.role ? escapeHtml(r.role) : '', r.phone ? escapeHtml(r.phone) : '', r.email ? escapeHtml(r.email) : ''].filter(Boolean).join(' \u00b7 ');
+    const miss = (!r.phone && !r.email) ? '<span class="sba-dim">no phone or email in the Staff Directory yet \u2014 Copy Link still works</span>' : '';
+    return '<div class="sba-row"><div class="sba-who"><strong>' + escapeHtml(r.name) + '</strong><span>' + meta + '</span>' + (miss ? '<span>' + miss + '</span>' : '') + '</div><div class="sba-acts">' +
+      (sms ? '<a class="btn btn-sm sba-go" href="' + escapeAttr(sms) + '">Text</a>' : '<span class="btn btn-sm sba-off" title="No phone number in the Staff Directory">Text</span>') +
+      (mail ? '<a class="btn btn-sm sba-go" href="' + escapeAttr(mail) + '">Email</a>' : '<span class="btn btn-sm sba-off" title="No email in the Staff Directory">Email</span>') +
+      '<button class="btn btn-sm sba-go" type="button" onclick="sbaCopyFound(' + i + ')">Copy Link</button>' +
+      '<button class="btn btn-sm btn-ghost" type="button" onclick="sbaAddFound(' + i + ')" title="Keep on the bartender roster below">+ Roster</button>' +
+      '</div></div>';
+  }).join('');
+}
+async function sbaCopyFound(i){
+  const r = _sbaFound[i]; if(!r) return;
+  const link = sbaLink(r.name); let ok = false;
+  try { if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(link); ok = true; } } catch(_){}
+  if(!ok){
+    try { const t = document.createElement('textarea'); t.value = link; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, link.length); ok = document.execCommand('copy'); t.remove(); } catch(_){}
+  }
+  if(ok) toast('Link copied for ' + sbaFirst(r.name)); else window.prompt('Copy this link:', link);
+}
+function sbaAddFound(i){
+  const r = _sbaFound[i]; if(!r) return;
+  const b = sbaS(), by = (STATE.me && STATE.me.name) || '';
+  const dup = b.roster.find(x => String(x.name || '').toLowerCase() === r.name.toLowerCase());
+  if(dup){ toast(r.name + ' is already on the roster'); return; }
+  const n = { id: uid(), name: r.name, phone: r.phone, email: r.email, ts: Date.now(), by };
+  b.roster.push(n); sbaMarkDirty(SBA_P_ROW + n.id);
+  b.roster.sort((a, c) => String(a.name || '').toLowerCase().localeCompare(String(c.name || '').toLowerCase()));
+  saveState(); sbaRender(); toast(r.name + ' added to the roster');
 }
 function sbaSaveUrl(){
   const el = document.getElementById('sbaUrlIn'); let v = el ? el.value.trim() : '';
