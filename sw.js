@@ -134,7 +134,7 @@
 // RULE: bump CACHE every time index.html changes. Keep in lockstep with the
 // two version badges in index.html.
 
-const CACHE = 'fd-cc-v22151';
+const CACHE = 'fd-cc-v22152';
 
 const CORE = [
   './',
