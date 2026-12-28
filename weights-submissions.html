@@ -119,7 +119,7 @@ function unlock() {
 }
 
 function syncSecret() {
-  return sessionStorage.getItem('fdWeightsIntakeSecret') || '';
+  return (function(){ try { return (JSON.parse(localStorage.getItem('fd_cc') || '{}').upgradeBridge || {}).apiKey || ''; } catch(e){ return ''; } })() || sessionStorage.getItem('fdWeightsIntakeSecret') || '';
 }
 
 function reviewedMap() {

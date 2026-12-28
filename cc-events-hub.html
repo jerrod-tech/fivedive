@@ -417,7 +417,7 @@ async function ehPullRegistrations() {
   try {
     // REPLACE with your actual Worker URL and secret constants
     const WORKER = window.FD_WORKER_URL || 'https://fd-cc-sync.jlsutherland24.workers.dev';
-    const SECRET = window.FD_SYNC_SECRET || 'FiveAndDive2024';
+    const SECRET = window.FD_SYNC_SECRET || (function(){ try { return (JSON.parse(localStorage.getItem('fd_cc') || '{}').upgradeBridge || {}).apiKey || ''; } catch(e){ return ''; } })();
 
     const res = await fetch(WORKER + '/events/list', {
       headers: { 'X-FD-Secret': SECRET }
@@ -443,7 +443,7 @@ async function ehDeleteReg(id, name) {
 
   try {
     const WORKER = window.FD_WORKER_URL || 'https://fd-cc-sync.jlsutherland24.workers.dev';
-    const SECRET = window.FD_SYNC_SECRET || 'FiveAndDive2024';
+    const SECRET = window.FD_SYNC_SECRET || (function(){ try { return (JSON.parse(localStorage.getItem('fd_cc') || '{}').upgradeBridge || {}).apiKey || ''; } catch(e){ return ''; } })();
 
     const res = await fetch(WORKER + '/events/delete', {
       method: 'DELETE',

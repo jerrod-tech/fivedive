@@ -4148,7 +4148,7 @@
         <button class="btn btn-primary" onclick="lockProceedFromPick()">Continue →</button>
       </div>
       <div class="lock-msg" id="lockMsgPick"></div>
-      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.155</div>
+      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.157</div>
     </div>
 
     <!-- Stage: Setup (first time for this account) -->
@@ -4345,6 +4345,10 @@
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/></svg>
       Shift Logbook
     </div>
+    <div class="nav-item owner-only" data-page="lookback">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg>
+      Lookback
+    </div>
     <div class="nav-item owner-only" data-page="owner">
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/></svg>
       Owner View
@@ -4483,7 +4487,7 @@
       <div class="status"><span class="pulse-dot"></span> Saved locally</div>
       <div id="lastSaved">Last saved: just now</div>
       <button class="theme-toggle" type="button" onclick="fdToggleTheme()" title="Switch between the HUD look and the Classic dive-bar look (this device only)"><span>◐ Theme</span><span class="tt-v">HUD</span></button>
-      <div style="margin-top:8px;padding:6px 10px;background:#c8102e;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:1px;font-weight:700;text-align:center;border-radius:4px">v22.155 · Copy for Push saves to folder</div>
+      <div style="margin-top:8px;padding:6px 10px;background:#c8102e;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:1px;font-weight:700;text-align:center;border-radius:4px">v22.157 · Lookback</div>
     </div>
   </aside>
 
@@ -5149,7 +5153,47 @@
     </section>
 
     <!-- ========= LOGBOOK ========= -->
-    <section class="page" id="page-logbook">
+    <section class="page" id="page-lookback">
+<style>
+#page-lookback .lk-bar,#page-lookback .lk-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+#page-lookback select,#page-lookback button{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);cursor:pointer}
+#page-lookback button.lk-go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+#page-lookback [hidden]{display:none!important}
+#page-lookback table{border-collapse:collapse;width:100%;background:var(--panel);font-size:13px}
+#page-lookback th,#page-lookback td{border:1px solid var(--border);padding:6px 8px;text-align:right;white-space:nowrap}
+#page-lookback th:first-child,#page-lookback td:first-child{text-align:left}
+#page-lookback .scroll{overflow-x:auto}
+#page-lookback tr.jump{cursor:pointer}
+#page-lookback details.yr{margin:12px 0}
+#page-lookback details.yr>summary{font-size:16px;font-weight:700;border-bottom:2px solid var(--accent);padding:6px 0}
+#page-lookback summary{cursor:pointer;margin-top:6px}
+#page-lookback .card{margin:8px 0}
+#page-lookback .card h3{margin:0;font-size:15px}
+#page-lookback .nums{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0}
+#page-lookback .sec b{display:block;margin-top:8px;font-size:11px;text-transform:uppercase;opacity:.65}
+#page-lookback .sec div,#page-lookback pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:13px}
+#page-lookback .mute{opacity:.65;font-size:12px}
+</style>
+<h1>Lookback</h1>
+<p class="mute">What a date, weekend, week, holiday or year looked like in the past, from the Push logbook emails.</p>
+<div id="lk-body">
+<div class="lk-bar">
+<select id="lk-mode" aria-label="What to look up"><option value="weekend">A weekend of a month</option><option value="date">A calendar date</option><option value="week">A week (around a date)</option><option value="holiday">A holiday</option><option value="year">A whole year</option></select>
+<select id="lk-nth" aria-label="Which weekend"><option value="1">First</option><option value="2">Second</option><option value="3">Third</option><option value="4">Fourth</option><option value="-1">Last</option></select>
+<select id="lk-month" aria-label="Month"></select>
+<select id="lk-day" aria-label="Day" hidden></select>
+<select id="lk-hol" aria-label="Holiday" hidden></select>
+<select id="lk-yr" aria-label="Year"><option value="">All years</option></select>
+<button class="lk-go" id="lk-go">Look it up</button>
+<button id="lk-key">Change key</button>
+</div>
+</div>
+<p id="lk-status" class="mute" role="status"></p>
+<div id="lk-summary" class="scroll"></div>
+<div id="lk-chips" class="lk-chips"></div>
+<div id="lk-results"></div>
+</section>
+<section class="page" id="page-logbook">
       <div class="topbar">
         <div>
           <h1 class="page-title">Daily Logbook</h1>
@@ -5710,7 +5754,7 @@
             <tbody contenteditable="true" data-save="vendors_table">
               <tr><td><strong>Starcash</strong></td><td>Pixelpoint POS support</td><td>Escalate via Jerrod first</td><td>POS hardware/software</td></tr>
               <tr><td><strong>Moneris</strong></td><td>Card processing</td><td>Direct line on machine</td><td>Terminal issues</td></tr>
-              <tr><td><strong>Connect</strong></td><td>Keg supply</td><td>Service@newtons.net</td><td>Wed keg returns</td></tr>
+              <tr><td><strong>Connect</strong></td><td>Keg supply</td><td>see Vendors</td><td>Wed keg returns</td></tr>
               <tr><td><strong>BDL</strong></td><td>Keg supply</td><td>Coordinate via Jerrod</td><td>Thu kegs pulled for Fri AM</td></tr>
               <tr><td><strong>AGLC / Reel Facts</strong></td><td>VLT compliance</td><td>aglc.ca</td><td>Reel Facts cert required</td></tr>
             </tbody>
@@ -6223,6 +6267,15 @@
         </div>
       </div>
 
+      <div class="card mb-4 master-only-section">
+        <div style="font-weight:700;font-size:14px">Sign-ins and private data</div>
+        <div class="small muted" style="margin:4px 0 10px">Approve new sign-ins, remove old devices, and keep staff, vendor and band details out of the public app.</div>
+        <button class="btn" onclick="fdOwnerDevices()">Show sign-ins</button>
+        <button class="btn" onclick="fdOwnerPush()">Save staff, vendors and bands privately</button>
+        <label class="btn">Upload private file<input type="file" accept=".json" style="display:none" onchange="fdOwnerKB(this)"></label>
+        <div id="fdDevices" class="small" style="margin-top:8px"></div>
+      </div>
+
       <!-- v22.37: Master controls moved to Control Center. Settings is now app config only. -->
       <div class="card mb-4 master-only-section" style="border:1px solid var(--gold);background:linear-gradient(135deg,rgba(224,179,65,.06),transparent);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div>
@@ -6319,7 +6372,7 @@
 
       <div class="section-strip"><span class="label">About</span></div>
       <div class="card">
-        <div class="stat-row"><span class="k">Version</span><span class="v">v22.155 · Copy for Push also saves that day to the folder (prev: v22.154 · Save the scanned Google rating with one tap (prev: v22.153 · Weekly Scan results display properly (prev: v22.152 · Control Center API key is now found (prev: v22.151 · Weekly Scan uses the Anthropic key (prev: v22.150 · Send Bar App: type any team member's name to text/email/copy their link (prev: v22.149 · Logbook sync fix (notes no longer erased by another device), Open Bar App button, Daily Fill button fix (prev: v22.146 · Merch Log on the + quick-actions menu, Website button moved to the sidebar (prev: v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync))))))))))))))))))))))))))))))))))))))</span></div>
+        <div class="stat-row"><span class="k">Version</span><span class="v">v22.157 · Lookback page: past dates, weekends, weeks, holidays and years (prev: v22.155 · Copy for Push also saves that day to the folder (prev: v22.154 · Save the scanned Google rating with one tap (prev: v22.153 · Weekly Scan results display properly (prev: v22.152 · Control Center API key is now found (prev: v22.151 · Weekly Scan uses the Anthropic key (prev: v22.150 · Send Bar App: type any team member's name to text/email/copy their link (prev: v22.149 · Logbook sync fix (notes no longer erased by another device), Open Bar App button, Daily Fill button fix (prev: v22.146 · Merch Log on the + quick-actions menu, Website button moved to the sidebar (prev: v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync)))))))))))))))))))))))))))))))))))))))</span></div>
         <div class="stat-row"><span class="k">Storage Used</span><span class="v" id="storageUsed">—</span></div>
         <div class="stat-row"><span class="k">Last Backup</span><span class="v" id="lastBackup">never</span></div>
         <div class="stat-row"><span class="k">This Device</span><span class="v" id="deviceInfo">—</span></div>
@@ -7968,7 +8021,7 @@ The gap between where you are and where you want to be is a training problem. An
     vendors: [
       { name:'Starcash', service:'Pixelpoint POS support', phone:'', email:'', notes:'Escalate via Jerrod first', category:'POS' },
       { name:'Moneris', service:'Card processing', phone:'', email:'', notes:'Direct line on machine', category:'POS' },
-      { name:'Connect', service:'Keg supply', phone:'', email:'service@newtons.net', notes:'Wed keg returns', category:'Beverage' },
+      { name:'Connect', service:'Keg supply', phone:'', email:'', notes:'Wed keg returns', category:'Beverage' },
       { name:'BDL', service:'Keg supply', phone:'', email:'', notes:'Thu kegs pulled for Fri AM · coordinate via Jerrod', category:'Beverage' },
       { name:'AGLC / Reel Facts', service:'VLT compliance', phone:'', email:'', notes:'aglc.ca · Reel Facts cert required', category:'Compliance' },
     ],
@@ -8006,48 +8059,7 @@ The gap between where you are and where you want to be is a training problem. An
     weeklyScanHistory: [],
     // NEW IN v7 — Staff Contacts
     // Each: { id, firstName, lastName, role, email, phone, startDate, notes, active }
-    staff: [
-      { id:'s1', firstName:'Sam', lastName:'Ali', role:'Host / Security', email:'samanthaali126@yahoo.com', phone:'(780)-710-1319', startDate:'2026-05-09', notes:'Formal: Samantha · Dept: FOH', clockId:'1319', proserve:'17123238397', proserveExpiry:'2031-05-09', protect:'', protectExpiry:'', active:true },
-      { id:'s2', firstName:'Chris', lastName:'Allard', role:'Head of Security', email:'cd.allard398@gmail.com', phone:'(780)-983-3662', startDate:'2021-12-10', notes:'Formal: Christopher · Dept: FOH', clockId:'3662', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s3', firstName:'Atlas', lastName:'Anderson', role:'Host / Security', email:'andersonadison@gmail.com', phone:'(587)-643-2857', startDate:'2023-05-01', notes:'Dept: FOH', clockId:'8409', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s4', firstName:'Brenda', lastName:'Arias', role:'Cash', email:'brendaariasph@gmail.com', phone:'(780)-904-3310', startDate:'2025-02-24', notes:'Dept: Cash', clockId:'33100', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s5', firstName:'Eric', lastName:'Bilan', role:'Bartender', email:'ericbilan@gmail.com', phone:'(780)-263-4724', startDate:'2026-03-17', notes:'Dept: FOH', clockId:'4725', proserve:'201612160050', proserveExpiry:'2029-01-25', protect:'', protectExpiry:'', active:true },
-      { id:'s6', firstName:'Carter', lastName:'Campbell', role:'Bartender', email:'carterrcam@gmail.com', phone:'(780)-239-7539', startDate:'2026-05-19', notes:'Dept: FOH', clockId:'7539', proserve:'202109190016', proserveExpiry:'2026-10-04', protect:'', protectExpiry:'', active:true },
-      { id:'s7', firstName:'Alyssa', lastName:'Caron', role:'Host / Security', email:'alyssacaront@gmail.com', phone:'(587)-501-1107', startDate:'2025-01-24', notes:'Dept: FOH', clockId:'1107', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s8', firstName:'Alyssa', lastName:'Carson', role:'Cash', email:'alyssa.h.carson@hotmail.com', phone:'(403)-506-9309', startDate:'2014-09-20', notes:'Dept: Cash', clockId:'9309', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s9', firstName:'Giovonna', lastName:'Carson', role:'Cash', email:'giovonnamcarson@gmail.com', phone:'(780)-915-8143', startDate:'2026-02-18', notes:'Dept: Cash', clockId:'34311', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s10', firstName:'Paige', lastName:'Chapman', role:'Server', email:'paigechapman2000@outlook.com', phone:'(780)-860-6544', startDate:'2026-04-25', notes:'Dept: FOH', clockId:'6544', proserve:'17123230268', proserveExpiry:'2031-04-21', protect:'', protectExpiry:'', active:true },
-      { id:'s11', firstName:'Lucija', lastName:'Cincak', role:'Server', email:'lucijacincak14@gmail.com', phone:'(825)-582-2004', startDate:'2026-04-25', notes:'Dept: FOH', clockId:'4002', proserve:'202207130105', proserveExpiry:'2027-07-13', protect:'', protectExpiry:'', active:false },
-      { id:'s12', firstName:'Bennett', lastName:'Collin', role:'Line Cook', email:'bennettcollin24@gmail.com', phone:'(587)-609-7326', startDate:'2024-03-15', notes:'Dept: BOH', clockId:'7326', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s13', firstName:'Ethan', lastName:'Cruces', role:'Line Cook', email:'ethancruces@gmail.com', phone:'(780)-242-7208', startDate:'2024-07-29', notes:'', clockId:'7208', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s14', firstName:'Kayla', lastName:'Doyle', role:'Server', email:'doylekayla37@gmail.com', phone:'(519)-909-2792', startDate:'2025-11-19', notes:'Dept: FOH', clockId:'2792', proserve:'171238985', proserveExpiry:'2029-12-29', protect:'', protectExpiry:'', active:true },
-      { id:'s15', firstName:'Celine', lastName:'Eid', role:'Line Cook', email:'eid.celinee@gmail.com', phone:'(780)-807-2963', startDate:'2026-04-13', notes:'Dept: BOH', clockId:'2963', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s16', firstName:'Haley', lastName:'Ford', role:'Server', email:'fhaley337@gmail.com', phone:'(780)-349-1700', startDate:'2026-04-26', notes:'Dept: FOH', clockId:'1700', proserve:'202308220029', proserveExpiry:'2028-08-22', protect:'', protectExpiry:'', active:true },
-      { id:'s17', firstName:'Brittney', lastName:'Haas', role:'Server', email:'b.haas@live.ca', phone:'(780)-965-7575', startDate:'2026-05-11', notes:'Dept: FOH', clockId:'7576', proserve:'1712374624', proserveExpiry:'2031-03-26', protect:'', protectExpiry:'', active:true },
-      { id:'s18', firstName:'MacKenzie', lastName:'Irving-Sparling', role:'Server', email:'mais@hotmail.ca', phone:'(780)-206-5489', startDate:'2025-09-23', notes:'Dept: FOH', clockId:'5489', proserve:'201805080158', proserveExpiry:'2028-12-10', protect:'', protectExpiry:'', active:true },
-      { id:'s19', firstName:'Lauryn', lastName:'LeBlanc', role:'Server', email:'laurynleb13@gmail.com', phone:'(902)-804-9204', startDate:'2025-09-01', notes:'Dept: FOH', clockId:'9205', proserve:'1', proserveExpiry:'2026-05-21', protect:'', protectExpiry:'', active:true },
-      { id:'s20', firstName:'Marc', lastName:'Levers', role:'Director of Operations / FOH Manager', email:'marc@1strnd.ca', phone:'(780)-718-7627', startDate:'2020-07-06', notes:'Dept: FOH', clockId:'7627', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s21', firstName:'Katelyn', lastName:'Marling', role:'Server', email:'katelynmae13@gmail.com', phone:'(587)-594-3355', startDate:'2022-04-11', notes:'Dept: FOH', clockId:'3355', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s22', firstName:'Destiny', lastName:'McIntyre', role:'Server', email:'destinymcintyre02@outlook.com', phone:'(825)-965-2738', startDate:'2025-09-29', notes:'Dept: FOH', clockId:'2738', proserve:'202203140155', proserveExpiry:'2027-03-21', protect:'', protectExpiry:'', active:true },
-      { id:'s23', firstName:'Jay', lastName:'Mclean', role:'Bartender', email:'jmclean34@hotmail.com', phone:'(587)-336-3067', startDate:'2025-02-28', notes:'Formal: Jason · Dept: FOH', clockId:'3068', proserve:'201504160097', proserveExpiry:'2026-03-22', protect:'', protectExpiry:'', active:true },
-      { id:'s24', firstName:'Colin', lastName:'Moses', role:'Line Cook', email:'colinmoses0731@gmail.com', phone:'(825)-975-0731', startDate:'2025-12-26', notes:'Dept: BOH', clockId:'731', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s25', firstName:'Sarica', lastName:'Osman', role:'Line Cook', email:'saricaosman04@gmail.com', phone:'(587)-590-6630', startDate:'2024-08-13', notes:'Dept: BOH', clockId:'6630', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s26', firstName:'Gregg', lastName:'Reib', role:'Line Cook', email:'greggreib22@gmail.com', phone:'(780)-782-3310', startDate:'2024-07-05', notes:'Dept: BOH', clockId:'3310', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s27', firstName:'Carrington', lastName:'Ryan', role:'Server', email:'thecarringtonryan@gmail.com', phone:'(780)-278-3745', startDate:'2023-09-28', notes:'Dept: FOH', clockId:'3745', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s28', firstName:'Brent', lastName:'Schacher', role:'Executive Chef', email:'brent@fiveanddive.ca', phone:'(825)-963-4268', startDate:'2020-10-15', notes:'Dept: BOH', clockId:'9089', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s29', firstName:'Alex', lastName:'Schimpf', role:'Line Cook', email:'alexander.dg.schimpf@gmail.com', phone:'(780)-203-5598', startDate:'2026-02-17', notes:'Formal: Alexander · Dept: BOH', clockId:'5598', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s30', firstName:'Braelynn', lastName:'Simard', role:'Cash', email:'braelynnshae@icloud.com', phone:'(780)-728-3010', startDate:'2026-04-21', notes:'Dept: Cash', clockId:'315', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s31', firstName:'Hugo', lastName:'Sirett', role:'Bartender', email:'hcsirett@gmail.com', phone:'(825)-975-6484', startDate:'2025-12-08', notes:'Dept: FOH', clockId:'6484', proserve:'201708090033', proserveExpiry:'2027-10-15', protect:'', protectExpiry:'', active:true },
-      { id:'s32', firstName:'Payton', lastName:'Smith', role:'Bar Manager', email:'payton@fiveanddive.ca', phone:'(780)-614-8724', startDate:'2025-02-25', notes:'Dept: FOH', clockId:'8724', proserve:'202104080052', proserveExpiry:'2026-04-21', protect:'', protectExpiry:'', active:true },
-      { id:'s33', firstName:'Matt', lastName:'St. Jean', role:'Sous Chef', email:'matt.st.jean7770@gmail.com', phone:'(780)-934-8610', startDate:'2026-03-20', notes:'Formal: Matthew · Schedule editor · Dept: BOH', clockId:'8610', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s34', firstName:'Marcus', lastName:'Strickland', role:'Line Cook', email:'marcusstricklandt37zy_w2j@indeedemail.com', phone:'(780)-233-8054', startDate:'2026-05-17', notes:'Dept: BOH', clockId:'8054', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s35', firstName:'Jerrod', lastName:'Sutherland', role:'General Manager / Owner', email:'jerrod@fiveanddive.ca', phone:'(780)-964-0600', startDate:'2020-10-15', notes:'Dept: FOH', clockId:'600', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s36', firstName:'Reese', lastName:'Thomas', role:'Server', email:'reesethomas101@gmail.com', phone:'(587)-873-4028', startDate:'2024-12-21', notes:'Dept: FOH', clockId:'4028', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s37', firstName:'Whitney', lastName:'Van Blokland', role:'BOH Manager', email:'whitneyvanblokland@gmail.com', phone:'(587)-501-0027', startDate:'2020-11-24', notes:'Dept: BOH', clockId:'27', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s38', firstName:'Austin', lastName:'Vanier', role:'Line Cook', email:'Ozzythebomb1997@gmail.com', phone:'(780)-399-5521', startDate:'2025-11-21', notes:'Dept: BOH', clockId:'5522', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      { id:'s39', firstName:'Corey', lastName:'Watson', role:'Line Cook', email:'itdoesntmatterwhatmynameis.69@gmail.com', phone:'(780)-233-6898', startDate:'2026-04-11', notes:'Dept: BOH', clockId:'6898', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true },
-      ...fdNewStaff145(),
-    ],
+    staff: [],
     reviewLinks: {
       google: 'https://www.google.com/search?q=Five+%26+Dive+West+Edmonton+Mall',
       tripadvisor: 'https://www.tripadvisor.ca/Restaurant_Review-g154914-d23461842-Reviews-Five_Dive-Edmonton_Alberta.html',
@@ -9625,6 +9637,7 @@ function switchPage(id, opts){
   if(id === 'features'){ renderFeatures(); mediasSyncPull().catch(()=>{}); }  // v20.0 + v22.23 pull
   if(id === 'situations') renderSituations();  // v18.8 — KB-powered playbook
   if(id === 'logbook'){ renderLogbook(); renderLogs(); lbPullAndMerge().catch(()=>{}); }  // v22.3 + sync pull
+  if(id === 'lookback'){ try { lkOpen(); } catch(e){ console.warn('[lookback]', e); } }  // v22.157
   if(id === 'events'){ renderEventsHub(); }  // v22.74 Events Hub
   if(id === 'setup') renderSetupGreeting();  // v20.2 — personalize the Setup welcome
   if(id === 'inbox'){ try { inboxPageInit(); } catch(_){} }  // v22.0 — inbox + gmail
@@ -11640,28 +11653,114 @@ function isSyncKeyStale(){
   return !!(lbSyncKey() && localStorage.getItem('fd_key_version') !== REQUIRED_SYNC_KEY_VER);
 }
 function checkSyncKeyPrompt(){
-  // v22.79: master users also need sync key auto-injected on fresh devices
-  // v22.24: Auto-inject the key silently — never prompt non-master users.
-  // The Worker URL and key are fixed; managers should never need to enter anything manually.
-  const DEFAULT_WORKER_URL = 'https://fd-cc-sync.jlsutherland24.workers.dev';
-  // v22.32: key assembled at runtime so it does not appear as a plaintext grep target
-  const _kp = ['Five','And','Dive','20','24'];
-  const DEFAULT_SYNC_KEY = _kp.join('');
-  const stale = isSyncKeyStale();
-  if(!stale && lbSyncKey()) return;  // key present and current — nothing to do
-  // Auto-provision silently
-  STATE.upgradeBridge = {
-    enabled: true,
-    url: DEFAULT_WORKER_URL,
-    apiKey: DEFAULT_SYNC_KEY,
-    lastSync: STATE.upgradeBridge?.lastSync || ''
-  };
+  // v22.157: no key ships in this file. A device gets its own key when a manager signs in.
+  if(!lbSyncKey()) return;
+  localStorage.setItem('fd_key_version', REQUIRED_SYNC_KEY_VER);
+  if(STATE.upgradeBridge && !STATE.upgradeBridge.url){ STATE.upgradeBridge.url = FD_WORKER_URL; saveState(); }
+  fdPrivatePull();
+}
+
+const FD_WORKER_URL = 'https://fd-cc-sync.jlsutherland24.workers.dev';
+function fdBase(){ return lbSyncUrl() || FD_WORKER_URL; }
+function fdSetKey(token){
+  STATE.upgradeBridge = { enabled:true, url:fdBase(), apiKey:token, lastSync:(STATE.upgradeBridge && STATE.upgradeBridge.lastSync) || '' };
   saveState();
   localStorage.setItem('fd_key_version', REQUIRED_SYNC_KEY_VER);
   localStorage.removeItem('fd_lb_sync_cursor');
-  try { lbPullAndMerge().catch(()=>{}); } catch(_){}
-  try { mediasSyncPull().catch(()=>{}); } catch(_){}  // v22.34: also pull medias on key inject
 }
+// Separate salt, so the stored password record can never be used to sign in to the server.
+function fdVerifier(name, pass){ return hashString(pass, 'fd-v15|' + name.trim().toLowerCase()); }
+async function fdPost(path, body){
+  return fetch(fdBase() + path, { method:'POST', headers:{ 'Content-Type':'application/json', 'X-FD-Secret':lbSyncKey() }, body:JSON.stringify(body) });
+}
+// Returns 'ok', 'pending', 'no' or 'offline'. Never blocks the local sign-in when the server is unreachable.
+async function fdServerSignIn(name, pass, extra){
+  try {
+    const body = Object.assign({ userId:name, verifier:await fdVerifier(name, pass), device:fdDeviceName() }, extra || {});
+    const r = await fetch(fdBase() + '/session/login', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) });
+    if(r.status === 401 || r.status === 429) return 'no';
+    if(!r.ok) return 'offline';
+    const d = await r.json();
+    if(d.needOwnerCode){
+      const code = prompt('One-time owner setup code (the OWNER_CODE you added in Cloudflare):');
+      return code ? fdServerSignIn(name, pass, Object.assign({}, extra, { code:code.trim() })) : 'no';
+    }
+    if(d.pending) return 'pending';
+    if(!d.token) return 'offline';
+    fdSetKey(d.token);
+    if(d.cred){ STATE.accounts = STATE.accounts || {}; STATE.accounts[name] = Object.assign({}, STATE.accounts[name], d.cred); saveState(); }
+    try { lbPullAndMerge().catch(()=>{}); } catch(_){}
+    try { mediasSyncPull().catch(()=>{}); } catch(_){}
+    return 'ok';
+  } catch(_){ return 'offline'; }
+}
+function fdDeviceName(){
+  const u = navigator.userAgent;
+  const d = /iPad/.test(u) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows PC' : /Mac/.test(u) ? 'Mac' : 'Device';
+  const b = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : 'browser';
+  return d + ' · ' + b;
+}
+
+// ---- private data: staff, vendors, performers, playbook (held in Cloudflare, not in this file) ----
+const FD_PRIVATE_LISTS = ['staff','vendors','performers'];
+async function fdPrivatePull(){
+  if(!lbSyncKey()) return;
+  try {
+    const r = await fetch(fdBase() + '/private/data', { headers:{ 'X-FD-Secret':lbSyncKey() } });
+    if(!r.ok) return;
+    const d = await r.json();
+    let changed = false;
+    // staff and vendors: only fill a device that has none, never overwrite its own edits
+    if(d.staff && !(STATE.staff || []).length){ STATE.staff = d.staff; changed = true; }
+    if(d.vendors){
+      if(d.vendors.directory) FD_VENDOR_DIRECTORY = d.vendors.directory;
+      if(d.vendors.saved && !(STATE.vendors || []).length){ STATE.vendors = d.vendors.saved; changed = true; }
+    }
+    if(d.performers){
+      if(d.performers.seed) FD_PERFORMER_SEED = d.performers.seed;
+      if(d.performers.saved && !(STATE.performerRoster || []).length){ STATE.performerRoster = d.performers.saved; changed = true; }
+    }
+    if(d.kb){ FD_KB = d.kb; FD_KB_STATE = 'ready'; }
+    if(changed){ saveState(); try { renderVendors(); } catch(_){} }
+  } catch(e){ console.warn('[private] pull failed', e); }
+}
+
+// ---- owner controls (Settings) ----
+async function fdOwnerPush(){
+  if(!isMasterVerified()){ toast('Sign in as owner first','warn'); return; }
+  const body = {};
+  if((STATE.staff || []).length) body.staff = STATE.staff;
+  if((STATE.vendors || []).length) body.vendors = { saved:STATE.vendors };
+  if((STATE.performerRoster || []).length) body.performers = { saved:STATE.performerRoster };
+  if(!Object.keys(body).length){ toast('This device has no lists to save','warn'); return; }
+  const r = await fdPost('/private/data', body);
+  toast(r.ok ? 'Saved privately: staff ' + (STATE.staff||[]).length + ', vendors ' + (STATE.vendors||[]).length + ', bands ' + (STATE.performerRoster||[]).length : 'Not saved (' + r.status + '). Sign out and in, then try again.', r.ok ? 'success' : 'warn');
+}
+async function fdOwnerKB(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    const r = await fdPost('/private/data', data.fdPrivate ? data : { kb:data });
+    toast(r.ok ? 'Saved privately' : 'Not saved (' + r.status + ')', r.ok ? 'success' : 'warn');
+    if(r.ok) fdPrivatePull();
+  } catch(_){ toast('That file could not be read','warn'); }
+  input.value = '';
+}
+async function fdOwnerDevices(){
+  const box = document.getElementById('fdDevices');
+  if(!box) return;
+  const r = await fetch(fdBase() + '/session/devices', { headers:{ 'X-FD-Secret':lbSyncKey() } }).catch(()=>null);
+  if(!r || !r.ok){ box.textContent = 'Could not load. Sign out, sign in with your password, then try again.'; return; }
+  const d = await r.json();
+  const row = (t, x, buttons) => '<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid #333"><span>' + t + '<b>' + escapeHtml(x.user) + '</b> · ' + escapeHtml(x.device || '') + ' · ' + escapeHtml(new Date(x.created).toLocaleString()) + '</span><span>' + buttons + '</span></div>';
+  box.innerHTML = (d.pending.length ? d.pending.map(x => row('WAITING: ', x,
+      '<button class="btn" onclick="fdOwnerApprove(' + Number(x.id) + ',true)">Approve</button> <button class="btn" onclick="fdOwnerApprove(' + Number(x.id) + ',false)">Deny</button>')).join('') : '<div>Nothing waiting for approval.</div>')
+    + d.devices.map(x => row('', x, '<button class="btn" onclick="fdOwnerRemove(\'' + escapeAttr(x.id) + '\')">Remove</button>')).join('');
+}
+async function fdOwnerApprove(id, allow){ await fdPost('/session/approve', { id, allow }); fdOwnerDevices(); }
+async function fdOwnerRemove(id){ if(confirm('Remove this sign-in?')){ await fdPost('/session/revoke', { id }); fdOwnerDevices(); } }
+
 function closeSyncKeyPrompt(){
   // Only allow skip if key isn't stale — stale keys must be resolved
   if(!isSyncKeyStale()) localStorage.setItem('fd_sync_key_skipped', '1');
@@ -18804,18 +18903,7 @@ function fdDocPrint(id){
 // v22.145: roster update from the Dec 14–20 schedule. Fixed ids so every device gets the same people
 // (saved rosters override code defaults, so a migration is what actually reaches old installs).
 function fdNewStaff145(){
-  const mk = (n, f, l, role, dept, note) => ({ id:'s' + n, firstName:f, lastName:l, role:role, email:'', phone:'', startDate:'', notes:(note ? note + ' · ' : '') + 'Dept: ' + dept + ' · Added Dec 2026', clockId:'', proserve:'', proserveExpiry:'', protect:'', protectExpiry:'', active:true });
-  return [
-    mk(40, 'Ryan', 'Davis', 'Server', 'FOH', 'Role to confirm'),
-    mk(41, 'Ella', 'Sherling', 'Server', 'FOH'),
-    mk(42, 'Natalie', 'Shade', 'Server', 'FOH'),
-    mk(43, 'Nate', 'Cunningham', 'Line Cook', 'BOH'),
-    mk(44, 'Dani', 'Gomes', 'Bartender', 'FOH'),
-    mk(45, 'Claire', 'Cinq-Mars', 'Server', 'FOH'),
-    mk(46, 'Tanisha', 'Nkunzi', 'Host / Security', 'FOH'),
-    mk(47, 'Koralyn', 'Chau', 'Server', 'FOH'),
-    mk(48, 'Megan', 'Parker', 'Server', 'FOH', 'In training')
-  ];
+  return [];  // names moved to private cloud storage
 }
 function migrateRosterV22145(state){
   if(!state || !Array.isArray(state.staff) || state._rosterV22145Migrated) return;
@@ -19106,7 +19194,11 @@ async function lockProceedFromPick(){
   if(!name){ lockMsg('Pick','Pick a user first','error'); return; }
   // v22.44: adopt the cloud credential if present so any device uses the same password
   try { const cloud = await authPull(name); if(cloud){ STATE.accounts = STATE.accounts || {}; STATE.accounts[name] = Object.assign({}, STATE.accounts[name], cloud); saveState(); } } catch(_){}
-  const acc = getAccount(name);
+  let acc = getAccount(name);
+  if(!acc){
+    // a new device cannot read password records until signed in; ask only whether one exists
+    try { const r = await fetch(fdBase() + '/session/has?userId=' + encodeURIComponent(name)); if(r.ok && (await r.json()).hasPassword) acc = { suspended:false }; } catch(_){}
+  }
   if(!acc){
     pendingPostSetup = { name };
     document.getElementById('setupName').textContent = name;
@@ -19157,6 +19249,7 @@ async function lockDoSetup(){
     created: new Date().toLocaleString(),
   };
   saveState();
+  fdServerSignIn(name, p1, { reset:true });
   pendingPhrase = phrase;
   document.getElementById('phraseDisplay').textContent = phrase;
   showLockStage('showphrase');
@@ -19179,6 +19272,15 @@ function lockConfirmPhraseSaved(){
 async function lockDoSignIn(){
   const name = document.getElementById('enterName').textContent;
   const pass = document.getElementById('enterPass').value;
+  if(!pass) return;
+  const local = getAccount(name);
+  if(!(local && local.suspended)){
+    const server = await fdServerSignIn(name, pass);
+    if(!getAccount(name)){
+      lockMsg('Enter', server === 'pending' ? 'Waiting for the owner to approve this sign-in' : server === 'offline' ? 'Cannot reach the server' : 'Wrong password', 'error');
+      return;
+    }
+  }
   const acc = getAccount(name);
   if(!acc) return;
   if(acc.suspended){
@@ -19291,6 +19393,7 @@ async function lockDoRecover(){
   acc.passHash = await hashString(newPass, acc.salt);
   acc.hashVersion = 'pbkdf2-100k'; // v22.125
   saveState();
+  await fdServerSignIn(name, newPass, { reset:true });
   lockMsg('Recover','Password reset. Signing in…','success');
   setTimeout(() => completeSignIn(name), 700);
 }
@@ -19378,6 +19481,7 @@ function clearSession(){
 function signOut(e){
   if(e) e.stopPropagation();
   if(!confirm('Sign out?')) return;
+  if(isMaster(currentSignedIn) && lbSyncKey()) fdPost('/session/lock', {}).catch(()=>{});
   currentSignedIn = null;
   STATE.me = { name:'', role:'', isOwner:false };
   saveState();
@@ -19544,6 +19648,7 @@ async function changeMyPassword(){
   acc.hashVersion = 'pbkdf2-100k';
   saveState();
   try { if(typeof authPush === 'function') authPush(currentSignedIn, acc); } catch(_){} // v22.125: push so every device gets the new password
+  try { await fdPost('/session/set-password', { verifier:await fdVerifier(currentSignedIn, np) }); } catch(_){}
   toast('Password updated');
 }
 async function changeMyRecovery(){
@@ -25343,7 +25448,7 @@ const BOOKING_TEMPLATES = {
   }
 };
 
-const SIG = 'Jerrod Sutherland\nGeneral Manager\n#1650 Bourbon St. WEM\n8882 170 St. Edmonton, Alberta T5T-4M2\n(C) 780.964.0600\ninfo@fiveanddive.ca';
+const SIG = 'Jerrod Sutherland\nGeneral Manager\n#1650 Bourbon St. WEM\n8882 170 St. Edmonton, Alberta T5T-4M2\ninfo@fiveanddive.ca';
 
 // Parse name / date / time / guests from a Squarespace Book-A-Party submission
 function bookingParseFields(e) {
@@ -25543,16 +25648,7 @@ function buildInboxScanPrompt(today){
   return `Today is ${today}. Scan the inbox for jerrod@fiveanddive.ca and info@fiveanddive.ca.
 
 Known pending items from the last session that may still need replies:
-- Rita Dufour (rita.a.dufour@gmail.com) — June 3 booking 6:30pm 20 people 23rd birthday — auto-reply needed
-- Jennifer Healing (khealing@shaw.ca) — July 18 booking 6:30pm 20 people return visit — auto-reply needed  
-- Monogram Events (eventmanager@monogramevents.com) — Yuliia — private event Oct 23-24 venue buyout — flagged
-- RadioActive band (radioactiveedm@gmail.com) — pop/rock cover band inquiry — band decision needed
-- Logan Klaus Band (c.duke@shaw.ca) — booking agent C. Duke — spoke with Jerrod ~3 months ago — band decision needed
-- 13 Battle of the Bands applicants for Aug 27 — various emails — band decisions pending
-- Sweet Disasters (sweetdisastersband@gmail.com) — indie/alt rock Battle of Bands applicant
-- Grand Mal (dbraun.db12@gmail.com) — rock — Battle of Bands applicant
-- Erin Dunn (erindunn.music@gmail.com) — singer-songwriter — performing this Thursday — Battle of Bands
-- Neon Diver (carldrewlamb@gmail.com) — followed up June 2, still waiting — Battle of Bands
+(open items are tracked in the app, not in this file)
 
 Return these as properly categorized email objects plus any new emails you detect.
 Use realistic timestamps. Band inquiries and Battle of the Bands = category "band". Bookings = "booking". Monogram Events = "flagged".`;
@@ -26764,121 +26860,7 @@ function init(){
 // VENDOR DIRECTORY IMPORT (v18.8) — one-tap merge of the reps/ops contact list.
 // Skips any vendor whose name already exists (case-insensitive). Never overwrites.
 // ============================================================
-var FD_VENDOR_DIRECTORY = [
-  // Beverage / brand reps
-  {name:'Molson (Rob Hill)', service:'Molson Coors beverage rep', phone:'587.341.7833', email:'robert.hill@molsoncoors.com', notes:'Rep: Rob Hill', category:'Beverage'},
-  {name:'PMA (Christopher Gomez)', service:'PMA Canada beverage rep', phone:'780.299.4637', email:'cgomez@pmacanada.com', notes:'Rep: Christopher Gomez', category:'Beverage'},
-  {name:'Southern Glazers (Chris Krock)', service:'Wine & spirits rep (also Fireball)', phone:'780.616.3287', email:'chris.krock@sgws.com', notes:'Rep: Chris Krock', category:'Beverage'},
-  {name:'Diageo / Break Thru (Daniel Damer)', service:'Diageo / Break Thru rep', phone:'780.239.1422', email:'ddamer@breakthrubev.com', notes:'Rep: Daniel Damer', category:'Beverage'},
-  {name:"Corby's / Pernod Ricard (Tina Carson)", service:'Corby/Pernod Ricard rep', phone:'780.660.2585', email:'tina.carson@pernod-ricard.com', notes:'Rep: Tina Carson', category:'Beverage'},
-  {name:'GP Brewing (Courtney Derry)', service:'GP Brewing rep', phone:'587.227.7090', email:'courtney@gpbrewingco.com', notes:'Rep: Courtney Derry', category:'Beverage'},
-  {name:'Sea Change (Ian MacIntosh)', service:'Sea Change Brewing — keg orders', phone:'780.200.5858', email:'orders@seachangebeer.com', notes:'Rep: Ian MacIntosh', category:'Beverage'},
-  {name:'Alley Kat (Amber Revell)', service:'Alley Kat Brewing rep', phone:'780.709.9528', email:'amber@alleykatbeer.com', notes:'Rep: Amber Revell', category:'Beverage'},
-  {name:'Cabin Brewing (Cassandra Durocher)', service:'Cabin Brewing rep', phone:'780.264.6789', email:'cassandra@cabinbrewing.ca', notes:'Rep: Cassandra Durocher', category:'Beverage'},
-  {name:"Phillip's (Julien Paquet)", service:'Phillips Brewing rep', phone:'780.239.6017', email:'julian.paquet@phillipsbeer.com', notes:'Rep: Julien Paquet', category:'Beverage'},
-  {name:"Hell's Basement (Faysal Dlikan)", service:"Hell's Basement Brewery rep", phone:'403.977.7373', email:'faysal@hellsbasement.com', notes:'Rep: Faysal Dlikan', category:'Beverage'},
-  {name:'Parallel 49 (Myles Myroon)', service:'Parallel 49 Brewing rep', phone:'780.887.3587', email:'myles@parallel49brewing.com', notes:'Rep: Myles Myroon', category:'Beverage'},
-  {name:'Carlsberg (Paras Baveja)', service:'Carlsberg Canada rep', phone:'639.590.4637', email:'paras.baveja@carlsberg.ca', notes:'Rep: Paras Baveja', category:'Beverage'},
-  {name:'SYC Brewing (Michael NG)', service:'SYC Brewing rep', phone:'639.915.1083', email:'michael@sycbrewing.com', notes:'Rep: Michael NG', category:'Beverage'},
-  {name:'Big Rock (Eli Lefort)', service:'Big Rock Brewery rep', phone:'780.292.0307', email:'elefort@bigrockbeer.com', notes:'Rep: Eli Lefort', category:'Beverage'},
-  {name:'Moosehead (Nestor Turczyk)', service:'Moosehead Breweries rep', phone:'780.782.3287', email:'nestor.turczyk@moosehead.ca', notes:'Rep: Nestor Turczyk', category:'Beverage'},
-  {name:'Highwood (Greg Marston)', service:'Highwood Distillers rep', phone:'780.231.1761', email:'Mars208@shaw.ca', notes:'Rep: Greg Marston', category:'Beverage'},
-  {name:'Sleemans (Todd Maskim)', service:'Sleeman / PBR rep', phone:'780.910.9539', email:'todd.maskim@sleemanbreweries.ca', notes:'Rep: Todd Maskim', category:'Beverage'},
-  {name:'E & J Gallo (Candy Osborne)', service:'E & J Gallo wine rep', phone:'780.499.0684', email:'candidia.osborne@ejgallo.com', notes:'Rep: Candy Osborne', category:'Beverage'},
-  {name:'Bacardi (Kim Schimmel)', service:'Bacardi rep', phone:'780.984.1247', email:'', notes:'Rep: Kim Schimmel', category:'Beverage'},
-  {name:'Collective Arts (Stu Chell)', service:'Collective Arts Brewing rep', phone:'780.695.0151', email:'stu@collectiveartsbrewing.com', notes:'Rep: Stu Chell', category:'Beverage'},
-  {name:'Railyard (Aaron Wyers)', service:'Railyard Brewing rep', phone:'403.479.4272', email:'aaron.wyers@railyard.ca', notes:'Rep: Aaron Wyers', category:'Beverage'},
-  {name:'Town Square (Tyler Daignault)', service:'Town Square Brewing rep', phone:'780.975.3254', email:'tyler@townsquarebrewing.com', notes:'Rep: Tyler Daignault', category:'Beverage'},
-  {name:'Crush Imports (Jordan Lee)', service:'Crush Imports rep', phone:'780.908.7533', email:'jordan@crushimports.com', notes:'Rep: Jordan Lee', category:'Beverage'},
-  {name:'Bear Hill (Chris Connelly)', service:'Bear Hill Brewing rep', phone:'780.717.4556', email:'chris@bearhill.ca', notes:'Rep: Chris Connelly', category:'Beverage'},
-  {name:'Odd Company (Jakob Ulickij)', service:'Odd Company Brewing rep', phone:'780.691.1953', email:'sales@oddcompany.ca', notes:'Rep: Jakob Ulickij', category:'Beverage'},
-  {name:'Hansen Distillery (Shayna Hansen)', service:'Hansen Distillery rep', phone:'403.704.0973', email:'info@hansendistillery.com', notes:'Rep: Shayna Hansen', category:'Beverage'},
-  {name:'Skunkworks (Marty Lastiwka)', service:'Skunkworks Distillery rep', phone:'403.809.2658', email:'marty@skunkworksdistillery.com', notes:'Rep: Marty Lastiwka', category:'Beverage'},
-  {name:'Red Bull (Tiffany Lacia)', service:'Red Bull rep', phone:'780.233.4128', email:'tiffany.lacia@redbull.com', notes:'Rep: Tiffany Lacia', category:'Beverage'},
-  {name:'Kegs N More (Pete Black)', service:'Kegs N More (kegs/wine)', phone:'780.965.1996', email:'info@kegswineandmore.com', notes:'Rep: Pete Black', category:'Beverage'},
-  {name:'88 Brewing (Michael Evans)', service:'88 Brewing rep', phone:'780.993.1076', email:'michael@88brewing.ca', notes:'Rep: Michael Evans', category:'Beverage'},
-  {name:'Banded Peak (Dan Smithson)', service:'Banded Peak Brewing rep', phone:'587.432.0884', email:'dan.smithson@bandedpeakbrewing.com', notes:'Rep: Dan Smithson', category:'Beverage'},
-  {name:'Rig Hand Distillery (Jamie Stewart)', service:'Rig Hand Distillery rep', phone:'780.955.2414', email:'jamie@righanddistillery.com', notes:'Rep: Jamie Stewart', category:'Beverage'},
-  {name:'Growlery Brewing (Kevin Denard)', service:'Growlery Brewing rep', phone:'780.999.6362', email:'kevin@growlerybeer.com', notes:'Rep: Kevin Denard', category:'Beverage'},
-  // Operations / services
-  {name:'ATM (Merchant365)', service:'ATM machine servicing', phone:'780.909.5539', email:'info@merchant365.ca', notes:'Contact: Zoran Kosoric', category:'POS'},
-  {name:'Rentokil', service:'Pest control', phone:'403.231.9514', email:'', notes:'Contact: Vincente Absalon · email via Brent', category:'Maintenance'},
-  {name:'Western Coin Vending', service:'Arcade/photobooth/game machines', phone:'780.468.4407', email:'amcnally01@gmail.com', notes:'Contact: Albert McNally', category:'Maintenance'},
-  {name:'Digitex', service:'POS / printer support', phone:'780.686.4235', email:'rfroehler@digitex.ca', notes:'Contact: Richard Froehler', category:'POS'},
-  {name:'Coke', service:'Coca-Cola beverage supply', phone:'780.215.1542', email:'', notes:'Contact: Hemant', category:'Beverage'},
-  {name:'Royal Stamp', service:'Stamps / signage / printing', phone:'780.426.4676', email:'yung@royalstamp.ca', notes:'Contact: Yung', category:'Marketing'},
-  {name:'Alberta Custom Gasket', service:'Cooler/door gaskets', phone:'780.983.8560', email:'albertacustomgasketsltd@gmail.com', notes:'Contact: Shawn Thomsen', category:'Maintenance'},
-  {name:"Newton's", service:'Draught line repair', phone:'780.695.7644', email:'service@newtons.net', notes:'Contact: Shawn Symborski (repair line)', category:'Maintenance'},
-  {name:'Walker Grease Trap', service:'Grease trap pumping/cleaning', phone:'403.598.3903', email:'chowes@walkerind.com', notes:'Contact: Christie Howes', category:'Maintenance'},
-  {name:'Starcash / Pixel', service:'Pixelpoint POS support', phone:'780.906.0923', email:'terence@starpostech.com', notes:'Contact: Terrence Chan · office 780.455.7463', category:'POS'},
-  {name:'Hesco', service:'Kitchen equipment / refrigeration service', phone:'780.940.5409', email:'mking@hesco.ca', notes:'Contact: Matt King', category:'Maintenance'},
-  {name:'Eberhardt Foods', service:'Food supply', phone:'780.777.5183', email:'ryan.sieben@eberhardtfoods.com', notes:'Contact: Ryan Sieben', category:'Food'},
-  {name:'Stealth Tech', service:'Alarm / security system', phone:'587.987.9696', email:'steve@stealthtech.ca', notes:'Contact: Steve Allard', category:'Maintenance'},
-  {name:'All Star Sound', service:'Promo TV / sound', phone:'780.893.6633', email:'markp@allstar-show.com', notes:'Contact: Mark Planche', category:'Music'},
-  {name:'Sprint Pour Controls', service:'Draught pour control system', phone:'604.644.4436', email:'', notes:'Contact: Peter', category:'Maintenance'},
-  {name:'Blueshift Printers', service:'Print orders (flyers, table toppers, cards, posters)', phone:'', email:'travis@blueshifttech.net', notes:'Contact: Travis Rajah · cc srajah@blueshifttech.net / jordache@blueshifttech.net · demaine@blueshifttech.net also used on some threads', category:'Marketing'},
-  {name:'Cleaners (Fransisco)', service:'Cleaning service', phone:'780.975.0279', email:'', notes:'Contact: Fransisco', category:'Maintenance'},
-  {name:'Adam Holm', service:'Sound system help · Karaoke & Open Mic host', phone:'780.239.7972', email:'', notes:'Live music / BOTB / sound', category:'Music'},
-  {name:'Trivia Host (Alale Beheshti)', service:'Trivia night host', phone:'780.695.1251', email:'', notes:'Contact: Alale Beheshti', category:'Music'},
-  {name:'Bingo Tunes (Marshall)', service:'Music Bingo host', phone:'587.784.7273', email:'', notes:'Contact: Marshall', category:'Music'},
-  {name:'Bottle Depot (Gary)', service:'Empty bottle returns/pickup', phone:'780.915.9153', email:'', notes:'Contact: Gary', category:'Other'},
-
-  // v22.105 — merged from contacts import (2026-09-08): 1st RND/Taco Shop, Mall/WEM, Beverage,
-  // Fire/Safety, Delivery, Facilities, Comedy, Catering clients
-  {name:"Mo Blayways", service:"President, 1ST RND \u2014 main ops liaison across Bourbon St locations", phone:"780.487.4600 / 780.975.4702", email:"mo@1strnd.ca", notes:"Also handles radio promo", category:"Internal Ops"},
-  {name:"Alyssa Carson", service:"Office Manager \u2014 1st RND WEM, 1st RND DT, Five & Dive, The Taco Shop", phone:"780-487-4600 / 403-506-9309", email:"office@1strnd.ca", notes:"", category:"Internal Ops"},
-  {name:"Tyrell Gauthier", service:"Kitchen Manager, 1ST RND Downtown", phone:"780-428-7177 / 587-340-7490", email:"tyrell@1strnd.ca", notes:"", category:"Internal Ops"},
-  {name:"Abigail Price", service:"Executive Chef, 1st RND Downtown", phone:"825.440.5534", email:"abigail@1strnd.ca", notes:"", category:"Internal Ops"},
-  {name:"Jose Vallejo", service:"Executive Chef, The Taco Shop (WEM)", phone:"780.884.5673", email:"jose@thetacoshop.ca", notes:"", category:"Internal Ops"},
-  {name:"Aniris Fonseca", service:"Sous Chef, The Taco Shop (WEM)", phone:"780.247.4691", email:"aniris@thetacoshop.ca", notes:"", category:"Internal Ops"},
-  {name:"Dani Braun", service:"The Taco Shop \u2014 role not confirmed (likely GM)", phone:"", email:"dani@thetacoshop.ca", notes:"Appears on ops/vendor threads regularly", category:"Internal Ops"},
-  {name:"Nathan Brass", service:"The Taco Shop \u2014 role not confirmed", phone:"", email:"nathan@thetacoshop.ca", notes:"", category:"Internal Ops"},
-  {name:"Chelsea (Taco Shop)", service:"The Taco Shop \u2014 role not confirmed", phone:"", email:"chelsea@thetacoshop.ca", notes:"", category:"Internal Ops"},
-  {name:"Franco Camminatore", service:"1ST RND \u2014 role not confirmed", phone:"", email:"franco@1strnd.ca", notes:"", category:"Internal Ops"},
-  {name:"Scott (1st RND)", service:"1ST RND \u2014 role not confirmed", phone:"", email:"scott@1strnd.ca", notes:"", category:"Internal Ops"},
-  {name:"Josh (1st RND)", service:"1ST RND \u2014 role not confirmed", phone:"", email:"josh@1strnd.ca", notes:"", category:"Internal Ops"},
-  {name:"Josh Ferry", service:"1ST RND \u2014 role not confirmed", phone:"", email:"josh.ferry@1strnd.ca", notes:"", category:"Internal Ops"},
-  {name:"Paul (1st RND)", service:"1ST RND \u2014 role not confirmed", phone:"", email:"paul@1strnd.ca", notes:"", category:"Internal Ops"},
-  {name:"Danielle Woo", service:"Main WEM day-to-day contact", phone:"", email:"Danielle.Woo@wem.ca", notes:"Coordinates facilities/pest/mice fixes; first point of contact for building issues", category:"Mall/WEM"},
-  {name:"Joella Windsor", service:"Tenant Services / Mall Admin \u2014 covering for Roni (maternity leave)", phone:"", email:"Joella.Windsor@wem.ca", notes:"Looped in on facilities/pest/mice issues alongside Danielle Woo", category:"Mall/WEM"},
-  {name:"Ralph Flicker", service:"Director of Engineering and Maintenance (WEM)", phone:"780.444.5275", email:"Ralph.Flicker@wem.ca", notes:"", category:"Mall/WEM"},
-  {name:"Ryan Hazell", service:"Mall Maintenance Manager and Chief Engineer (WEM)", phone:"780.341.2680", email:"ryan.hazell@wem.ca", notes:"", category:"Mall/WEM"},
-  {name:"Ryan Woodward", service:"Engineering/Maintenance (WEM)", phone:"", email:"Ryan.Woodward@wem.ca", notes:"Weighed in on door sweep install issue", category:"Mall/WEM"},
-  {name:"Emma Whelan", service:"Tenant Services Coordinator (WEM) \u2014 current", phone:"780.444.5274", email:"Emma.Whelan@wem.ca", notes:"Send monthly pest and grease trap reports here", category:"Mall/WEM"},
-  {name:"Deana Gillard", service:"Tenant Services Coordinator (WEM) \u2014 current", phone:"780.444.5254", email:"Deana.Gillard@wem.ca", notes:"Also receives pest/grease reports", category:"Mall/WEM"},
-  {name:"WEM Tenant Services (general)", service:"General tenant services inbox", phone:"", email:"tenant.services@wem.ca", notes:"Use for general tenant matters/cc on reports", category:"Mall/WEM"},
-  {name:"Tim (WEM admin)", service:"Mall admin \u2014 surname unknown", phone:"", email:"", notes:"Described by Marc as difficult to deal with re: signage; reports up to David", category:"Mall/WEM"},
-  {name:"David (WEM admin)", service:"Mall admin \u2014 senior, surname unknown", phone:"", email:"", notes:"Referenced as Tim's superior; not directly emailed yet", category:"Mall/WEM"},
-  {name:"(FORMER) Brittany Kuchera", service:"Former Tenant Services Coordinator (WEM)", phone:"", email:"", notes:"No longer with WEM \u2014 do not use", category:"Mall/WEM"},
-  {name:"(FORMER) Benny Fong", service:"Former Tenant Services contact (WEM)", phone:"", email:"Benny.Fong@wem.ca", notes:"No longer with WEM \u2014 do not use", category:"Mall/WEM"},
-  {name:"(FORMER) Roni", service:"Former Mall Admin \u2014 on maternity leave", phone:"", email:"", notes:"Temporarily replaced by Joella Windsor", category:"Mall/WEM"},
-  {name:"Jarrett Page", service:"Territory Manager, Edmonton North \u2014 Pinnacle Division, Breakthru Beverage Group", phone:"780.721.0099", email:"jpage@breakthrubev.com", notes:"Current day-to-day rep \u2014 samples/new product drop-offs", category:"Beverage"},
-  {name:"Devon Charuk", service:"Provincial On-Premise Manager, Pinnacle Division, Breakthru Beverage Canada", phone:"403.850.4737", email:"decharuk@breakthrubev.com", notes:"Senior contact \u2014 partnership renewals/pricing", category:"Beverage"},
-  {name:"Richelle Milne", service:"District Sales Manager, Alberta \u2014 Pinnacle Division, Breakthru Beverage Group", phone:"", email:"rmilne@breakthrubev.com", notes:"Account owner since Oct 2025; based in Calgary", category:"Beverage"},
-  {name:"Hayden Humphries", service:"District Manager, BC \u2014 Pinnacle Division, Breakthru Beverage Group", phone:"604.690.1535", email:"hhumphries@breakthrubev.com", notes:"Handled AB transition in 2025; now resumed BC market", category:"Beverage"},
-  {name:"Cameron (Alley Kat Brewing)", service:"Alley Kat Brewing contact", phone:"", email:"cameron@alleykatbeer.com", notes:"Keg pricing/allocation contact", category:"Beverage"},
-  {name:"Lachlan (Alley Kat Brewing)", service:"Alley Kat Brewing contact", phone:"", email:"lachlan@alleykatbeer.com", notes:"Resolved Orchard Ale keg pricing issue Aug 2026", category:"Beverage"},
-  {name:"Megan Mothersill", service:"Contact, Sleeman Breweries (PBR)", phone:"", email:"Megan.Mothersill@sleemanbreweries.ca", notes:"Met re: Wednesday night PBR promo/rep support \u2014 follow-up pending as of Nov 2025", category:"Beverage"},
-  {name:"(FORMER) Jessica Ostlund", service:"Former Territory Manager \u2014 Pinnacle Division, Breakthru Beverage Group", phone:"780.915.4942", email:"jeostlund@breakthrubev.com", notes:"Prior to Jarrett Page (as of Oct 2025)", category:"Beverage"},
-  {name:"(FORMER) Lindsay St Jean", service:"Former contact \u2014 Breakthru Beverage", phone:"", email:"lstjean@breakthrubev.com", notes:"Brief contact during Sept 2025 rep transition", category:"Beverage"},
-  {name:"(FORMER) Adrian Boudreau", service:"Former Jack Daniel's rep \u2014 Breakthru Beverage", phone:"", email:"aboudreau@breakthrubev.com", notes:"Email bounced/no longer valid as of Sept 2025", category:"Beverage"},
-  {name:"(FORMER) Danya Schreiber", service:"Former contact \u2014 Breakthru Beverage", phone:"", email:"dschreiber@breakthrubev.com", notes:"Email bounced/no longer valid as of Sept 2025", category:"Beverage"},
-  {name:"Ira Sharma", service:"Scheduling Coordinator, Fire Protection Inc. / Sprouse Fire & Safety", phone:"780.469.1454 / 855.337.7776", email:"ira.sharma@fireprotectioninc.com", notes:"Handles service scheduling", category:"Fire/Safety"},
-  {name:"Alex Nauber", service:"Fire Protection Inc. / Sprouse Fire & Safety", phone:"", email:"alex.nauber@fireprotectioninc.com", notes:"", category:"Fire/Safety"},
-  {name:"Fawaz Khazaal", service:"Fire Protection Inc. / Sprouse Fire & Safety", phone:"", email:"fawaz.khazaal@fireprotectioninc.com", notes:"", category:"Fire/Safety"},
-  {name:"Carmen Allison", service:"Fire Protection Inc. / Sprouse Fire & Safety", phone:"", email:"carmen.allison@fireprotectioninc.com", notes:"", category:"Fire/Safety"},
-  {name:"Steve (Crossfire Protection)", service:"Crossfire Protection contact", phone:"", email:"Steve@crossfireprotection.net", notes:"Referenced once alongside a WEM facilities thread \u2014 relationship unclear", category:"Fire/Safety"},
-  {name:"Morgan Green", service:"SkipTheDishes \u2014 account contact", phone:"", email:"morgan.green@skipthedishes.com", notes:"Handles delivery issue escalations; F&D has 2-yr exclusive with Skip", category:"Delivery"},
-  {name:"Oorja Goel", service:"Just Eat Takeaway \u2014 escalations", phone:"", email:"oorja.goel@justeattakeaway.com", notes:"Looped in on Skip driver/delivery issues", category:"Delivery"},
-  {name:"(DECLINED) Tayo Adepoju", service:"DoorDash \u2014 partnership outreach", phone:"647.695.8068", email:"tayo.adepoju@doordash.com", notes:"Declined \u2014 exclusive Skip contract blocks DoorDash partnership", category:"Delivery"},
-  {name:"Pro Essential Services", service:"Vendor \u2014 service type not confirmed in emails", phone:"", email:"ap@pro-essentialservices.ca", notes:"Review thread to confirm what this vendor covers", category:"Maintenance"},
-  {name:"Dino Di Iorio", service:"House of Comedy / The Comic Strip \u2014 comedy booking", phone:"", email:"dino@thecomicstrip.ca", notes:"Comedy night booking contact \u2014 Comedy After Dark partnership", category:"Comedy"},
-  {name:"Jenna MacLean", service:"Products & Services Manager, ZerOne / Hockeyology", phone:"780.902.3255", email:"jenna.maclean@zerone.ca", notes:"Recurring bulk takeaway meal orders for athlete camps \u2014 NOT a vendor, a client", category:"Catering"},
-  {name:"Nicole Smiley", service:"Client Care & Sales Manager, ZerOne / Hockeyology", phone:"825.401.1899", email:"nicole.smiley@zerone.ca", notes:"", category:"Catering"},
-  {name:"Jeni Muddle (Abby Muddle)", service:"ZerOne / Hockeyology contact", phone:"", email:"jeni.muddle@zerone.ca", notes:"", category:"Catering"},
-  {name:"Vanessa Hettinger", service:"ZerOne / Hockeyology contact", phone:"", email:"vanessa.hettinger@zerone.ca", notes:"", category:"Catering"},
-  {name:"Amy Livingstone-Oliver", service:"ZerOne / Hockeyology contact", phone:"", email:"amy.livingstone@zerone.ca", notes:"", category:"Catering"}
-];
+var FD_VENDOR_DIRECTORY = [];  // loaded from private cloud storage
 
 function importVendorDirectory(){
   if(!Array.isArray(STATE.vendors)) STATE.vendors = [];
@@ -26898,53 +26880,7 @@ function importVendorDirectory(){
 
 // v22.105 — Bands, solo artists, and hosts, built from Gmail + the "Performers"
 // Google Calendar (bands and all things payable for entertainment) as of 2026-09-08.
-var FD_PERFORMER_SEED = [
-  {name:"Sergio Cruces (Indecisive Showcase)", type:"Host / Band", email:"scruces72@gmail.com", phone:"", rate:"$200/night + $2/head", status:"Active", notes:"Runs the monthly Community Showcase (1st Thursday) \u2014 brings a full band + guest performers. Promo materials handled by Adriana \"Adi\" Cruces (adielledesign@gmail.com, 780-488-3970).", dates:[{date:"2026-03-05",note:""},{date:"2026-04-02",note:""},{date:"2026-05-07",note:"Showcase"},{date:"2026-06-04",note:"Showcase"},{date:"2026-07-02",note:"Community Showcase"},{date:"2026-08-06",note:"Showcase \u2014 launch of new content era"},{date:"2026-09-03",note:""},{date:"2026-10-01",note:""},{date:"2026-11-05",note:""},{date:"2026-12-03",note:""},{date:"2027-01-07",note:""},{date:"2027-02-04",note:""},{date:"2027-03-04",note:""},{date:"2027-04-01",note:""},{date:"2027-05-06",note:""},{date:"2027-06-03",note:""},{date:"2027-07-01",note:""},{date:"2027-08-05",note:""},{date:"2027-09-02",note:""},{date:"2027-10-07",note:""},{date:"2027-11-04",note:""},{date:"2027-12-02",note:""}]},
-  {name:"Adam Holm", type:"Host", email:"", phone:"780.239.7972", rate:"", status:"Active", notes:"Sound system help \u00b7 hosts All Request Night / Open Mic & Karaoke. Also listed in Vendors & Reps.", dates:[{date:"2026-02-06",note:""},{date:"2026-03-17",note:""},{date:"2026-04-03",note:""},{date:"2026-07-09",note:""},{date:"2027-01-01",note:""},{date:"2027-03-19",note:""},{date:"2027-05-28",note:""},{date:"2027-08-13",note:""},{date:"2027-11-05",note:""}]},
-  {name:"Kami Van Halst", type:"Host", email:"", phone:"", rate:"$125/appearance", status:"Active", notes:"Hosts \"Boxed Wine & Book Bitches\" dark romance book club \u2014 every 2nd Monday.", dates:[{date:"2026-02-09",note:""},{date:"2026-03-09",note:""},{date:"2026-04-13",note:""},{date:"2026-07-13",note:""},{date:"2026-08-10",note:""},{date:"2026-09-14",note:""},{date:"2026-10-12",note:""},{date:"2026-11-09",note:""},{date:"2026-12-14",note:""},{date:"2027-01-11",note:""},{date:"2027-02-08",note:""},{date:"2027-03-08",note:""},{date:"2027-04-12",note:""},{date:"2027-05-10",note:""},{date:"2027-06-14",note:""},{date:"2027-07-12",note:""},{date:"2027-08-09",note:""},{date:"2027-09-13",note:""},{date:"2027-10-11",note:""},{date:"2027-11-08",note:""},{date:"2027-12-13",note:""}]},
-  {name:"Atlas Anderson", type:"Host", email:"andersonadison@gmail.com", phone:"587.643.2857", rate:"$50/week", status:"Active", notes:"Also an FOH staff member (Host/Security \u2014 see Staff Directory). Runs weekly MTG Monday + Sunday D&D. Weekly $50 payable in addition to payroll.", dates:[]},
-  {name:"Alale Beheshti", type:"Host", email:"", phone:"780.695.1251", rate:"$50 tab", status:"Active", notes:"Hosts Trivia Tuesday every week. Also listed in Vendors & Reps.", dates:[]},
-  {name:"Marshall", type:"Host", email:"", phone:"587.784.7273", rate:"", status:"Active", notes:"Hosts Rock and Roll Bingo (Bingo Tunes) every Wednesday. Also listed in Vendors & Reps.", dates:[]},
-  {name:"Doug Robb Music", type:"Band", email:"info@dougrobbmusic.com", phone:"", rate:"$450/night", status:"Active", notes:"Confirmed Aug 21, 2026 \u2014 $450/night, 9 PM soundcheck, 9:30 PM start.", dates:[{date:"2026-08-21",note:"Confirmed \u2014 $450/night"}]},
-  {name:"Mark Chochula (Party Darts / Silver Fox)", type:"Band", email:"mchochula@hotmail.com", phone:"", rate:"", status:"Active", notes:"Long-running regular since 2022; books recurring weekends.", dates:[{date:"2026-02-20",note:"as \"Silver Fox\""}]},
-  {name:"Rod Wolfe (Loopy Reggae)", type:"Band", email:"rodness451@gmail.com", phone:"780.707.8713", rate:"", status:"Active", notes:"Recurring touring reggae act. Confirmed dates through Oct 2026.", dates:[{date:"2026-07-17",note:""},{date:"2026-10-09",note:""}]},
-  {name:"CVRVES (Matthew Parasynchuk)", type:"Band", email:"", phone:"", rate:"$975/night", status:"Active", notes:"", dates:[{date:"2026-09-25",note:"$975 payable to Matthew Parasynchuk"}]},
-  {name:"Curtis Haracsi", type:"Band", email:"", phone:"", rate:"$800/night", status:"Active", notes:"", dates:[{date:"2026-02-13",note:""},{date:"2026-03-17",note:""},{date:"2026-07-03",note:"possible"},{date:"2026-10-02",note:""},{date:"2026-12-11",note:""}]},
-  {name:"Dean Lonsdale Trio", type:"Band", email:"", phone:"", rate:"$925/night", status:"Active", notes:"", dates:[{date:"2026-06-26",note:""},{date:"2026-09-04",note:""},{date:"2026-12-04",note:""}]},
-  {name:"El Niven", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-01-30",note:""},{date:"2026-05-08",note:""},{date:"2026-07-31",note:""}]},
-  {name:"Keith Spalding", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"Also appears jointly with Adam Holm (\"Keith and Adam special event\" May 31, 2026).", dates:[{date:"2026-03-06",note:""},{date:"2026-03-12",note:""},{date:"2026-05-31",note:"Keith and Adam special event"},{date:"2026-06-11",note:""},{date:"2026-06-19",note:""},{date:"2026-08-13",note:""},{date:"2026-12-10",note:""},{date:"2026-12-18",note:""}]},
-  {name:"Rockzilla", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-02-27",note:""},{date:"2026-05-22",note:""},{date:"2026-07-10",note:""},{date:"2026-08-07",note:""},{date:"2026-10-23",note:""},{date:"2026-12-26",note:""}]},
-  {name:"Rockford Stomp", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-09-11",note:""},{date:"2026-11-27",note:""}]},
-  {name:"ABAC", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-03-20",note:""}]},
-  {name:"Brian Doucette", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-01-09",note:""}]},
-  {name:"Recall", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-04-24",note:""}]},
-  {name:"Shiny Big Tunes", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-03-27",note:""}]},
-  {name:"Slim Duncan", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-01-16",note:""},{date:"2026-07-24",note:""}]},
-  {name:"The Hitz", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-05-02",note:""},{date:"2026-06-12",note:""}]},
-  {name:"Troy Turner", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-03-13",note:""}]},
-  {name:"Yonghy Bonghy Bo's", type:"Band", email:"", phone:"", rate:"", status:"Active", notes:"", dates:[{date:"2026-01-02",note:""},{date:"2026-06-05",note:""},{date:"2026-08-28",note:""}]},
-  {name:"Indecisive (Open Mic host)", type:"Host", email:"", phone:"", rate:"", status:"Active", notes:"Hosts Open Mic Night \u2014 every 3rd Thursday.", dates:[{date:"2026-02-07",note:""},{date:"2026-04-10",note:""},{date:"2026-05-15",note:""},{date:"2026-09-18",note:""},{date:"2026-10-16",note:""}]},
-  {name:"1 Kill Wonder (Ben Sponchia)", type:"Band", email:"bsponchia0815@gmail.com", phone:"", rate:"", status:"Inquiry", notes:"Battle of the Bands full-band applicant \u2014 awaiting confirmation for Oct BOTB (Halloween theme); has followed up multiple times.", dates:[]},
-  {name:"Just Asleep (Stephen)", type:"Band", email:"werejustasleep@gmail.com", phone:"", rate:"", status:"Inquiry", notes:"Red Deer indie rock band \u2014 offered Oct 29 Halloween BOTB slot.", dates:[]},
-  {name:"Ice Cold Crazy (Bears with Knives Productions)", type:"Band", email:"bearswithknivesproductions@gmail.com", phone:"", rate:"", status:"Inquiry", notes:"Battle of the Bands full-band applicant \u2014 tentatively booked elsewhere the night of the Aug 29 BOTB.", dates:[]},
-  {name:"B!tch Picnic (Warren Smithson)", type:"Band", email:"", phone:"", rate:"", status:"Inquiry", notes:"Fall/winter booking inquiry \u2014 still awaiting reply.", dates:[]},
-  {name:"Chuck Pederson (band Judgemental)", type:"Band", email:"chuckpederson75@icloud.com", phone:"", rate:"", status:"Inquiry", notes:"Battle of the Bands applicant \u2014 full band, not solo.", dates:[]},
-  {name:"Dilaro Music (Teo)", type:"Solo Artist", email:"dilaromusic@gmail.com", phone:"", rate:"", status:"Active", notes:"Played the July 30, 2026 solo showcase.", dates:[{date:"2026-07-30",note:"Solo showcase"}]},
-  {name:"Curtis Couillard", type:"Solo Artist", email:"curtiscouillard@gmail.com", phone:"", rate:"", status:"Active", notes:"Played the July 30, 2026 solo showcase.", dates:[{date:"2026-07-30",note:"Solo showcase"}]},
-  {name:"David Petovar", type:"Solo Artist", email:"dpetovar@icloud.com", phone:"", rate:"", status:"Active", notes:"Played the July 30, 2026 solo showcase.", dates:[{date:"2026-07-30",note:"Solo showcase"}]},
-  {name:"Dylan (Tonatanhan)", type:"Solo Artist", email:"tonatanhan@gmail.com", phone:"", rate:"", status:"Active", notes:"Played the July 30, 2026 solo showcase.", dates:[{date:"2026-07-30",note:"Solo showcase"}]},
-  {name:"Nick Guiton", type:"Solo Artist", email:"nick@nickguiton.com", phone:"780.238.4502", rate:"", status:"Active", notes:"Played the June 25, 2026 solo showcase.", dates:[{date:"2026-06-25",note:"Solo showcase"}]},
-  {name:"Abhi Nag", type:"Solo Artist", email:"abhi.nag1601@gmail.com", phone:"", rate:"", status:"Inquiry", notes:"Applied for the July 30, 2026 showcase.", dates:[]},
-  {name:"Nekk (metis artist)", type:"Solo Artist", email:"nekkbonemetis@gmail.com", phone:"", rate:"", status:"Inquiry", notes:"Applied for the July 30, 2026 showcase.", dates:[]},
-  {name:"Trent", type:"Solo Artist", email:"Trent@virotek.ca", phone:"", rate:"", status:"Inquiry", notes:"Applied for solo BOTB \u2014 lineup was full at time of inquiry; keep on file for a future slot.", dates:[]},
-  {name:"Riley Dutiaume", type:"Solo Artist", email:"rileydutiaume88@gmail.com", phone:"", rate:"", status:"Inquiry", notes:"Applied for solo BOTB \u2014 lineup was full at time of inquiry; keep on file for a future slot.", dates:[]},
-  {name:"Wick Cotnam (Chad)", type:"Solo Artist", email:"wickcotnam@gmail.com", phone:"", rate:"", status:"Inquiry", notes:"Declined the July 30, 2026 slot \u2014 on tour. Interested in future dates.", dates:[]},
-  {name:"Lynne", type:"Solo Artist", email:"lsch5962@gmail.com", phone:"", rate:"", status:"Inquiry", notes:"Flagged \u2014 outreach email was sent to her in error.", dates:[]},
-  {name:"Kristen Cholak (rep for Liz Lauer)", type:"Booking Agent", email:"kristen@tnlec.com", phone:"", rate:"", status:"Inquiry", notes:"President, The Next Level Entertainment Consulting Inc. \u2014 booking inquiry for singer/songwriter Liz Lauer.", dates:[]},
-  {name:"Mitch Romancia", type:"Band", email:"mitchromanciamusic@gmail.com", phone:"", rate:"", status:"Inquiry", notes:"Touring rock/indie artist \u2014 reached out for fall tour dates.", dates:[]},
-  {name:"LP Productions BC", type:"Band", email:"lp.productions.bc@gmail.com", phone:"", rate:"", status:"Inquiry", notes:"Independent Canadian touring family act \u2014 general live music pitch.", dates:[]},
-  {name:"Shelley Sinclaire (rep for Alex)", type:"Booking Agent", email:"sinclaire.shelley@gmail.com", phone:"", rate:"", status:"Former", notes:"Booking inquiry for a vocalist/guitarist \u2014 mid-Sept to early-Oct 2025 window, resolved/scheduled.", dates:[]}
-];
+var FD_PERFORMER_SEED = [];  // loaded from private cloud storage
 
 
 // Reads command_center_kb.json (same folder as index.html in the repo).
@@ -26959,12 +26895,10 @@ function fdKbUrl(){
 }
 
 function loadKB(){
+  // v22.157: the playbook is private; it comes from the cloud after sign-in
   if(FD_KB_STATE === 'loading') return Promise.resolve();
   FD_KB_STATE = 'loading';
-  return fetch(fdKbUrl(), {cache:'no-store'})
-    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-    .then(function(data){ FD_KB = data; FD_KB_STATE = 'ready'; })
-    .catch(function(err){ FD_KB_STATE = 'error'; FD_KB = null; console.warn('KB load failed:', err); });
+  return fdPrivatePull().then(function(){ if(FD_KB_STATE === 'loading'){ FD_KB_STATE = 'error'; FD_KB = null; } });
 }
 
 function sitContactsById(ids){
@@ -26981,6 +26915,8 @@ function renderSituations(){
 
   if(FD_KB_STATE === 'idle' || (FD_KB_STATE === 'error')){
     if(status) status.textContent = 'Loading playbook…';
+    if(FD_KB_STATE === 'error' && renderSituations._tried){ if(status) status.textContent = 'Playbook not available. Sign in again, or upload it in Settings.'; renderSituations._tried = false; return; }
+    renderSituations._tried = true;
     loadKB().then(renderSituations);
     return;
   }
@@ -28434,7 +28370,7 @@ async function ehPullRegistrations(){
   if(btn){ btn.textContent='Loading…'; btn.disabled=true; }
   try{
     const WORKER = 'https://fd-cc-sync.jlsutherland24.workers.dev';
-    const SECRET = 'FiveAndDive2024';
+    const SECRET = lbSyncKey();
     const res = await fetch(WORKER+'/events/list',{ headers:{'X-FD-Secret':SECRET} });
     if(!res.ok) throw new Error('Worker error '+res.status);
     const data = await res.json();
@@ -28454,7 +28390,7 @@ async function ehDeleteReg(id, name){
   if(!confirm('Remove '+name+' from this event?')) return;
   try{
     const WORKER = 'https://fd-cc-sync.jlsutherland24.workers.dev';
-    const SECRET = 'FiveAndDive2024';
+    const SECRET = lbSyncKey();
     const res = await fetch(WORKER+'/events/delete',{
       method:'DELETE',
       headers:{'Content-Type':'application/json','X-FD-Secret':SECRET},
@@ -28502,6 +28438,223 @@ function ehCopyFormLink(){
 }
 // ── END EVENTS HUB ──────────────────────────────────────────────
 
+</script>
+<script>
+// v22.157 — Lookback (private past-logbook search)
+(function(){
+
+const LABELS=["Date","Weather","Daily Specials/Promotions","Special Events","Product We Are Out Of","DAILY SALES","Hourly Sales Totals","Total Sales","Food vs. Bar / Beverage Split (%)","FOH NOTES","BOH NOTES","Opening Manager","Closing Manager","Pre-shift Focus","Staff Levels","When did we make","FOH Equipment Issues","FOH Orders Placed","FOH Deliveries","Payroll / Cash Issues","FOH Employee Situations","BOH Equipment Issues","BOH Orders Placed","BOH Deliveries","BOH Employee Situations","Extra Cleaning List","Service Issues","Bar / Drink Issues","Kitchen / Food Issues","Kitchen/Food Issues","Food Running Issues","Social Media","Bar Promotion Done","Reservations Taken","What did I do","What employee","What employees","Bill Times","AM Shift Summary","PM Shift Summary","Any Incidents during AM Shift","Any Incidents during PM Shift","END OF NIGHT CLOSING","Were All End of Night","Any Issues with Closing","Cooler checks","Is there frost","Are the fans","MANAGER TO MANAGER NOTES","Notes between Management","Notes to Head Office","This is an automated"];
+function clean(s){return String(s||"").replace(/\\u003cbr \/\\u003e|<br\s*\/?>/gi,"\n").replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\r/g,"")}
+function section(text,label){
+  const out=[];const lines=text.split("\n");let on=false;
+  for(const raw of lines){
+    const l=raw.trim();
+    const hit=LABELS.find(x=>l.toLowerCase().startsWith(x.toLowerCase()));
+    if(hit){
+      on=false;
+      if(hit.toLowerCase()===label.toLowerCase()){on=true;const rest=l.slice(label.length).replace(/^[^:]*:/,"").trim();if(rest)out.push(rest)}
+      continue;
+    }
+    if(on&&l)out.push(l);
+  }
+  const v=out.join("\n").trim();
+  return /^[-\s]*(n\/?a|none|no|nil|nothing)?[\s.\-]*(-?\s*[ap]m)?$/i.test(v)?"":v;
+}
+function parse(body){
+  const t=clean(body).replace(/\*/g,"");
+  const money=re=>{const m=t.match(re);return m?Number(m[1].replace(/,/g,"")):null};
+  const head=name=>money(new RegExp(name+":\\s*\\$\\s*([\\d,]+\\.?\\d*)"));
+  const wx=t.match(/Weather:\s*(High:[^\n]*)/);
+  const notes=(t.split(/(?:^|\n)\s*Notes:/)[1]||"").split("This is an automated")[0].replace(/^[\s\-]+/,"");
+  const i=notes.indexOf("BOH NOTES");
+  const foh=i<0?notes:notes.slice(0,i),boh=i<0?"":notes.slice(i);
+  const both=l=>[section(foh,l),section(boh,l)].filter(Boolean).join("\n");
+  return {
+    forecast:head("Sales Forecast"),sales:head("Sales Actual"),sched:head("Scheduled Labor"),labour:head("Actual Labor"),
+    logged:money(/Total Sales:\s*\$?\s*([\d,]+\.?\d*)/),
+    range:wx?wx[1].trim():"",weather:section(foh,"Weather"),
+    specials:section(foh,"Daily Specials/Promotions"),events:section(foh,"Special Events"),
+    out:section(foh,"Product We Are Out Of"),split:section(foh,"Food vs. Bar / Beverage Split (%)"),
+    am:section(foh,"AM Shift Summary"),pm:section(foh,"PM Shift Summary"),
+    incidents:both("Any Incidents during AM Shift")+"\n"+both("Any Incidents during PM Shift"),
+    kitchen:[section(boh,"AM Shift Summary"),section(boh,"PM Shift Summary")].filter(Boolean).join("\n"),
+    equip:[section(foh,"FOH Equipment Issues"),section(boh,"BOH Equipment Issues")].filter(Boolean).join("\n"),
+    res:section(foh,"Reservations Taken"),
+    full:notes.trim()
+  };
+}
+const $=id=>document.getElementById("lk-"+id);
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const D=(y,m,d)=>new Date(Date.UTC(y,m,d));
+const add=(d,n)=>new Date(d.getTime()+n*864e5);
+const iso=d=>d.toISOString().slice(0,10);
+const fmt=d=>d.toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+const $$=v=>v==null?"–":"$"+Math.round(v).toLocaleString("en-CA");
+const nthDow=(y,m,dow,n)=>{const f=D(y,m,1);return add(f,(dow-f.getUTCDay()+7)%7+7*(n-1))};
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return D(y,Math.floor(n/31)-1,n%31+1)}
+const HOL={
+"New Year's Day":y=>D(y,0,1),"Valentine's Day":y=>D(y,1,14),"Family Day":y=>nthDow(y,1,1,3),"St. Patrick's Day":y=>D(y,2,17),
+"Good Friday":y=>add(easter(y),-2),"Easter Sunday":easter,"Victoria Day":y=>{const d=D(y,4,24);return add(d,-((d.getUTCDay()+6)%7))},
+"Canada Day":y=>D(y,6,1),"Heritage Day":y=>nthDow(y,7,1,1),"Labour Day":y=>nthDow(y,8,1,1),"Thanksgiving":y=>nthDow(y,9,1,2),
+"Halloween":y=>D(y,9,31),"Remembrance Day":y=>D(y,10,11),"Christmas Eve":y=>D(y,11,24),"Boxing Day":y=>D(y,11,26),"New Year's Eve":y=>D(y,11,31)};
+MONTHS.forEach((m,i)=>$("month").add(new Option(m,i)));
+for(let i=1;i<=31;i++)$("day").add(new Option(i,i));
+Object.keys(HOL).forEach(h=>$("hol").add(new Option(h,h)));
+function shape(){const m=$("mode").value;$("nth").hidden=m!=="weekend";$("month").hidden=m==="holiday"||m==="year";$("day").hidden=!(m==="date"||m==="week");$("hol").hidden=m!=="holiday"}
+$("mode").onchange=shape;shape();
+for(let y=new Date().getFullYear();y>=2021;y--)$("yr").add(new Option(y,y));
+const ago=y=>{const n=new Date().getFullYear()-y;return n===0?"this year":n===1?"1 year ago":n+" years ago"};
+const today=()=>{const t=new Date();return D(t.getFullYear(),t.getMonth(),t.getDate())};
+const yearList=()=>{const v=+$("yr").value;if(v)return [v];const a=[];for(let y=today().getUTCFullYear();y>=2021;y--)a.push(y);return a};
+
+function datesFor(y){
+  const mode=$("mode").value,m=+$("month").value,day=+$("day").value;
+  if(mode==="holiday")return [HOL[$("hol").value](y)];
+  if(mode==="weekend"){
+    let n=+$("nth").value,sat;
+    if(n>0)sat=nthDow(y,m,6,n);else{sat=nthDow(y,m,6,5);if(sat.getUTCMonth()!==m)sat=nthDow(y,m,6,4)}
+    return [add(sat,-1),sat,add(sat,1)];
+  }
+  const d=D(y,m,day);if(d.getUTCMonth()!==m)return [];
+  if(mode==="date")return [d];
+  const mon=add(d,-((d.getUTCDay()+6)%7));return [0,1,2,3,4,5,6].map(i=>add(mon,i));
+}
+
+
+const LK_URL="https://fd-lookback.jlsutherland24.workers.dev",LK_KEY="fd_lookback_key";
+const cache=new Map();
+async function api(path,first,last){
+  const key=localStorage.getItem(LK_KEY)||"";
+  let r;
+  try{r=await fetch(LK_URL+"/"+path+"?from="+iso(first)+"&to="+iso(last),{headers:{"X-FD-Lookback":key}})}
+  catch(e){throw new Error("Could not reach the Lookback server. Check your connection and that the Worker is deployed.")}
+  if(r.status===401)throw new Error("That Lookback key was not accepted. Press Change key.");
+  if(!r.ok)throw new Error("Lookback server error "+r.status+".");
+  return (await r.json()).days||[];
+}
+async function fetchYear(dates){
+  const rows=await api("days",dates[0],dates[dates.length-1]);
+  const byDay=new Map(rows.map(r=>[r.day,r.body]));
+  return dates.map(d=>{
+    const k=iso(d);if(!byDay.has(k))return {date:d,missing:true};
+    if(!cache.has(k))cache.set(k,parse(byDay.get(k)));
+    return {date:d,...cache.get(k)};
+  });
+}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+const posted=r=>r.sales>0?r.sales:(r.logged>100?r.logged:null);
+function card(r){
+  const c=el("div",null,"card");
+  c.append(el("h3",fmt(r.date)));
+  if(r.missing){c.append(el("p","No logbook email found for this day.","mute"));return c}
+  const s=posted(r),n=el("div",null,"nums");
+  const lab=s&&r.labour!=null?" ("+(100*r.labour/s).toFixed(1)+"% of sales)":"";
+  [["Sales",$$(s)+(r.sales>0?"":s?" (typed in log; Push showed $0)":"")],["Forecast",$$(r.forecast)],["Labour",$$(r.labour)+lab],["Scheduled",$$(r.sched)]].forEach(([k,v])=>n.append(el("span",k+": "+v)));
+  c.append(n);
+  c.append(el("p","Weather: "+([r.weather,r.range].filter(Boolean).join(" · ")||"not logged")));
+  const sec=el("div",null,"sec");
+  [["Events",r.events],["Specials",r.specials],["Ran out of",r.out],["Incidents",r.incidents.trim()],["Equipment / repairs",r.equip],["Day shift",r.am],["Night shift",r.pm]].forEach(([k,v])=>{if(v){sec.append(el("b",k),el("div",v))}});
+  c.append(sec);
+  for(const [k,v] of [["Kitchen notes",r.kitchen],["Full logbook",r.full]]){if(!v)continue;const d=el("details");d.append(el("summary",k),el("pre",v));c.append(d)}
+  return c;
+}
+const temp=r=>{const m=r.weather.match(/[-+]?\d+/)||String(r.range).match(/High:\s*([-+]?\d+)/);return m?m[m.length-1]:null};
+function totals(rows){
+  const got=rows.filter(r=>!r.missing),sum=(a,f)=>a.reduce((n,r)=>n+(f(r)||0),0);
+  const sold=got.filter(posted),both=sold.filter(r=>r.labour!=null),temps=got.map(temp).filter(x=>x!=null);
+  return {got,sales:sold.length?sum(sold,posted):null,labour:sum(got,r=>r.labour),forecast:sum(got,r=>r.forecast),
+    pct:both.length?(100*sum(both,r=>r.labour)/sum(both,posted)).toFixed(1)+"%":"–",temps:temps.length?temps.join(" / ")+"°":"–",
+    days:rows.map(r=>r.date.toLocaleDateString("en-CA",{weekday:"short",timeZone:"UTC"})).join(" ")+(got.length<rows.length?" ("+(rows.length-got.length)+" missing)":"")};
+}
+function table(head,rows){
+  const t=el("table"),h=el("tr");head.forEach(x=>h.append(el("th",x)));t.append(h);
+  for(const {cells,go} of rows){const tr=el("tr");cells.forEach(x=>tr.append(el("td",x)));if(go){tr.className="jump";tr.onclick=go}t.append(tr)}
+  return t;
+}
+const open=d=>{d.open=true;d.scrollIntoView({behavior:"smooth"})};
+function section_(y,headline){
+  const d=el("details",null,"yr");d.append(el("summary",y+" · "+ago(y)+" · "+headline));
+  $("results").append(d);
+  const b=el("button",y+" · "+ago(y));b.onclick=()=>open(d);$("chips").append(b);
+  if($("yr").value||!$("results").children[1])d.open=true;
+  return d;
+}
+async function runDays(){
+  const rowsOut=[];
+  for(const y of yearList()){
+    const dates=datesFor(y).filter(d=>d<today());
+    if(!dates.length)continue;
+    $("status").textContent="Reading "+y+"…";
+    const rows=await fetchYear(dates);
+    if(rows.every(r=>r.missing))continue;
+    const t=totals(rows);
+    const d=section_(y,t.days+" · "+$$(t.sales)+" · labour "+t.pct+" · "+t.temps);
+    d.append(...rows.map(card));
+    rowsOut.push({go:()=>open(d),cells:[y+" ("+ago(y)+")",t.days,$$(t.sales),$$(t.forecast),$$(t.labour),t.pct,t.temps]});
+    $("summary").replaceChildren(table(["Year","Days","Sales","Forecast","Labour","Labour %","Weather"],rowsOut));
+  }
+  return rowsOut.length;
+}
+async function runWhole(){
+  const done=[];
+  const draw=()=>$("summary").replaceChildren(table(["Month",...done.map(x=>x.y)],
+    [...MONTHS.map((m,i)=>({cells:[m,...done.map(x=>x.months[i]?$$(x.months[i].sales)+(x.months[i].days<x.months[i].of?" *":""):"–")]})),
+     {cells:["Total",...done.map(x=>$$(x.total))]}]),el("p","* some days in that month have no sales on record, so the total is low. Sales only; labour and weather are on each day's card.","mute"));
+  for(const y of yearList()){
+    const months=[],all=[];
+    for(let m=0;m<12;m++){
+      const first=D(y,m,1),end=add(D(y,m+1,1),-1),last=end<today()?end:add(today(),-1);
+      if(first>last)continue;
+      $("status").textContent="Reading "+MONTHS[m]+" "+y+"…";
+      const days=(await api("summary",first,last)).map(r=>[r.day,{sales:r.sales,forecast:r.forecast}]);
+      const sold=days.filter(([,v])=>v.sales>0);
+      if(!days.length)continue;
+      months[m]={sales:sold.reduce((n,[,v])=>n+v.sales,0),days:sold.length,of:(last-first)/864e5+1,list:days,m};
+      all.push(...sold);
+    }
+    if(!all.length)continue;
+    const total=all.reduce((n,[,v])=>n+v.sales,0),best=all.reduce((a,b)=>b[1].sales>a[1].sales?b:a);
+    done.push({y,months,total});draw();
+    const d=section_(y,$$(total)+" · "+all.length+" days · "+$$(total/all.length)+" a day");
+    d.append(el("p","Best day: "+fmt(new Date(best[0]))+", "+$$(best[1].sales)));
+    const week=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((n,i)=>{const a=all.filter(([k])=>new Date(k).getUTCDay()===i);return n+" "+(a.length?$$(a.reduce((s,[,v])=>s+v.sales,0)/a.length):"–")});
+    d.append(el("p","Average by weekday: "+week.join(" · ")));
+    for(const mo of months){
+      if(!mo)continue;
+      const md=el("details");md.append(el("summary",MONTHS[mo.m]+" · "+$$(mo.sales)));
+      for(const [k,v] of mo.list){
+        const day=el("details");day.append(el("summary",fmt(new Date(k))+" · "+(v.sales>0?$$(v.sales):"no sales in Push")+" (forecast "+$$(v.forecast)+")"));
+        const box=el("div",null);day.append(box);
+        day.ontoggle=async()=>{if(!day.open||box.firstChild)return;box.textContent="Loading…";
+          try{const [row]=await fetchYear([new Date(k)]);box.replaceChildren(card(row))}catch(e){box.textContent="";day.open=false;$("status").textContent=e.message}};
+        md.append(day);
+      }
+      d.append(md);
+    }
+  }
+  return done.length;
+}
+
+async function run(){
+  if(!localStorage.getItem(LK_KEY)){askKey();return}
+  const go=$("go");go.disabled=true;["results","summary","chips"].forEach(i=>$(i).replaceChildren());cache.clear();
+  try{
+    const n=await ($("mode").value==="year"?runWhole():runDays());
+    $("status").textContent=n?"Done. Tap a year to open it.":"No logbooks found for that choice.";
+  }catch(e){$("status").textContent=e.message+" Anything already loaded is shown below."}
+  go.disabled=false;
+}
+function askKey(){
+  const k=prompt("Paste your Lookback key (not the team sync key):");
+  if(k&&k.trim()){localStorage.setItem(LK_KEY,k.trim());$("status").textContent="Key saved on this device. Press Look it up."}
+}
+$("go").onclick=run;$("key").onclick=askKey;
+window.lkOpen=function(){
+  const ok=typeof isMasterUser==="function"&&isMasterUser();
+  $("body").hidden=!ok;
+  $("status").textContent=ok?"":"This page is for the owner only.";
+};
+})();
 </script>
 </body>
 </html>
