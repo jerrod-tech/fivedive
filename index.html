@@ -4153,7 +4153,7 @@
         <button class="btn btn-primary" onclick="lockProceedFromPick()">Continue →</button>
       </div>
       <div class="lock-msg" id="lockMsgPick"></div>
-      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.164</div>
+      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.165</div>
     </div>
 
     <!-- Stage: Setup (first time for this account) -->
@@ -4500,7 +4500,7 @@
       <div class="status"><span class="pulse-dot"></span> Saved locally</div>
       <div id="lastSaved">Last saved: just now</div>
       <button class="theme-toggle" type="button" onclick="fdToggleTheme()" title="Switch between the HUD look and the Classic dive-bar look (this device only)"><span>◐ Theme</span><span class="tt-v">HUD</span></button>
-      <div style="margin-top:8px;padding:6px 10px;background:#c8102e;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:1px;font-weight:700;text-align:center;border-radius:4px">v22.164 · Bookings Calendar</div>
+      <div style="margin-top:8px;padding:6px 10px;background:#c8102e;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:1px;font-weight:700;text-align:center;border-radius:4px">v22.165 · Bookings Calendar</div>
     </div>
   </aside>
 
@@ -5198,7 +5198,8 @@
 
 <section class="page" id="page-managercal">
 <h1>Manager Calendar</h1>
-<div class="mc-bar"><button class="btn btn-sm" onclick="mcStep(-1)">‹ Prev</button><h2 id="mcTitle"></h2><button class="btn btn-sm" onclick="mcStep(1)">Next ›</button><button class="btn btn-sm" onclick="mcStep(0)">This month</button></div>
+<div class="mc-bar"><button class="btn btn-sm" onclick="mcStep(-1)">‹ Prev</button><h2 id="mcTitle"></h2><button class="btn btn-sm" onclick="mcStep(1)">Next ›</button><button class="btn btn-sm" id="mcNow" onclick="mcStep(0)">This month</button></div>
+<div class="mc-views"><button type="button" data-view="list" onclick="mcView('list')">List</button><button type="button" data-view="month" onclick="mcView('month')">Month</button><button type="button" data-view="week" onclick="mcView('week')">Week</button></div>
 <div id="mcStatus" class="small muted"></div>
 <div id="mcList"></div>
 <p class="small muted">To add or change something, edit “Salary Manager Meeting Schedule” in Google Calendar. Changes can take a while to show here.</p>
@@ -6424,7 +6425,7 @@
 
       <div class="section-strip"><span class="label">About</span></div>
       <div class="card">
-        <div class="stat-row"><span class="k">Version</span><span class="v">v22.164 · Flag all/FOH/BOH, who is managing; v22.163 · Bigger pink calendar, maintenance calls, reminders; v22.162 · Bookings name matching; v22.161 · Bookings Calendar (prev: v22.160 · Manager Calendar (prev: v22.159 · Lookback page: past dates, weekends, weeks, holidays and years (prev: v22.155 · Copy for Push also saves that day to the folder (prev: v22.154 · Save the scanned Google rating with one tap (prev: v22.153 · Weekly Scan results display properly (prev: v22.152 · Control Center API key is now found (prev: v22.151 · Weekly Scan uses the Anthropic key (prev: v22.150 · Send Bar App: type any team member's name to text/email/copy their link (prev: v22.149 · Logbook sync fix (notes no longer erased by another device), Open Bar App button, Daily Fill button fix (prev: v22.146 · Merch Log on the + quick-actions menu, Website button moved to the sidebar (prev: v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync)))))))))))))))))))))))))))))))))))))))))</span></div>
+        <div class="stat-row"><span class="k">Version</span><span class="v">v22.165 · Manager Calendar month and week views; v22.164 · Flag all/FOH/BOH, who is managing; v22.163 · Bigger pink calendar, maintenance calls, reminders; v22.162 · Bookings name matching; v22.161 · Bookings Calendar (prev: v22.160 · Manager Calendar (prev: v22.159 · Lookback page: past dates, weekends, weeks, holidays and years (prev: v22.155 · Copy for Push also saves that day to the folder (prev: v22.154 · Save the scanned Google rating with one tap (prev: v22.153 · Weekly Scan results display properly (prev: v22.152 · Control Center API key is now found (prev: v22.151 · Weekly Scan uses the Anthropic key (prev: v22.150 · Send Bar App: type any team member's name to text/email/copy their link (prev: v22.149 · Logbook sync fix (notes no longer erased by another device), Open Bar App button, Daily Fill button fix (prev: v22.146 · Merch Log on the + quick-actions menu, Website button moved to the sidebar (prev: v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync)))))))))))))))))))))))))))))))))))))))))</span></div>
         <div class="stat-row"><span class="k">Storage Used</span><span class="v" id="storageUsed">—</span></div>
         <div class="stat-row"><span class="k">Last Backup</span><span class="v" id="lastBackup">never</span></div>
         <div class="stat-row"><span class="k">This Device</span><span class="v" id="deviceInfo">—</span></div>
@@ -28752,6 +28753,20 @@ window.lkOpen=function(){
 #page-managercal .mc-day>b{display:block;font-size:11px;text-transform:uppercase;opacity:.7}
 #page-managercal .mc-ev{padding:3px 0;overflow-wrap:anywhere}
 #page-managercal .mc-note{white-space:pre-wrap;font-size:12px;opacity:.7}
+#page-managercal .mc-views{display:flex;gap:6px;margin:8px 0}
+#page-managercal .mc-views button{font:inherit;font-weight:700;flex:1;max-width:140px;padding:10px;border-radius:10px;border:2px solid #ff4f93;background:transparent;color:var(--text);cursor:pointer}
+#page-managercal .mc-views button.on{background:#e83e8c;color:#fff}
+#mcList .mc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:10px -6px}
+#mcList .mc-grid>b{text-align:center;font-size:12px;opacity:.75}
+#mcList .mc-grid button{font:inherit;font-size:17px;font-weight:700;min-height:76px;padding:4px 2px;border:2px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;overflow:hidden}
+#mcList .mc-grid button.has{background:#e83e8c;border-color:#ff7ab5;color:#fff}
+#mcList .mc-grid button.today{border-color:#ffd166}
+#mcList .mc-grid button.sel{outline:3px solid #fff;outline-offset:1px}
+#mcList .mc-grid em{font-style:normal;font-size:12px;border-radius:9px;padding:0 6px;background:rgba(0,0,0,.35)}
+#mcList .mc-grid small{display:none;font-size:11px;font-weight:400;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mcList .mc-week .mc-day.has{border-color:#ff4f93;border-left-width:6px;background:rgba(232,62,140,.16)}
+@media(min-width:800px){#mcList .mc-grid{margin:10px 0}#mcList .mc-grid button{min-height:112px;align-items:stretch;text-align:left}#mcList .mc-grid small{display:block}#mcList .mc-grid em{align-self:flex-start}}
+@media(min-width:1100px){#mcList .mc-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#mcList .mc-week .mc-day{margin:0;min-height:220px;padding:8px}}
 </style>
 <script>
 (function(){
@@ -28774,39 +28789,75 @@ window.lkOpen=function(){
     } catch(_){}
   };
 
+  // v22.165: List, Month or Week. `anchor` is the date being looked at.
+  let anchor = null, view = 'list', shown = [], day = '';
+  try { const v = localStorage.getItem('fd_mc_view'); if(v === 'month' || v === 'week') view = v; } catch(_){}
+  const parse = k => { const p = k.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); };
+  const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const label = k => parse(k).toLocaleDateString('en-CA', { weekday:'long', month:'short', day:'numeric' });
+  const time = t => { const p = t.split(':').map(Number); return ((p[0] + 11) % 12 + 1) + ':' + String(p[1]).padStart(2,'0') + (p[0] >= 12 ? ' pm' : ' am'); };
+  function range(){
+    if(view === 'week'){ const from = add(anchor, -anchor.getDay()); return [from, add(from, 6)]; }
+    return [month, new Date(month.getFullYear(), month.getMonth() + 1, 0)];
+  }
+
   async function load(){
-    const n = ++seq, y = month.getFullYear(), m = month.getMonth();
-    $('mcTitle').textContent = month.toLocaleDateString('en-CA', { month:'long', year:'numeric' });
+    month = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
+    const n = ++seq, [from, to] = range(), short = { month:'short', day:'numeric' };
+    $('mcTitle').textContent = view === 'week' ? from.toLocaleDateString('en-CA', short) + ' – ' + to.toLocaleDateString('en-CA', short) : month.toLocaleDateString('en-CA', { month:'long', year:'numeric' });
+    $('mcNow').textContent = view === 'week' ? 'This week' : 'This month';
+    document.querySelectorAll('#page-managercal [data-view]').forEach(x => x.classList.toggle('on', x.dataset.view === view));
     $('mcList').innerHTML = '';
     $('mcStatus').textContent = 'Loading…';
     try {
-      const r = await ask('/events?from=' + fdLocalYMD(month) + '&to=' + fdLocalYMD(new Date(y, m + 1, 0)));
+      const r = await ask('/events?from=' + fdLocalYMD(from) + '&to=' + fdLocalYMD(to));
       const d = await r.json().catch(() => null);
       if(n !== seq) return;
       if(r.status === 401) throw new Error('Not available for this sign-in. Sign out and sign in again.');
       if(!r.ok || !d) throw new Error((d && d.error) || 'Calendar server error ' + r.status + '.');
-      render(d.events);
+      shown = d.events; render();
     } catch(e){ if(n === seq) $('mcStatus').textContent = e.message === 'Failed to fetch' ? 'Could not reach the calendar. Check your connection.' : e.message; }
   }
 
-  function render(events){
-    const today = fdLocalYMD(new Date()), days = {};
-    events.forEach(e => { const first = fdLocalYMD(month); const k = e.date < first ? first : e.date; (days[k] = days[k] || []).push(e); });
-    const label = k => { const p = k.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]).toLocaleDateString('en-CA', { weekday:'long', month:'short', day:'numeric' }); };
-    const time = t => { const p = t.split(':').map(Number); return ((p[0] + 11) % 12 + 1) + ':' + String(p[1]).padStart(2,'0') + (p[0] >= 12 ? ' pm' : ' am'); };
-    $('mcList').innerHTML = Object.keys(days).sort().map(k =>
-      '<div class="mc-day' + (k === today ? ' today' : '') + '" data-day="' + k + '"><b>' + escapeHtml(label(k)) + (k === today ? ' · Today' : '') + '</b>' +
-      days[k].map(e => '<div class="mc-ev">' + (e.time ? '<strong>' + escapeHtml(time(e.time)) + '</strong> ' : '') + escapeHtml(e.title) +
-        (e.endDate ? ' <span class="mc-note">until ' + escapeHtml(label(e.endDate)) + '</span>' : '') +
-        (e.where ? ' <span class="mc-note">· ' + escapeHtml(e.where) + '</span>' : '') +
-        (e.note ? '<div class="mc-note">' + escapeHtml(e.note.replace(/<[^>]+>/g, ' ')) + '</div>' : '') + '</div>').join('') + '</div>').join('');
-    $('mcStatus').textContent = events.length ? '' : 'Nothing on the calendar this month.';
-    const next = Object.keys(days).sort().find(k => k >= today);
-    if(next && today.slice(0,7) === next.slice(0,7)){ const el = $('mcList').querySelector('[data-day="' + next + '"]'); if(el) el.scrollIntoView({ block:'start' }); }
-  }
+  const evHtml = e => '<div class="mc-ev">' + (e.time ? '<strong>' + escapeHtml(time(e.time)) + '</strong> ' : '') + escapeHtml(e.title) +
+    (e.endDate ? ' <span class="mc-note">until ' + escapeHtml(label(e.endDate)) + '</span>' : '') +
+    (e.where ? ' <span class="mc-note">· ' + escapeHtml(e.where) + '</span>' : '') +
+    (e.note ? '<div class="mc-note">' + escapeHtml(e.note.replace(/<[^>]+>/g, ' ')) + '</div>' : '') + '</div>';
+  // every entry touching that day, so multi-day ones show on each square
+  const on = k => shown.filter(e => e.date <= k && (e.endDate || e.date) >= k);
+  const card = (k, list, today) => '<div class="mc-day' + (list.length ? ' has' : '') + (k === today ? ' today' : '') + '" data-day="' + k + '"><b>' + escapeHtml(label(k)) + (k === today ? ' · Today' : '') + '</b>' +
+    (list.length ? list.map(evHtml).join('') : '<div class="mc-note">Nothing</div>') + '</div>';
 
-  window.mcOpen = function(){ const d = new Date(); if(!month) month = new Date(d.getFullYear(), d.getMonth(), 1); load(); };
-  window.mcStep = function(n){ const d = new Date(); month = n ? new Date(month.getFullYear(), month.getMonth() + n, 1) : new Date(d.getFullYear(), d.getMonth(), 1); load(); };
+  function render(){
+    const today = fdLocalYMD(new Date()), [from, to] = range(), box = $('mcList');
+    $('mcStatus').textContent = shown.length ? '' : 'Nothing on the calendar this ' + (view === 'week' ? 'week.' : 'month.');
+    if(view === 'week'){
+      box.innerHTML = '<div class="mc-week">' + [0,1,2,3,4,5,6].map(i => { const k = fdLocalYMD(add(from, i)); return card(k, on(k), today); }).join('') + '</div>';
+      return;
+    }
+    if(view === 'month'){
+      if(day.slice(0,7) !== fdLocalYMD(month).slice(0,7)) day = today.slice(0,7) === fdLocalYMD(month).slice(0,7) ? today : '';
+      let h = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => '<b>' + d + '</b>').join('') + '<i></i>'.repeat(month.getDay());
+      for(let i = 1; i <= to.getDate(); i++){
+        const k = fdLocalYMD(add(month, i - 1)), ev = on(k);
+        h += '<button type="button" data-d="' + k + '" class="' + (ev.length ? 'has ' : '') + (k === today ? 'today ' : '') + (k === day ? 'sel' : '') + '">' + i +
+          (ev.length ? '<em>' + ev.length + '</em>' : '') +
+          ev.slice(0,2).map(e => '<small>' + escapeHtml((e.time ? time(e.time).replace(':00','') + ' ' : '') + e.title) + '</small>').join('') + '</button>';
+      }
+      box.innerHTML = '<div class="mc-grid">' + h + '</div>' + (day ? card(day, on(day), today) : '<p class="small muted">Tap a date to see it.</p>');
+      return;
+    }
+    const days = {}, first = fdLocalYMD(from);
+    shown.forEach(e => { const k = e.date < first ? first : e.date; (days[k] = days[k] || []).push(e); });
+    box.innerHTML = Object.keys(days).sort().map(k => card(k, days[k], today)).join('');
+    const next = Object.keys(days).sort().find(k => k >= today);
+    if(next && today.slice(0,7) === next.slice(0,7)){ const el = box.querySelector('[data-day="' + next + '"]'); if(el) el.scrollIntoView({ block:'start' }); }
+  }
+  $('mcList').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if(b){ day = b.dataset.d; render(); const c = $('mcList').querySelector('.mc-day'); if(c) c.scrollIntoView({ block:'nearest', behavior:'smooth' }); } });
+
+  window.mcOpen = function(){ if(!anchor) anchor = new Date(); load(); };
+  window.mcStep = function(n){ anchor = !n ? new Date() : view === 'week' ? add(anchor, n * 7) : new Date(anchor.getFullYear(), anchor.getMonth() + n, 1); if(!n) day = ''; load(); };
+  window.mcView = function(v){ view = v; try { localStorage.setItem('fd_mc_view', v); } catch(_){} if(!anchor) anchor = new Date(); load(); };
 })();
 </script>
 
