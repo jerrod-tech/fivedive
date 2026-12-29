@@ -28851,10 +28851,11 @@ window.lkOpen=function(){
   const isMaint = e => /^🔧/.test(e.title || '');
   const soonDays = e => { const p = e.date.split('-').map(Number), n = new Date(); return Math.round((Date.UTC(p[0], p[1]-1, p[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000); };
   const soonLabel = d => d === 0 ? 'TODAY' : d === 1 ? 'TOMORROW' : 'IN ' + d + ' DAYS';
-  // Team note dated on the day: fd-cc-sync puts it in the morning email from 2 days before, and in that day's shift alert
+  // The calendar Worker keeps reminders in step with Google. The app only posts same-day ones, so they push right away.
   async function remind(x){
+    if(x.date !== fdLocalYMD(new Date())) return true;
     const what = x.type === 'maintenance' ? 'Maintenance call: ' : x.type === 'event' ? 'Event: ' : 'Booking: ';
-    const text = what + x.name + (x.type === 'booking' || !x.type ? ' (' + x.size + ' ppl)' : '') + ' at ' + time(x.time) + (x.notes ? ' — ' + x.notes : '');
+    const text = what + x.name + (x.type === 'booking' || !x.type ? ' (' + x.size + ' ppl)' : '') + ' at ' + time(x.time) + (x.notes ? ' — ' + x.notes.replace(/\s+/g, ' ').trim() : '');
     try { const r = await saApi('/notify/notes', 'POST', { date: x.date, text: text.slice(0, 480), by: STATE.me.name, to: [] }); return !!r.ok; } catch(_){ return false; }
   }
   const $ = id => document.getElementById(id);
@@ -28919,6 +28920,10 @@ window.lkOpen=function(){
     } catch(_){}
   }
 
+  // pick up changes made in Google while the page is open
+  const refresh = () => { if(role && !document.hidden && $('page-bookings').classList.contains('active')) load(); };
+  document.addEventListener('visibilitychange', refresh);
+  setInterval(refresh, 300000);
   async function load(){
     const n = ++seq, y = month.getFullYear(), m = month.getMonth();
     $('bkTitle').textContent = month.toLocaleDateString('en-CA', { month:'long', year:'numeric' });
@@ -28976,6 +28981,7 @@ window.lkOpen=function(){
     $('bkPhoneLbl').textContent = kind === 'maintenance' ? 'Company phone' : 'Phone';
     f.querySelectorAll('.bk-only').forEach(x => x.hidden = !bk);
     f.elements.size.required = bk;
+    f.elements.alert.closest('label').hidden = ver < 3;
     f.elements.date.value = day || fdLocalYMD(new Date());
     formId = 'bk' + Date.now().toString(36) + Math.random().toString(36).slice(2,10);
     $('bkTags').innerHTML = (STATE.leadership || []).filter(l => l.name).map(l => '<label><input type="checkbox" value="' + esc(l.name) + '">' + esc(l.name) + '</label>').join('');
@@ -28994,7 +29000,7 @@ window.lkOpen=function(){
       const d = await api('', b);
       f.hidden = true;
       const told = !d.pending && b.alert ? await remind(b) : null;
-      toast(d.pending ? 'Sent for approval' : told === false ? 'Saved, but the team reminder was not set (only works up to 120 days out)' : told ? 'Saved · team reminder set' : 'Added to Google Calendar', told === false ? 'warn' : undefined);
+      toast(d.pending ? 'Sent for approval' : told === false ? 'Saved, but today’s team alert did not send' : told ? 'Saved · team reminder set' : 'Added to Google Calendar', told === false ? 'warn' : undefined);
       const p = b.date.split('-').map(Number); month = new Date(p[0], p[1]-1, 1); day = b.date; load(); dash();
     } catch(e){ msg.textContent = say(e); }
     btn.disabled = false;
