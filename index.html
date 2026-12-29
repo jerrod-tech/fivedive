@@ -4153,7 +4153,7 @@
         <button class="btn btn-primary" onclick="lockProceedFromPick()">Continue →</button>
       </div>
       <div class="lock-msg" id="lockMsgPick"></div>
-      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.162</div>
+      <div style="margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);text-align:center">v22.163</div>
     </div>
 
     <!-- Stage: Setup (first time for this account) -->
@@ -4352,7 +4352,7 @@
     </div>
     <div class="nav-item bk-nav" data-page="bookings">
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="13" x2="12" y2="19"/><line x1="9" y1="16" x2="15" y2="16"/></svg>
-      Bookings Calendar
+      Bookings Calendar <span id="bkBadge" hidden></span>
     </div>
     <div class="nav-item mc-nav" data-page="managercal">
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -4500,7 +4500,7 @@
       <div class="status"><span class="pulse-dot"></span> Saved locally</div>
       <div id="lastSaved">Last saved: just now</div>
       <button class="theme-toggle" type="button" onclick="fdToggleTheme()" title="Switch between the HUD look and the Classic dive-bar look (this device only)"><span>◐ Theme</span><span class="tt-v">HUD</span></button>
-      <div style="margin-top:8px;padding:6px 10px;background:#c8102e;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:1px;font-weight:700;text-align:center;border-radius:4px">v22.162 · Bookings Calendar</div>
+      <div style="margin-top:8px;padding:6px 10px;background:#c8102e;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:1px;font-weight:700;text-align:center;border-radius:4px">v22.163 · Bookings Calendar</div>
     </div>
   </aside>
 
@@ -4697,7 +4697,7 @@
       </div>
 
       <!-- v22.127: Large parties & events (all managers) -->
-      <div class="card mb-4" id="bkDash" style="display:none;cursor:pointer" onclick="switchPage('bookings')"><div class="card-title">Bookings flagged for you</div><div id="bkDashList"></div></div>
+      <div class="card mb-4" id="bkDash" style="display:none;cursor:pointer;border:2px solid #ff4f93" onclick="switchPage('bookings')"><div class="card-title">Coming up · Bookings &amp; maintenance</div><div id="bkDashList"></div></div>
 
       <div class="card mb-4" id="dashLargePartiesCard" style="display:none">
         <div class="card-header">
@@ -5169,23 +5169,29 @@
 
 <section class="page" id="page-bookings">
 <h1>Bookings Calendar</h1>
-<div class="bk-bar"><button class="btn btn-sm" onclick="bkStep(-1)">‹ Prev</button><h2 id="bkTitle"></h2><button class="btn btn-sm" onclick="bkStep(1)">Next ›</button><button class="btn btn-sm" onclick="bkStep(0)">Today</button><button class="btn btn-sm" id="bkNew" onclick="bkForm()">+ Add booking</button></div>
+<div class="bk-bar"><button class="btn btn-sm" onclick="bkStep(-1)">‹ Prev</button><h2 id="bkTitle"></h2><button class="btn btn-sm" onclick="bkStep(1)">Next ›</button><button class="btn btn-sm" onclick="bkStep(0)">Today</button></div>
+<div class="bk-add"><button type="button" id="bkNew" onclick="bkForm('booking')">+ Reservation</button><button type="button" class="bk-x" onclick="bkForm('maintenance')">🔧 Maintenance call</button><button type="button" class="bk-x" onclick="bkForm('event')">📌 Event / other</button></div>
 <div id="bkStatus" class="small muted"></div>
 <div id="bkPending"></div>
 <form id="bkForm" class="card mb-4" hidden onsubmit="bkSave(event)">
-  <label>Name<input name="name" maxlength="80" required></label>
+  <h3 class="wide" id="bkFormTitle"></h3>
+  <input type="hidden" name="type">
+  <label><span id="bkNameLbl">Name</span><input name="name" maxlength="80" required></label>
   <label>Date<input name="date" type="date" required></label>
   <label>Time<input name="time" type="time" required></label>
   <label>Hours<input name="hours" type="number" min="0.5" max="12" step="0.5" value="2"></label>
-  <label>Party size<input name="size" type="number" min="1" max="999" required></label>
-  <label>Phone<input name="phone" type="tel" maxlength="40"></label>
-  <label>Email<input name="email" type="email" maxlength="120"></label>
+  <label class="bk-only">Party size<input name="size" type="number" min="1" max="999" required></label>
+  <label><span id="bkPhoneLbl">Phone</span><input name="phone" type="tel" maxlength="40"></label>
+  <label class="bk-only">Email<input name="email" type="email" maxlength="120"></label>
   <label class="wide">Notes<textarea name="notes" maxlength="500" rows="3"></textarea></label>
   <fieldset class="wide"><legend>Flag managers</legend><div id="bkTags"></div></fieldset>
+  <label class="wide bk-check"><input type="checkbox" name="alert"> <span>Remind the team (2 days before and the day of)</span></label>
   <div class="wide"><button class="btn btn-sm" type="submit" id="bkSaveBtn">Save</button> <button class="btn btn-sm" type="button" onclick="this.form.hidden=true">Cancel</button> <span id="bkFormMsg" class="small"></span></div>
 </form>
 <div id="bkGrid"></div>
+<div class="small muted">Pink = something booked · gold number = flagged for you or you’re working · 🔧 = maintenance. Tap a date to see it or add to it.</div>
 <div id="bkDayList"></div>
+<div id="bkSoon"></div>
 <p class="small muted">To change or cancel a booking, use Google Calendar.</p>
 </section>
 
@@ -6417,7 +6423,7 @@
 
       <div class="section-strip"><span class="label">About</span></div>
       <div class="card">
-        <div class="stat-row"><span class="k">Version</span><span class="v">v22.162 · Bookings name matching; v22.161 · Bookings Calendar (prev: v22.160 · Manager Calendar (prev: v22.159 · Lookback page: past dates, weekends, weeks, holidays and years (prev: v22.155 · Copy for Push also saves that day to the folder (prev: v22.154 · Save the scanned Google rating with one tap (prev: v22.153 · Weekly Scan results display properly (prev: v22.152 · Control Center API key is now found (prev: v22.151 · Weekly Scan uses the Anthropic key (prev: v22.150 · Send Bar App: type any team member's name to text/email/copy their link (prev: v22.149 · Logbook sync fix (notes no longer erased by another device), Open Bar App button, Daily Fill button fix (prev: v22.146 · Merch Log on the + quick-actions menu, Website button moved to the sidebar (prev: v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync)))))))))))))))))))))))))))))))))))))))))</span></div>
+        <div class="stat-row"><span class="k">Version</span><span class="v">v22.163 · Bigger pink calendar, maintenance calls, reminders; v22.162 · Bookings name matching; v22.161 · Bookings Calendar (prev: v22.160 · Manager Calendar (prev: v22.159 · Lookback page: past dates, weekends, weeks, holidays and years (prev: v22.155 · Copy for Push also saves that day to the folder (prev: v22.154 · Save the scanned Google rating with one tap (prev: v22.153 · Weekly Scan results display properly (prev: v22.152 · Control Center API key is now found (prev: v22.151 · Weekly Scan uses the Anthropic key (prev: v22.150 · Send Bar App: type any team member's name to text/email/copy their link (prev: v22.149 · Logbook sync fix (notes no longer erased by another device), Open Bar App button, Daily Fill button fix (prev: v22.146 · Merch Log on the + quick-actions menu, Website button moved to the sidebar (prev: v22.145 · Forms &amp; Documents library (view/print/download), roster update (prev: v22.144 · Merch Log: dictate "gave Kayla a Fireball shirt", ask "did she get one yet?" (prev: v22.143 · Magic League button (manager-only) (prev: v22.142 · Fix: Send Bar App sidebar button + phone hub/notification button now tappable (prev: v22.141 · Send Bar App: invite bartenders by text, email or link (prev: v22.140 · FOH + BOH inventory buttons (prev: v22.139 · Weights Hub removed (prev: v22.138 · Kitchen Costing: plate costs from the costing workbook, cost &amp; margin on menu items, price book, invoice paste (prev: v22.137 · Video uploads: Team Watch + Manager Chat videos stored in R2, shared with the team (prev: v22.136 · Team notes + Performers calendar in shift alerts (prev: v22.135 · Shift alerts; v22.134 · Cohesion: unified tiles, tags and links; hex avatars; Promo-style empty states; panel entrance (prev: v22.133 · Promo Studio colour way: navy + hot pink + cream, Barlow Condensed (prev: v22.132 · HUD + rock wall: gig-poster wall back behind the HUD, lighter glass panels, wall on sign-in (prev: v22.131 · HUD theme (Classic look one tap away in the sidebar footer) (prev: v22.130 · Sales &amp; Costs: weekly Pixel sales + food, costs, pricing, brand top/bottom sellers, Save as PDF, one-page dashboard (prev: v22.127 · Large-party alerts: popup for every manager, dashboard card, scheduled-day notes for Brent/Matt/Payton (prev: v22.126 · Legibility: brighter secondary/tertiary text, 12px+ small-text floor, heavier micro-labels (prev: v22.125 · Sign-in fix: new/reset passwords keep working after sign-out (prev: v22.124 · Titles: Brent = Executive Chef, Matt = Sous Chef (prev: v22.123 · Roster: Matt = Sous Chef; Carrington + Austin match Kenzi/Jay access (prev: v22.122 · Sidebar: riveted iron plate, chain dividers, slat nav (gunmetal / branding-iron active / masking tape / copper), stamped badges (prev: v22.121 · Grit pass: rusted bolted frames, slat rows, chalk X / worn-gold star, burning crimson badges, stencil headers (prev: v22.120 · Plate UI heavier: opaque steel frames, bigger rivets, condensed type, chunkier checks, bolder buttons (prev: v22.119 · Industrial plate UI: riveted panels, cream headers, strip checklists with X/star/skull checks, steel/brass/crimson buttons (prev: v22.118 · Dive-bar wall background (gig-poster brick, vignette, glass panels) (prev: v22.117 · Logo fix: wordmark/cassette now real images (rendered blank on some browsers) (prev: v22.116 · Brand: real Five &amp; Dive wordmark in sidebar, mobile bar and lock screen; cassette art on lock screen and dashboard (prev: v22.115 · Flagship pass: brand mark in sidebar/lock, command-strip dashboard, cinematic lock screen, mobile tab bar (prev: v22.114 · Move Images to Cloud now saves instantly and sticks (prev: v22.113 · Sync Options panel fixed (prev: v22.112 · Promos Edit/Remove fixed, deleted posters stay deleted, images stored in cloud (prev: v22.111 · Staff Audits restyled to the v22.110 design system (prev: v22.110 · Visual refresh: deep-slate design system, no serif/mono chrome, glass panels, new nav (prev: v22.109 · Staff Audits: on-phone audit forms, per-manager schedule, employee audit files (prev: v22.108 · Manuals: Thirty Percent Framework Added (prev: Coaching Write-Up/Audit, photo, team notify, cross-device sync)))))))))))))))))))))))))))))))))))))))))</span></div>
         <div class="stat-row"><span class="k">Storage Used</span><span class="v" id="storageUsed">—</span></div>
         <div class="stat-row"><span class="k">Last Backup</span><span class="v" id="lastBackup">never</span></div>
         <div class="stat-row"><span class="k">This Device</span><span class="v" id="deviceInfo">—</span></div>
@@ -28814,13 +28820,25 @@ window.lkOpen=function(){
 #bkForm .wide{grid-column:1/-1}
 #bkTags label{display:inline-flex;flex-direction:row;align-items:center;margin:4px 12px 4px 0;text-transform:none;font-size:13px}
 #bkTags input{width:auto;margin-right:5px}
-#bkGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:8px 0}
-#bkGrid b{text-align:center;font-size:11px;opacity:.7}
-#bkGrid button{font:inherit;min-height:52px;padding:3px;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-#bkGrid button.today{border:2px solid var(--accent)}
-#bkGrid button.sel{background:var(--accent);color:#fff}
-#bkGrid button span{font-size:10px;border-radius:8px;padding:0 5px;background:rgba(127,127,127,.35)}
-#bkGrid button span.me{background:#f59e0b;color:#000;font-weight:700}
+#bkGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:10px -6px}
+#bkGrid b{text-align:center;font-size:12px;opacity:.75}
+#bkGrid button{font:inherit;font-size:17px;font-weight:700;min-height:76px;padding:4px 2px;border:2px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;overflow:hidden}
+#bkGrid button.has{background:#e83e8c;border-color:#ff7ab5;color:#fff;box-shadow:0 0 12px rgba(255,79,147,.45)}
+#bkGrid button.today{border-color:#ffd166}
+#bkGrid button.sel{outline:3px solid #fff;outline-offset:1px}
+#bkGrid button em{font-style:normal;font-size:12px;border-radius:9px;padding:0 6px;background:rgba(0,0,0,.35)}
+#bkGrid button em.me{background:#ffd166;color:#000}
+#bkGrid button small{display:none;font-size:11px;font-weight:400;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:800px){#bkGrid{margin:10px 0}#bkGrid button{min-height:112px;align-items:stretch;text-align:left}#bkGrid button small{display:block}#bkGrid button em{align-self:flex-start}}
+.bk-add{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bk-add button,.bk-day-add button{font:inherit;font-weight:700;flex:1;min-width:140px;padding:12px;border-radius:10px;border:2px solid #ff4f93;background:#e83e8c;color:#fff;cursor:pointer}
+.bk-add button.bk-x,.bk-day-add button.bk-x{background:transparent;color:var(--text)}
+.bk-day-add{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bk-soon{border-left:5px solid #ff4f93;background:rgba(232,62,140,.18);border-radius:8px;padding:8px 12px;margin:6px 0}
+#bkForm h3{margin:0}
+#bkForm label.bk-check{flex-direction:row;align-items:center;gap:8px;text-transform:none;font-size:14px}
+#bkForm .bk-check input{width:auto}
+#bkBadge{background:#e83e8c;color:#fff;border-radius:10px;padding:0 7px;margin-left:6px;font-size:11px;font-weight:700}
 .bk-ev{border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
 .bk-ev.me{border:2px solid #f59e0b}
 .bk-ev .n{white-space:pre-wrap;font-size:12px;opacity:.75}
@@ -28828,7 +28846,17 @@ window.lkOpen=function(){
 <script>
 (function(){
   const URL_ = 'https://fd-manager-calendar.jlsutherland24.workers.dev/bookings';
-  let month = null, day = null, role = '', events = [], requests = [], seq = 0, who = '', formId = '';
+  let month = null, day = null, role = '', ver = 2, events = [], requests = [], seq = 0, who = '', formId = '';
+  const KIND = { booking:['Reservation','+ Reservation'], maintenance:['Maintenance call','🔧 Maintenance call'], event:['Event / other','📌 Event / other'] };
+  const isMaint = e => /^🔧/.test(e.title || '');
+  const soonDays = e => { const p = e.date.split('-').map(Number), n = new Date(); return Math.round((Date.UTC(p[0], p[1]-1, p[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000); };
+  const soonLabel = d => d === 0 ? 'TODAY' : d === 1 ? 'TOMORROW' : 'IN ' + d + ' DAYS';
+  // Team note dated on the day: fd-cc-sync puts it in the morning email from 2 days before, and in that day's shift alert
+  async function remind(x){
+    const what = x.type === 'maintenance' ? 'Maintenance call: ' : x.type === 'event' ? 'Event: ' : 'Booking: ';
+    const text = what + x.name + (x.type === 'booking' || !x.type ? ' (' + x.size + ' ppl)' : '') + ' at ' + time(x.time) + (x.notes ? ' — ' + x.notes : '');
+    try { const r = await saApi('/notify/notes', 'POST', { date: x.date, text: text.slice(0, 480), by: STATE.me.name, to: [] }); return !!r.ok; } catch(_){ return false; }
+  }
   const $ = id => document.getElementById(id);
   const esc = v => escapeHtml(v);
   // v22.162: whole names plus confirmed aliases only (first names collide, and Jason is scheduled as Jay)
@@ -28848,7 +28876,7 @@ window.lkOpen=function(){
   const label = k => { const p = k.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]).toLocaleDateString('en-CA', { weekday:'long', month:'short', day:'numeric' }); };
 
   function clear(){ role = ''; events = []; requests = []; seq++; $('bkForm').hidden = true; $('bkForm').reset();
-    ['bkGrid','bkDayList','bkPending','bkDashList'].forEach(i => $(i).innerHTML = ''); $('bkDash').style.display = 'none'; document.body.classList.remove('has-bookings'); }
+    ['bkGrid','bkDayList','bkPending','bkDashList','bkSoon'].forEach(i => $(i).innerHTML = ''); $('bkBadge').hidden = true; $('bkDash').style.display = 'none'; document.body.classList.remove('has-bookings'); }
 
   window.fdBookingsAccess = async function(){
     const name = STATE.me.name || '', token = lbSyncKey(), id = name + '|' + token;
@@ -28858,8 +28886,9 @@ window.lkOpen=function(){
     try {
       const d = await api('/access');
       if(STATE.me.name !== name || String(d.user).toLowerCase() !== name.toLowerCase()) return;
-      who = id; role = d.role; document.body.classList.add('has-bookings');
-      $('bkNew').textContent = role === 'request' ? '+ Request booking' : '+ Add booking';
+      who = id; role = d.role; ver = d.v || 2; document.body.classList.add('has-bookings');
+      document.querySelectorAll('#page-bookings .bk-x').forEach(x => x.hidden = ver < 3);
+      $('bkNew').textContent = role === 'request' ? '+ Request reservation' : '+ Reservation';
       dash();
     } catch(_){}
   };
@@ -28870,10 +28899,23 @@ window.lkOpen=function(){
     try {
       const d = await api('?from=' + fdLocalYMD(now) + '&to=' + fdLocalYMD(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 6)));
       if(id !== who) return;
-      const mine = d.events.filter(flag), waiting = role === 'approve' ? d.requests.length : 0;
-      $('bkDashList').innerHTML = (waiting ? '<div class="stat-row"><span class="k"><strong>' + waiting + ' booking request' + (waiting > 1 ? 's' : '') + ' waiting for approval</strong></span></div>' : '') +
-        mine.map(e => '<div class="stat-row"><span class="k">' + esc(label(e.date) + ' · ' + time(e.time) + ' · ' + e.title) + '</span></div>').join('');
-      $('bkDash').style.display = waiting || mine.length ? '' : 'none';
+      // maintenance is for everyone, 2 days out; other entries only if flagged for you or you are working
+      const soon = d.events.filter(e => isMaint(e) ? soonDays(e) <= 2 : !!flag(e)).sort((x,y) => (x.date + (x.time||'')).localeCompare(y.date + (y.time||'')));
+      const waiting = role === 'approve' ? d.requests.length : 0, urgent = soon.filter(e => soonDays(e) <= 2);
+      const rows = (waiting ? '<div class="bk-soon"><strong>' + waiting + ' request' + (waiting > 1 ? 's' : '') + ' waiting for your approval</strong></div>' : '') +
+        soon.map(e => '<div class="bk-soon"><strong>' + esc(soonDays(e) <= 2 ? soonLabel(soonDays(e)) : label(e.date)) + '</strong> · ' + esc(time(e.time) + ' · ' + e.title) + '</div>').join('');
+      $('bkDashList').innerHTML = rows; $('bkSoon').innerHTML = rows;
+      $('bkDash').style.display = rows ? '' : 'none';
+      $('bkBadge').textContent = waiting + urgent.length; $('bkBadge').hidden = !(waiting + urgent.length);
+      // one device alert a day
+      const key = fdLocalYMD(now) + '|' + STATE.me.name;
+      let seen = ''; try { seen = localStorage.getItem('fd_bk_alerted') || ''; } catch(_){}
+      if(urgent.length && seen !== key){
+        try { localStorage.setItem('fd_bk_alerted', key); } catch(_){}
+        const msg = urgent.map(e => soonLabel(soonDays(e)) + ' ' + time(e.time) + ' ' + e.title).join(' · ');
+        toast(msg, 'warn');
+        if('Notification' in window && Notification.permission === 'granted' && navigator.serviceWorker) navigator.serviceWorker.ready.then(r => r.showNotification('Five & Dive · Coming up', { body: msg, tag: 'fd-bk' })).catch(()=>{});
+      }
     } catch(_){}
   }
 
@@ -28893,37 +28935,47 @@ window.lkOpen=function(){
     let h = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => '<b>' + d + '</b>').join('') + '<i></i>'.repeat(month.getDay());
     for(let i = 1; i <= new Date(y, m + 1, 0).getDate(); i++){
       const k = fdLocalYMD(new Date(y, m, i)), ev = events.filter(e => e.date === k);
-      h += '<button type="button" data-d="' + k + '" class="' + (k === today ? 'today ' : '') + (k === day ? 'sel' : '') + '">' + i +
-        (ev.length ? '<span class="' + (ev.some(flag) ? 'me' : '') + '">' + ev.length + '</span>' : '') + '</button>';
+      h += '<button type="button" data-d="' + k + '" class="' + (ev.length ? 'has ' : '') + (k === today ? 'today ' : '') + (k === day ? 'sel' : '') + '">' + i +
+        (ev.length ? '<em class="' + (ev.some(flag) ? 'me' : '') + '">' + (ev.some(isMaint) ? '🔧 ' : '') + ev.length + '</em>' : '') +
+        ev.slice(0,2).map(e => '<small>' + esc((e.time ? time(e.time).replace(':00','') + ' ' : '') + e.title) + '</small>').join('') + '</button>';
     }
     $('bkGrid').innerHTML = h;
   }
   function list(){
     const ev = events.filter(e => e.date === day);
-    $('bkDayList').innerHTML = !day ? '' : '<h3>' + esc(label(day)) + '</h3>' + (ev.length ? ev.map(e => {
+    $('bkDayList').innerHTML = !day ? '' : '<h3>' + esc(label(day)) + '</h3><div class="bk-day-add">' + Object.keys(KIND).filter(k => k === 'booking' || ver >= 3).map(k => '<button type="button" data-kind="' + k + '" class="' + (k === 'booking' ? '' : 'bk-x') + '">' + KIND[k][1] + '</button>').join('') + '</div>' + (ev.length ? ev.map(e => {
       const f = flag(e), note = (e.note || '').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'');
       return '<div class="bk-ev' + (f ? ' me' : '') + '"><strong>' + esc(time(e.time)) + '</strong> ' + esc(e.title) + (f ? ' <span class="pill pill-red">' + esc(f) + '</span>' : '') + '<div class="n">' + esc(note) + '</div></div>';
-    }).join('') : '<p class="small muted">No bookings.</p>');
+    }).join('') : '<p class="small muted">Nothing booked yet.</p>');
   }
   function pending(){
-    $('bkPending').innerHTML = requests.map(r => '<div class="bk-ev"><span class="pill pill-blue">' + (r.status === 'pending' ? 'Waiting for approval' : 'Declined') + '</span> <strong>' + esc(r.name) + '</strong> · ' + esc(r.size) + ' ppl · ' + esc(label(r.date)) + ' · ' + esc(time(r.time)) +
+    $('bkPending').innerHTML = requests.map(r => '<div class="bk-ev"><span class="pill pill-blue">' + (r.status === 'pending' ? 'Waiting for approval' : 'Declined') + '</span> <strong>' + esc((r.type === 'maintenance' ? '🔧 ' : r.type === 'event' ? '📌 ' : '') + r.name) + '</strong>' + (r.size ? ' · ' + esc(r.size) + ' ppl' : '') + ' · ' + esc(label(r.date)) + ' · ' + esc(time(r.time)) +
       '<div class="n">From ' + esc(r.by) + (r.notes ? ' · ' + esc(r.notes) : '') + (r.phone ? ' · ' + esc(r.phone) : '') + '</div>' +
       (role === 'approve' && r.status === 'pending' ? '<button class="btn btn-sm" data-ok="1" data-id="' + esc(r.id) + '">Approve</button> <button class="btn btn-sm" data-ok="0" data-id="' + esc(r.id) + '">Decline</button>' : '') + '</div>').join('');
   }
-  $('bkGrid').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if(b){ day = b.dataset.d; grid(); list(); } });
+  $('bkGrid').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if(b){ day = b.dataset.d; grid(); list(); $('bkDayList').scrollIntoView({ block:'nearest', behavior:'smooth' }); } });
+  $('bkDayList').addEventListener('click', e => { const b = e.target.closest('button[data-kind]'); if(b) bkForm(b.dataset.kind); });
   $('bkPending').addEventListener('click', async e => {
     const b = e.target.closest('button[data-id]'); if(!b) return;
     const ok = b.dataset.ok === '1';
     if(!ok && !confirm('Decline this booking request?')) return;
     b.parentNode.querySelectorAll('button').forEach(x => x.disabled = true);
-    try { await api('/decide', { id: b.dataset.id, approve: ok }); toast(ok ? 'Added to Google Calendar' : 'Request declined'); } catch(err){ toast(say(err), 'warn'); }
+    const r = requests.find(x => x.id === b.dataset.id);
+    try { await api('/decide', { id: b.dataset.id, approve: ok }); toast(ok ? 'Added to Google Calendar' : 'Request declined'); if(ok && r && r.alert && !(await remind(r))) toast('Added, but the team reminder was not set', 'warn'); } catch(err){ toast(say(err), 'warn'); }
     load(); dash();
   });
 
   window.bkOpen = function(){ const d = new Date(); if(!month){ month = new Date(d.getFullYear(), d.getMonth(), 1); day = fdLocalYMD(d); } load(); };
   window.bkStep = function(n){ const d = new Date(); month = n ? new Date(month.getFullYear(), month.getMonth() + n, 1) : new Date(d.getFullYear(), d.getMonth(), 1); day = n ? null : fdLocalYMD(d); load(); };
-  window.bkForm = function(){
-    const f = $('bkForm'); f.reset(); f.hidden = false; $('bkFormMsg').textContent = '';
+  window.bkForm = function(kind){
+    kind = KIND[kind] && (kind === 'booking' || ver >= 3) ? kind : 'booking';
+    const f = $('bkForm'), bk = kind === 'booking'; f.reset(); f.hidden = false; $('bkFormMsg').textContent = '';
+    f.elements.type.value = kind; f.elements.alert.checked = kind === 'maintenance';
+    $('bkFormTitle').textContent = (role === 'request' ? 'Request: ' : 'New: ') + KIND[kind][0];
+    $('bkNameLbl').textContent = kind === 'maintenance' ? 'What needs doing / company' : bk ? 'Name' : 'What is it';
+    $('bkPhoneLbl').textContent = kind === 'maintenance' ? 'Company phone' : 'Phone';
+    f.querySelectorAll('.bk-only').forEach(x => x.hidden = !bk);
+    f.elements.size.required = bk;
     f.elements.date.value = day || fdLocalYMD(new Date());
     formId = 'bk' + Date.now().toString(36) + Math.random().toString(36).slice(2,10);
     $('bkTags').innerHTML = (STATE.leadership || []).filter(l => l.name).map(l => '<label><input type="checkbox" value="' + esc(l.name) + '">' + esc(l.name) + '</label>').join('');
@@ -28932,15 +28984,17 @@ window.lkOpen=function(){
   window.bkSave = async function(ev){
     ev.preventDefault();
     const f = $('bkForm'), btn = $('bkSaveBtn'), v = k => f.elements[k].value, msg = $('bkFormMsg');
-    const b = { id: formId, name:v('name'), date:v('date'), time:v('time'), hours:v('hours'), size:v('size'), phone:v('phone'), email:v('email'), notes:v('notes'),
+    const b = { id: formId, type: v('type'), alert: f.elements.alert.checked, name:v('name'), date:v('date'), time:v('time'), hours:v('hours'), size:v('size'), phone:v('phone'), email:v('email'), notes:v('notes'),
       managers: [...$('bkTags').querySelectorAll('input:checked')].map(x => x.value) };
     btn.disabled = true; msg.textContent = 'Saving…';
     try {
       const mins = t => { const p = t.split(':'); return p[0] * 60 + +p[1]; };
-      const near = (await api('?from=' + b.date + '&to=' + b.date)).events.filter(e => e.time && Math.abs(mins(e.time) - mins(b.time)) < 120);
+      const near = b.type !== 'booking' ? [] : (await api('?from=' + b.date + '&to=' + b.date)).events.filter(e => e.time && !isMaint(e) && Math.abs(mins(e.time) - mins(b.time)) < 120);
       if(near.length && !confirm('Already booked around then:\n' + near.map(e => time(e.time) + ' ' + e.title).join('\n') + '\n\nSave anyway?')){ msg.textContent = ''; btn.disabled = false; return; }
       const d = await api('', b);
-      f.hidden = true; toast(d.pending ? 'Sent for approval' : 'Added to Google Calendar');
+      f.hidden = true;
+      const told = !d.pending && b.alert ? await remind(b) : null;
+      toast(d.pending ? 'Sent for approval' : told === false ? 'Saved, but the team reminder was not set (only works up to 120 days out)' : told ? 'Saved · team reminder set' : 'Added to Google Calendar', told === false ? 'warn' : undefined);
       const p = b.date.split('-').map(Number); month = new Date(p[0], p[1]-1, 1); day = b.date; load(); dash();
     } catch(e){ msg.textContent = say(e); }
     btn.disabled = false;
